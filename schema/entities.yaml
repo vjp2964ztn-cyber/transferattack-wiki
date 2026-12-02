@@ -1,0 +1,327 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Paper wiki entity and template schemas
+type: object
+required:
+- frontmatter
+- sections
+properties:
+  frontmatter:
+    type: object
+    required:
+    - type
+    - title
+    - description
+    properties:
+      type:
+        anyOf:
+        - $ref: '#/$defs/paper_direction'
+        - enum: [Glossary, Convention, CodeMap, Protocol, Reflection,
+                 Hypothesis, Experiment, Finding, Problem, Template]
+      title:
+        $ref: '#/$defs/text'
+      description:
+        $ref: '#/$defs/text'
+      resource:
+        $ref: '#/$defs/text'
+      tags:
+        type: array
+        items:
+          $ref: '#/$defs/text'
+      generated:
+        $ref: '#/$defs/generated'
+      verified:
+        oneOf:
+        - $ref: '#/$defs/verification'
+        - type: array
+          items:
+            $ref: '#/$defs/verification'
+      status:
+        enum:
+        - draft
+        - stable
+        - deprecated
+      stale_after:
+        type: string
+        format: date-time
+      coverage:
+        enum:
+        - stub
+        - partial
+        - full
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source'
+      relates_to: false
+      related:
+        type: array
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/text'
+      implementation_hint:
+        $ref: '#/$defs/text'
+  sections:
+    type: array
+    items:
+      $ref: '#/$defs/text'
+allOf:
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            $ref: '#/$defs/paper_direction'
+  then:
+    properties:
+      frontmatter:
+        required:
+        - resource
+        - sources
+        - paper_title
+        - section
+        properties:
+          resource:
+            pattern: '^paper\.pdf(#page=[1-9][0-9]*)?$'
+          sources:
+            minItems: 1
+          paper_title:
+            $ref: '#/$defs/text'
+          section:
+            enum: [abstract, introduction, related-work, method, experiment, acknowledge,
+                   conclusion, reference, appendix]
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Reflection
+  then:
+    properties:
+      sections:
+        allOf:
+        - contains:
+            const: 论断
+        - contains:
+            const: 依据
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Hypothesis
+  then:
+    properties:
+      sections:
+        allOf:
+        - contains:
+            const: 猜想
+        - contains:
+            const: 为什么可能是真的
+        - contains:
+            const: 怎么验证
+        - contains:
+            const: 判定标准
+        - contains:
+            const: 状态
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Experiment
+  then:
+    properties:
+      sections:
+        allOf:
+        - contains:
+            const: 目的
+        - contains:
+            const: 设置
+        - contains:
+            const: 原始结果
+        - contains:
+            const: 结果
+        - contains:
+            const: 结论
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Finding
+  then:
+    properties:
+      frontmatter:
+        required:
+        - sources
+        - verified
+        properties:
+          sources:
+            minItems: 1
+          verified:
+            if:
+              type: array
+            then:
+              contains:
+                properties:
+                  by:
+                    pattern: '^human:'
+            else:
+              properties:
+                by:
+                  pattern: '^human:'
+      sections:
+        allOf:
+        - contains:
+            const: 结论
+        - contains:
+            const: 证据
+        - contains:
+            const: 适用范围
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Problem
+  then:
+    properties:
+      frontmatter:
+        required:
+        - problem_type
+        - problem_state
+        - severity
+        properties:
+          problem_type:
+            enum:
+            - P-CONFLICT
+            - P-UNSOURCED
+            - P-GAP
+            - P-STALE
+            - P-BROKEN
+            - P-AMBIG
+            - P-RISK
+          problem_state:
+            enum:
+            - open
+            - confirmed
+            - fixed
+            - wontfix
+          severity:
+            enum:
+            - high
+            - medium
+            - low
+          resolution:
+            $ref: '#/$defs/text'
+        if:
+          properties:
+            problem_state:
+              const: fixed
+          required:
+          - problem_state
+        then:
+          required:
+          - resolution
+      sections:
+        allOf:
+        - contains:
+            const: 现象
+        - contains:
+            const: 影响
+        - contains:
+            const: 证据
+        - contains:
+            const: 关闭条件
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Template
+  then:
+    properties:
+      frontmatter:
+        required:
+        - for_type
+        - defaults
+        properties:
+          for_type:
+            anyOf:
+            - $ref: '#/$defs/paper_direction'
+            - enum: [Glossary, Convention, CodeMap, Protocol, Reflection,
+                     Hypothesis, Experiment, Finding, Problem, direction]
+          defaults:
+            type: object
+            required:
+            - status
+            properties:
+              status:
+                enum:
+                - draft
+              coverage:
+                enum:
+                - stub
+                - partial
+              tags:
+                type: array
+                items:
+                  $ref: '#/$defs/text'
+            additionalProperties: false
+$defs:
+  paper_direction:
+    enum:
+    - Gradient-based
+    - Input transformation-based
+    - Advanced objective
+    - Model-related
+    - Ensemble-based
+    - Generation-based
+  text:
+    type: string
+    pattern: \S
+  actor:
+    type: string
+    pattern: ^(?:(?:human|process):[^\s]+|[^\s/]+/[^\s/]+)$
+  generated:
+    type: object
+    required:
+    - by
+    properties:
+      by:
+        $ref: '#/$defs/actor'
+      at:
+        type: string
+        format: date-time
+  verification:
+    type: object
+    required:
+    - by
+    - at
+    properties:
+      by:
+        $ref: '#/$defs/actor'
+      at:
+        type: string
+        format: date-time
+  source:
+    type: object
+    required:
+    - resource
+    properties:
+      resource:
+        $ref: '#/$defs/text'
+      id:
+        $ref: '#/$defs/text'
+      title:
+        $ref: '#/$defs/text'
+      author:
+        $ref: '#/$defs/text'
+      last_modified:
+        type: string
+        format: date-time
+      usage_count:
+        type: integer
+        minimum: 0
+      implementation_hint:
+        $ref: '#/$defs/text'

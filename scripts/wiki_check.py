@@ -1,574 +1,488 @@
 #!/usr/bin/env python3
-"""OKF v0.2 bundle 机械检查。
-
-检查 frontmatter 合法性、Actor 与时间格式、来源与脚注归属、
-链接与关联、问题台账一致性、覆盖率与信任等级分布。
-
-用法:
-    python3 scripts/wiki_check.py
-    python3 scripts/wiki_check.py --json
-    python3 scripts/wiki_check.py --root /path/to/TransferAttack
-
-退出码: 有 error → 1，否则 0。
-"""
+"""Check OKF 0.2 format, the repository schema, and strict links."""
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
-from datetime import datetime, timezone
+from collections import defaultdict
+from datetime import date
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
-RESERVED = {"index.md", "log.md"}
-STATUSES = {"draft", "stable", "deprecated"}
-COVERAGES = {"stub", "partial", "full"}
-SEVERITIES = {"high", "medium", "low"}
-PROBLEM_STATES = {"open", "confirmed", "fixed", "wontfix"}
-PROBLEM_TYPES = {
-    "P-CONFLICT", "P-UNSOURCED", "P-GAP", "P-STALE",
-    "P-BROKEN", "P-AMBIG", "P-RISK",
-}
-KNOWN_TYPES = {
-    "AttackMethod", "Model", "Paper", "Reflection", "Hypothesis",
-    "Experiment", "Finding", "Problem", "Convention", "Glossary",
-    "CodeMap", "Protocol", "Template",
-}
-METHOD_SECTIONS = [
-    "一句话", "做法", "关键参数", "迁移性证据", "已知失效场景", "与相邻方法的差异",
-]
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import SchemaError
 
-LINK_RE = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)")
-FENCE_RE = re.compile(r"```.*?```", re.S)
-INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
-FOOTNOTE_RE = re.compile(r"\[\^([^\]\s]+)\]")
-ISO_TZ_RE = re.compile(
-    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$"
-)
-ACTOR_RE = re.compile(r"^(?:human:\S+|process:\S+|[\w.-]+/[\w.-]+)$")
-PAPER_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)+\.md$")
-AUTHOR_YEAR_RE = re.compile(r"^[a-z]+-\d{4}(?:-|$)")
+from wiki_format import BUNDLE, RESERVED, SCHEMA, SLUG, Document, direction_types, expected_indexes
+from wiki_format import group_labels, load_config, read_document
+from wiki_format import PAPER_PDF, PAPER_SECTIONS, paper_origin, paper_scope, paper_template_sections, require_pdf
+
+LAYERS = ("okf", "schema", "links")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+FOOTNOTE = re.compile(r"\[\^([^\]\s]+)\]")
+REFERENCE = re.compile(r"\[([^\[\]\n]+)\]\[([^\[\]\n]*)\]")
+ANCHOR = re.compile(r"""\s(?:id|name)=["']([^"']+)["']""", re.I)
 
 
-# ------------------------------------------------------------------ 论文方向注册表
-def load_directions(bundle: Path) -> list[dict]:
-    """解析 papers/directions.yaml。结构固定为 list-of-map，不引入完整 YAML 依赖。"""
-    reg = bundle / "papers" / "directions.yaml"
-    if not reg.is_file():
-        return []
-    out: list[dict] = []
-    cur: dict | None = None
-    for raw in reg.read_text(encoding="utf-8").splitlines():
-        line = raw.rstrip()
-        if not line.strip() or line.lstrip().startswith("#"):
+def validator(path: Path) -> Draft202012Validator:
+    schema = load_config(path)
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+def direction_validator(path: Path, paper_type: str) -> Draft202012Validator:
+    try:
+        check = validator(path)
+    except FileNotFoundError as exc:
+        raise ValueError(f"缺少方向 schema：{path}") from exc
+    except (OSError, ValueError, yaml.YAMLError, SchemaError) as exc:
+        raise ValueError(f"无法加载方向 schema {path}：{exc}") from exc
+    try:
+        declared = check.schema["properties"]["frontmatter"]["properties"]["type"]["const"]
+    except (KeyError, TypeError):
+        declared = None
+    if declared != paper_type:
+        raise ValueError(f"方向 schema 须声明 frontmatter.type 为 {paper_type}")
+    return check
+
+
+def schema_errors(check: Draft202012Validator, value: dict):
+    for error in check.iter_errors(value):
+        path = ".".join(str(part) for part in error.absolute_path)
+        if error.validator == "contains" and "const" in error.validator_value:
+            yield f"缺少章节 {error.validator_value['const']!r}"
+        else:
+            yield f"{path}: {error.message}" if path else error.message
+
+
+def okf_errors(page: Document, bundle: Path, check: Draft202012Validator):
+    if page.path.name not in RESERVED:
+        if page.meta is None:
+            yield "概念页缺少 YAML frontmatter"
+        else:
+            yield from schema_errors(check, page.meta)
+        return
+
+    if page.meta is not None:
+        if page.path != bundle / "index.md" or page.meta != {"okf_version": "0.2"}:
+            yield "仅 bundle 根索引可带 okf_version: \"0.2\" frontmatter"
+    headings = page.headings()
+    if not headings:
+        yield "索引或日志缺少标题"
+    if page.path.name == "log.md":
+        dates = []
+        for level, heading in headings:
+            if level == 1:
+                continue
+            try:
+                if level != 2 or not DATE.fullmatch(heading):
+                    raise ValueError
+                dates.append(date.fromisoformat(heading))
+            except ValueError:
+                yield f"日志日期标题应为 YYYY-MM-DD: {heading!r}"
+        if dates != sorted(set(dates), reverse=True):
+            yield "日志日期应唯一且从新到旧"
+    else:
+        items = []
+        for token in page.tokens:
+            if token.type == "table_open":
+                yield "索引使用分组链接清单"
+            elif token.type == "list_item_open":
+                items.append(False)
+            elif token.type == "inline" and items and any(
+                child.type == "link_open" for child in token.children or []
+            ):
+                items[-1] = True
+            elif token.type == "list_item_close" and not items.pop():
+                yield "索引列表项必须包含 Markdown 链接"
+
+
+def sections(page: Document) -> list[str]:
+    return [name for level, name in page.headings() if level == 2]
+
+
+def entity_errors(page: Document, *checks: Draft202012Validator):
+    data = {"frontmatter": page.meta, "sections": sections(page)}
+    for check in checks:
+        yield from schema_errors(check, data)
+
+
+def paper_key(resource: str):
+    uri = urlsplit(resource)
+    host = (uri.hostname or "").lower()
+    path = uri.path.rstrip("/")
+    if host in {"arxiv.org", "www.arxiv.org", "export.arxiv.org"}:
+        if path.startswith(("/abs/", "/pdf/", "/html/")):
+            paper_id = path.split("/", 2)[-1].removesuffix(".pdf")
+            return "arxiv", re.sub(r"v[0-9]+$", "", paper_id, flags=re.I).lower()
+    if host in {"doi.org", "dx.doi.org"}:
+        return "doi", unquote(path).lower()
+    return host, path, uri.query
+
+
+def paper_errors(bundle: Path, folder: Path, chapters: list[Document], paper_ids: dict):
+    if not SLUG.fullmatch(folder.name):
+        yield folder, "论文目录名应为论文标题的小写连字符形式"
+    pdf = folder / PAPER_PDF
+    page_count = None
+    try:
+        if not pdf.resolve().is_relative_to(bundle):
+            raise ValueError("原始 PDF 越出 bundle")
+        page_count = require_pdf(pdf)
+    except FileNotFoundError:
+        yield pdf, "论文目录缺少原始 PDF"
+    except (OSError, ValueError) as exc:
+        yield pdf, str(exc)
+    if not chapters:
+        yield folder, "论文目录至少需要一篇章节页"
+        return
+
+    title = (chapters[0].meta or {}).get("paper_title")
+    origin = paper_origin(chapters[0].meta or {})
+    links = {page.path: set() for page in chapters}
+    for page in chapters:
+        meta = page.meta or {}
+        if page.path.stem not in PAPER_SECTIONS or meta.get("section") != page.path.stem:
+            yield page.path, "section 须为约定的章节名，并与文件名一致"
+        if meta.get("paper_title") != title:
+            yield page.path, "同一论文目录的 paper_title 须一致"
+        if paper_origin(meta) != origin:
+            yield page.path, "同一论文目录的 original 来源须一致"
+        resource = meta.get("resource")
+        if isinstance(resource, str) and page_count is not None:
+            locator = re.fullmatch(r"paper\.pdf#page=([1-9][0-9]*)", resource)
+            if locator and int(locator[1]) > page_count:
+                yield page.path, f"PDF 页码 {locator[1]} 超出原文的 {page_count} 页"
+        sources = meta.get("sources")
+        if isinstance(sources, list) and not any(
+            isinstance(source, dict) and source.get("resource") == resource for source in sources
+        ):
+            yield page.path, "sources 须包含本章节的 PDF resource"
+        related = meta.get("related")
+        for href in related if isinstance(related, list) else []:
+            if isinstance(href, str):
+                raw = unquote(href.partition("#")[0])
+                base = bundle if raw.startswith("/") else folder
+                target = Path(os.path.normpath(base / raw.lstrip("/")))
+                if target in links:
+                    links[page.path].add(target)
+
+    if origin:
+        try:
+            key = paper_key(origin)
+        except ValueError:
+            key = None  # Malformed links are reported by the link checker.
+        if key and not key[0]:
+            yield folder, "original 来源须为外部原文 URL"
+        elif key in paper_ids:
+            yield folder, f"论文原文已登记于 {paper_ids[key].relative_to(bundle)}"
+        elif key:
+            paper_ids[key] = folder
+
+    reverse = {page: set() for page in links}
+    for page, targets in links.items():
+        for target in targets:
+            reverse[target].add(page)
+    for graph in (links, reverse):
+        visited = set()
+        pending = [chapters[0].path]
+        while pending:
+            page = pending.pop()
+            if page not in visited:
+                visited.add(page)
+                pending.extend(graph[page] - visited)
+        if visited != graph.keys():
+            yield folder, "所有章节须能沿 related 互相到达"
+            break
+
+
+def catalog_errors(bundle: Path, pages: dict, catalog: dict, check: Draft202012Validator):
+    dirs = group_labels(catalog)
+    scopes = direction_types(catalog)
+    paper_types = check.schema["$defs"]["paper_direction"]["enum"]
+    shared_template = Path("template/paper.md")
+    if set(scopes.values()) != set(paper_types):
+        yield bundle / "index.md", "schema/entities.yaml 的论文类型须与 schema/catalog.yaml 的方向名称一致"
+    direction_checks = {}
+    for scope, paper_type in sorted(scopes.items()):
+        schema_path = bundle / scope / "schema.yaml"
+        try:
+            direction_checks[scope] = direction_validator(schema_path, paper_type)
+        except ValueError as exc:
+            yield schema_path, str(exc)
+        for name in ("glossary.md", "template/paper.md"):
+            path = bundle / scope / name
+            if path not in pages:
+                yield path, "缺少子方向必需的页面"
+        path = bundle / scope / "template/paper.md"
+        if path in pages:
+            meta = pages[path].meta or {}
+            if meta.get("type") != "Template" or meta.get("for_type") != paper_type:
+                yield path, f"方向论文模板须为 type: Template，for_type: {paper_type}"
+    for path in (bundle / "glossary.md", bundle / "log.md"):
+        if path not in pages:
+            yield path, "缺少公共入口"
+
+    for path, expected in expected_indexes(bundle, catalog, pages).items():
+        if path not in pages or path.read_text(encoding="utf-8") != expected:
+            yield path, "索引需要刷新，运行 scripts/wiki.py index"
+
+    papers = {}
+    for scope in scopes:
+        parent = bundle / scope / "papers"
+        if not parent.is_dir():
             continue
-        m = re.match(r"^-\s+id:\s*(\S+)$", line)
-        if m:
-            cur = {"id": m.group(1)}
-            out.append(cur)
-            continue
-        m = re.match(r"^\s{2,}(\w+):\s*(.*)$", line)
-        if m and cur is not None:
-            key, val = m.group(1), m.group(2).strip()
-            if val.startswith("[") and val.endswith("]"):
-                cur[key] = [x.strip() for x in val[1:-1].split(",") if x.strip()]
+        for path in sorted(parent.iterdir()):
+            if path.is_dir():
+                papers[path] = []
+            elif path.suffix.lower() == ".pdf":
+                yield path, "原始 PDF 须在以论文命名的子目录中"
+    problem_ids = {}
+    templates = set()
+    for path, page in pages.items():
+        meta = page.meta or {}
+        entity_type = meta.get("type")
+        relative = path.relative_to(bundle)
+        scope = relative.parent.parent
+        chapter_scope = paper_scope(relative)
+        paper_location = chapter_scope in scopes and path.name not in RESERVED
+        if paper_location or entity_type in paper_types:
+            if not paper_location:
+                yield path, "论文章节须位于对应子方向的 papers/<论文名>/"
             else:
-                cur[key] = val
-    return out
+                papers.setdefault(path.parent, []).append(page)
+                if chapter_scope in direction_checks:
+                    for message in entity_errors(page, direction_checks[chapter_scope]):
+                        yield path, f"方向 schema：{message}"
+            for key in ("direction", "directions", "also_relevant_to"):
+                if key in meta:
+                    yield path, f"论文方向由 type 和目录共同标明，请移除 {key}"
+        if (
+            relative.parent.name == "thoughts"
+            and scope in scopes
+            and path.name not in RESERVED
+            and entity_type != "Reflection"
+        ):
+            yield path, "thoughts/ 下的个人思考须使用 type: Reflection"
+        if entity_type == "Problem":
+            match = re.fullmatch(r"(P-\d{4})-[a-z0-9-]+", path.stem)
+            if not match or relative.parent.name != "problems":
+                yield path, "问题须使用 problems/P-0000-<slug>.md"
+            elif match[1] in problem_ids:
+                yield path, f"问题编号重复，已用于 {problem_ids[match[1]].relative_to(bundle)}"
+            else:
+                problem_ids[match[1]] = path
+        if entity_type == "Template":
+            target = meta.get("for_type")
+            key = (relative.parent, target) if isinstance(target, str) else None
+            if relative.parent.name != "template" or relative.parent not in dirs:
+                yield path, "模板须位于公共或子方向 template/"
+            if key and key in templates:
+                yield path, f"同一作用域有多个 {target} 模板"
+            if key:
+                templates.add(key)
+            if target == "direction" and relative != shared_template:
+                yield path, "for_type: direction 用于公共论文模板，子方向模板填写方向名称"
+            if target == "direction" or target in paper_types:
+                try:
+                    paper_template_sections(page)
+                except ValueError as exc:
+                    yield path, str(exc)
+            elif isinstance(target, str) and target not in {"Finding", "Problem"}:
+                demo = {
+                    "type": target, "title": "模板检查", "description": "检查模板章节。",
+                }
+                for error in schema_errors(check, {"frontmatter": demo, "sections": sections(page)}):
+                    yield path, f"模板生成的 {target} 不符合 schema: {error}"
+
+    paper_ids = {}
+    for folder, chapters in papers.items():
+        yield from paper_errors(bundle, folder, chapters, paper_ids)
 
 
-# ------------------------------------------------------------------ YAML 子集
-def _indent(line: str) -> int:
-    return len(line) - len(line.lstrip(" "))
+def anchors(page: Document) -> set[str]:
+    counts = defaultdict(int)
+    result = set()
+    for _, heading in page.headings():
+        slug = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+        if slug:
+            suffix = counts[slug]
+            candidate = slug if not suffix else f"{slug}-{suffix}"
+            while candidate in result:
+                suffix += 1
+                candidate = f"{slug}-{suffix}"
+            counts[slug] = suffix + 1
+            result.add(candidate)
+    for token in page.tokens:
+        for child in [token, *(token.children or [])]:
+            if child.type in {"html_inline", "html_block"}:
+                result.update(ANCHOR.findall(child.content))
+    return result
 
 
-def _split_kv(text: str):
-    """按第一个 ': ' 切分；以 ':' 结尾视为块起始。'arxiv:1710' 不算 kv。"""
-    if ": " in text:
-        k, v = text.split(": ", 1)
-        if k.strip():
-            return k.strip(), v.strip()
-    if text.endswith(":"):
-        return text[:-1].strip(), ""
+def resolve_link(href: str, origin: Path, bundle: Path, known_anchors: dict, *, resource=False, concept=False):
+    if not href or re.search(r"[\x00-\x20\\]", href):
+        return "空链接、空白或反斜杠"
+    try:
+        parsed = urlsplit(href)
+        port = parsed.port
+    except ValueError:
+        return "URL 格式错误"
+    if concept and (parsed.scheme or parsed.netloc or parsed.query):
+        return "related 使用库内概念路径"
+    if parsed.scheme in {"http", "https"}:
+        if not parsed.hostname or parsed.username or parsed.password or port == 0:
+            return "HTTP(S) URL 缺少有效主机或包含凭据"
+        return None
+    if parsed.scheme == "mailto" and not resource and "@" in parsed.path:
+        return None
+    if parsed.scheme or parsed.netloc:
+        return "使用 HTTP(S) URL 或 bundle 内路径"
+
+    raw_path = unquote(parsed.path)
+    if "\x00" in raw_path or "\\" in raw_path:
+        return "路径含无效字符"
+    base = bundle if raw_path.startswith("/") else origin.parent
+    target = (base / raw_path.lstrip("/")).resolve() if raw_path else origin
+    if not target.is_relative_to(bundle):
+        return "链接越出 bundle"
+    if concept and (target.suffix != ".md" or target.name in RESERVED or target == origin.resolve()):
+        return "related 须指向另一篇概念页"
+    if target.is_dir():
+        target = (target / "index.md").resolve()
+        if not target.is_relative_to(bundle):
+            return "索引越出 bundle"
+    if not target.is_file():
+        return "目标文件不存在"
+    if parsed.fragment and target.suffix.lower() == ".md":
+        if target not in known_anchors:
+            known_anchors[target] = anchors(read_document(target))
+        if unquote(parsed.fragment) not in known_anchors[target]:
+            return "Markdown 锚点不存在"
     return None
 
 
-def _scalar(text: str):
-    t = text.strip()
-    if t.startswith("[") and t.endswith("]"):
-        inner = t[1:-1].strip()
-        return [x.strip().strip("'\"") for x in inner.split(",") if x.strip()]
-    if t.startswith("{") and t.endswith("}"):
-        return _inline_map(t)
-    if t in {"true", "false"}:
-        return t == "true"
-    if t in {"null", "~"}:
-        return None
-    return t.strip("'\"")
+def link_errors(page: Document, bundle: Path, known_anchors: dict):
+    links = {}
+    referenced_notes = set()
+    defined_notes = set()
+    undefined_references = set()
+    for token in page.tokens:
+        for child in [token, *(token.children or [])]:
+            if child.type == "link_open":
+                links[(child.attrGet("href") or "", False)] = "正文"
+            elif child.type == "image":
+                links[(child.attrGet("src") or "", False)] = "图片"
+            elif child.type == "footnote_ref" and child.meta.get("label"):
+                referenced_notes.add(child.meta["label"])
+            elif child.type == "footnote_open" and child.meta.get("label"):
+                defined_notes.add(child.meta["label"])
+            elif child.type == "text":
+                referenced_notes.update(FOOTNOTE.findall(child.content))
+                for caption, label in REFERENCE.findall(child.content):
+                    undefined_references.add(label or caption)
+    for reference in page.env.get("references", {}).values():
+        links[(reference["href"], False)] = "Markdown 引用定义"
 
-
-def _inline_map(text: str) -> dict:
-    inner = text.strip()[1:-1]
-    parts, buf, depth = [], "", 0
-    for ch in inner:
-        if ch in "{[(":
-            depth += 1
-        elif ch in "}])":
-            depth -= 1
-        if ch == "," and depth == 0:
-            parts.append(buf)
-            buf = ""
-        else:
-            buf += ch
-    if buf.strip():
-        parts.append(buf)
-    out = {}
-    for part in parts:
-        kv = _split_kv(part.strip())
-        if kv:
-            out[kv[0]] = _scalar(kv[1]) if kv[1] else None
-    return out
-
-
-def _parse_block(lines: list[str], i: int, indent: int):
-    if i < len(lines) and lines[i].lstrip().startswith("- "):
-        return _parse_list(lines, i, indent)
-    return _parse_map(lines, i, indent)
-
-
-def _parse_map(lines: list[str], i: int, indent: int):
-    out: dict = {}
-    while i < len(lines):
-        line = lines[i]
-        if not line.strip():
-            i += 1
+    meta = page.meta or {}
+    if isinstance(meta.get("resource"), str):
+        links[(meta["resource"], True)] = "resource"
+    source_ids = set()
+    sources = meta.get("sources")
+    for source in sources if isinstance(sources, list) else []:
+        if not isinstance(source, dict):
             continue
-        if _indent(line) < indent:
-            break
-        if _indent(line) > indent:
-            i += 1
-            continue
-        if line.lstrip().startswith("- "):
-            break
-        kv = _split_kv(line.strip())
-        i += 1
-        if not kv:
-            continue
-        key, val = kv
-        if val:
-            out[key] = _scalar(val)
-        else:
-            if i < len(lines) and lines[i].strip() and _indent(lines[i]) > indent:
-                out[key], i = _parse_block(lines, i, _indent(lines[i]))
-            else:
-                out[key] = []
-    return out, i
+        if isinstance(source.get("resource"), str):
+            links[(source["resource"], True)] = "sources[].resource"
+        label = source.get("id")
+        if isinstance(label, str):
+            if label in source_ids:
+                yield f"sources[].id 重复: {label!r}"
+            source_ids.add(label)
+    related = meta.get("related")
+    for href in related if isinstance(related, list) else []:
+        if isinstance(href, str):
+            failure = resolve_link(href, page.path, bundle, known_anchors, concept=True)
+            if failure:
+                yield f"related {href!r}: {failure}"
+    for label in sorted(referenced_notes):
+        if label not in source_ids:
+            yield f"脚注 [^{label}] 缺少 sources[].id"
+        if label not in defined_notes:
+            yield f"脚注 [^{label}] 缺少正文定义"
+    for label in sorted(undefined_references):
+        yield f"Markdown 引用 [{label}] 缺少定义"
+    for (href, resource), location in links.items():
+        failure = resolve_link(href, page.path, bundle, known_anchors, resource=resource)
+        if failure:
+            yield f"{location} {href!r}: {failure}"
 
 
-def _parse_list(lines: list[str], i: int, indent: int):
-    out: list = []
-    while i < len(lines):
-        line = lines[i]
-        if not line.strip():
-            i += 1
-            continue
-        if _indent(line) != indent or not line.lstrip().startswith("- "):
-            break
-        rest = line.lstrip()[2:].strip()
-        i += 1
-        kv = _split_kv(rest)
-        if kv:
-            item: dict = {}
-            key, val = kv
-            if val:
-                item[key] = _scalar(val)
-            else:
-                item[key], i = _parse_block(lines, i, _indent(lines[i])) if (i < len(lines) and lines[i].strip() and _indent(lines[i]) > indent) else ([], i)
-            while i < len(lines) and lines[i].strip() and _indent(lines[i]) > indent:
-                nxt = _split_kv(lines[i].strip())
-                if not nxt:
-                    i += 1
-                    continue
-                k2, v2 = nxt
-                i += 1
-                if v2:
-                    item[k2] = _scalar(v2)
-                elif i < len(lines) and lines[i].strip() and _indent(lines[i]) > indent:
-                    item[k2], i = _parse_block(lines, i, _indent(lines[i]))
-                else:
-                    item[k2] = []
-            out.append(item)
-        else:
-            out.append(_scalar(rest))
-    return out, i
+def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
+    pages = {}
+    failures = []
 
-
-def parse_front_matter(text: str) -> tuple[dict | None, str]:
-    if not text.startswith("---"):
-        return None, text
-    lines = text.splitlines()
-    try:
-        end = lines.index("---", 1)
-    except ValueError:
-        return None, text
-    body_lines = [l for l in lines[1:end] if l.strip() and not l.lstrip().startswith("#")]
-    meta, _ = _parse_map(body_lines, 0, 0)
-    return meta, "\n".join(lines[end + 1:])
-
-
-def strip_code(body: str) -> str:
-    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", body))
-
-
-def as_list(value) -> list:
-    if value is None:
-        return []
-    return value if isinstance(value, list) else [value]
-
-
-def trust_tier(meta: dict) -> str:
-    verified = as_list(meta.get("verified"))
-    if not verified:
-        return "unverified"
-    actors = [v.get("by") for v in verified if isinstance(v, dict)]
-    if any(isinstance(a, str) and a.startswith("human:") for a in actors):
-        return "human-reviewed"
-    if actors:
-        return "machine-confirmed"
-    return "unverified"
-
-
-# ------------------------------------------------------------------ 检查
-class Report:
-    def __init__(self) -> None:
-        self.errors: list[tuple[str, str, str]] = []
-        self.warns: list[tuple[str, str, str]] = []
-
-    def err(self, scope: str, code: str, msg: str) -> None:
-        self.errors.append((scope, code, msg))
-
-    def warn(self, scope: str, code: str, msg: str) -> None:
-        self.warns.append((scope, code, msg))
-
-
-def rel(path: Path, base: Path) -> str:
-    return path.relative_to(base).as_posix()
-
-
-def run(root: Path, bundle: Path) -> tuple[Report, dict]:
-    rep = Report()
-    concepts: dict[str, dict] = {}
-    bodies: dict[str, str] = {}
-    paths: dict[str, Path] = {}
-    reserved: set[str] = set()
-
-    directions = load_directions(bundle)
-    dir_ids = [str(d["id"]) for d in directions if d.get("id")]
-    for did in dir_ids:
-        if not (bundle / "papers" / did / "index.md").is_file():
-            rep.err(f"papers/{did}", "E21", "注册方向缺目录或 index.md")
+    def report(layer: str, path: Path, message: str):
+        failures.append({"layer": layer, "page": path.relative_to(bundle).as_posix(), "message": message})
 
     for path in sorted(bundle.rglob("*.md")):
-        text = path.read_text(encoding="utf-8-sig")
-        cid = rel(path, bundle)[:-3]
-        meta, body = parse_front_matter(text)
+        try:
+            if not path.resolve().is_relative_to(bundle):
+                raise ValueError("文档路径越出 bundle")
+            pages[path] = read_document(path)
+        except (ValueError, OSError, yaml.YAMLError) as exc:
+            report("okf", path, str(exc))
 
-        if path.name in RESERVED:
-            reserved.add(cid)
-            if meta is not None and "type" in meta:
-                rep.err(cid, "E1", "index.md / log.md 是保留文件名，不得带 type")
-            continue
+    if "okf" in layers:
+        okf = validator(SCHEMA / "okf.yaml")
+        for page in pages.values():
+            for message in okf_errors(page, bundle, okf):
+                report("okf", page.path, message)
 
-        if path.name.startswith("_"):
-            continue          # 以 _ 开头的是草稿/私有页，不参与校验与索引
+    if "schema" in layers:
+        schema = validator(SCHEMA / "entities.yaml")
+        for page in pages.values():
+            if page.path.name not in RESERVED:
+                for message in entity_errors(page, schema):
+                    report("schema", page.path, message)
+        catalog = load_config(SCHEMA / "catalog.yaml")
+        for path, message in catalog_errors(bundle, pages, catalog, schema):
+            report("schema", path, message)
 
-        if meta is None:
-            rep.err(cid, "E2", "缺少 frontmatter")
-            meta = {}
-
-        concepts[cid] = meta
-        bodies[cid] = body
-        paths[cid] = path
-
-        if "type" not in meta:
-            rep.err(cid, "E3", "缺少必填字段 type")
-        elif meta["type"] not in KNOWN_TYPES:
-            rep.warn(cid, "W1", f"type `{meta['type']}` 不在本库词表内（规范允许，但建议登记）")
-
-        status = meta.get("status")
-        if status is not None and status not in STATUSES:
-            rep.err(cid, "E4", f"status 非法：`{status}`")
-
-        cov = meta.get("coverage")
-        if cov is not None and cov not in COVERAGES:
-            rep.err(cid, "E5", f"coverage 非法：`{cov}`")
-
-        gen = meta.get("generated")
-        if not isinstance(gen, dict):
-            rep.err(cid, "E6", "缺少 generated（含 by 与 at）")
-        else:
-            by, at = gen.get("by"), gen.get("at")
-            if not by:
-                rep.err(cid, "E6", "generated.by 缺失")
-            elif not ACTOR_RE.match(str(by)):
-                rep.err(cid, "E7", f"Actor 格式非法：`{by}`（应 human:x / name/model / process:x）")
-            if not at:
-                rep.err(cid, "E6", "generated.at 缺失")
-            elif not ISO_TZ_RE.match(str(at)):
-                rep.err(cid, "E8", f"generated.at 需 ISO8601 带时区：`{at}`")
-
-        for v in as_list(meta.get("verified")):
-            if not isinstance(v, dict):
-                rep.err(cid, "E9", "verified 条目应为 { by, at } 映射")
-                continue
-            if not ACTOR_RE.match(str(v.get("by", ""))):
-                rep.err(cid, "E7", f"verified.by 格式非法：`{v.get('by')}`")
-            if not ISO_TZ_RE.match(str(v.get("at", ""))):
-                rep.err(cid, "E8", f"verified.at 需 ISO8601 带时区：`{v.get('at')}`")
-
-        stale = meta.get("stale_after")
-        if stale:
-            if not ISO_TZ_RE.match(str(stale)):
-                rep.err(cid, "E8", f"stale_after 需 ISO8601 带时区：`{stale}`")
-            else:
-                try:
-                    due = datetime.fromisoformat(str(stale).replace("Z", "+00:00"))
-                    if due < datetime.now(timezone.utc):
-                        rep.warn(cid, "W2", f"已过 stale_after（{stale}），需重新确认")
-                except ValueError:
-                    rep.err(cid, "E8", f"stale_after 无法解析：`{stale}`")
-
-        source_ids = set()
-        for s in as_list(meta.get("sources")):
-            if not isinstance(s, dict):
-                rep.err(cid, "E10", "sources 条目应为映射")
-                continue
-            if not s.get("resource"):
-                rep.err(cid, "E10", "sources 条目缺少必填项 resource")
-            if s.get("id"):
-                source_ids.add(str(s["id"]))
-
-        clean = strip_code(bodies[cid])
-        for fid in FOOTNOTE_RE.findall(FENCE_RE.sub("", bodies[cid])):
-            if fid not in source_ids:
-                rep.err(cid, "E11", f"脚注 [^{fid}] 没有对应的 sources[].id")
-
-        for ref in as_list(meta.get("relates_to")):
-            target = bundle / str(ref).lstrip("/")
-            if not target.exists():
-                rep.err(cid, "E12", f"relates_to 指向不存在的文件：`{ref}`")
-
-        for _, href in LINK_RE.findall(clean):
-            href = href.split("#")[0].strip()
-            if not href or href.startswith(("http://", "https://", "mailto:")):
-                continue
-            target = (bundle / href.lstrip("/")) if href.startswith("/") else (path.parent / href)
-            if not target.exists():
-                rep.err(cid, "E13", f"断链：{href}")
-
-        res = meta.get("resource")
-        if isinstance(res, str) and res.startswith("repo://") and (root / "transferattack").is_dir():
-            if not (root / res[len("repo://"):]).exists():
-                rep.err(cid, "E14", f"resource 指向不存在的仓库路径：{res}")
-
-        if meta.get("type") == "AttackMethod" and cov in {"partial", "full"}:
-            missing = [s for s in METHOD_SECTIONS if f"## {s}" not in bodies[cid]]
-            if missing:
-                rep.warn(cid, "W3", f"coverage={cov} 但缺段：{'、'.join(missing)}")
-
-        if meta.get("type") == "Problem":
-            m = re.match(r"problems/P-(\d{4})", cid)
-            if not m:
-                rep.err(cid, "E15", "问题页路径应为 problems/P-xxxx-<slug>.md")
-            if meta.get("problem_type") not in PROBLEM_TYPES:
-                rep.err(cid, "E16", f"problem_type 非法：`{meta.get('problem_type')}`")
-            if meta.get("problem_state") not in PROBLEM_STATES:
-                rep.err(cid, "E16", f"problem_state 非法：`{meta.get('problem_state')}`")
-            if meta.get("severity") not in SEVERITIES:
-                rep.err(cid, "E16", f"severity 非法：`{meta.get('severity')}`")
-            if meta.get("problem_state") == "fixed" and not meta.get("resolution"):
-                rep.err(cid, "E17", "problem_state=fixed 但缺少 resolution")
-
-        if meta.get("type") == "Paper":
-            parts = cid.split("/")
-            if len(parts) < 3 or parts[0] != "papers":
-                rep.err(cid, "E20", "论文页必须放在 papers/<方向>/ 下，不能直接躺在 papers/ 根")
-            elif dir_ids and parts[1] not in dir_ids:
-                rep.err(cid, "E20", f"方向 `{parts[1]}` 未在 papers/directions.yaml 注册")
-            for key in ("also_relevant_to", "direction", "directions"):
-                if key in meta:
-                    rep.err(cid, "E22", f"论文页不写方向字段（`{key}`），方向由所在目录唯一决定")
-            if not PAPER_NAME_RE.match(path.name):
-                rep.warn(cid, "W7", f"文件名应是论文名（小写连字符，≥2 段），当前 `{path.name}`")
-            elif AUTHOR_YEAR_RE.match(path.name):
-                rep.warn(cid, "W7", f"文件名是「作者-年份」而不是论文名：`{path.name}`")
-
-    # 保留页（index / log）是导航枢纽，链接同样要检。
-    # 不检的话，方向表指向一个不存在的页面也没人发现——而那正是 agent 的入口。
-    for cid in sorted(reserved):
-        path = bundle / f"{cid}.md"
-        for _, href in LINK_RE.findall(strip_code(path.read_text(encoding="utf-8-sig"))):
-            href = href.split("#")[0].strip()
-            if not href or href.startswith(("http://", "https://", "mailto:")):
-                continue
-            target = (bundle / href.lstrip("/")) if href.startswith("/") else (path.parent / href)
-            if not target.exists():
-                rep.err(cid, "E19", f"断链：{href}")
-
-    # 编号唯一
-    seen: dict[str, str] = {}
-    for cid, meta in concepts.items():
-        if meta.get("type") != "Problem":
-            continue
-        m = re.match(r"problems/P-(\d{4})", cid)
-        if m:
-            if m.group(1) in seen:
-                rep.err(cid, "E18", f"编号 P-{m.group(1)} 与 {seen[m.group(1)]} 重复")
-            seen[m.group(1)] = cid
-
-    # 孤儿页
-    referenced: set[str] = set()
-    for cid in list(concepts) + list(reserved):
-        src = paths.get(cid) or (bundle / f"{cid}.md")
-        body = bodies.get(cid, src.read_text(encoding="utf-8-sig"))
-        for _, href in LINK_RE.findall(strip_code(body)):
-            href = href.split("#")[0].strip()
-            if not href or href.startswith(("http://", "https://", "mailto:")):
-                continue
-            target = (bundle / href.lstrip("/")) if href.startswith("/") else (src.parent / href)
+    if "links" in layers:
+        known = {path: anchors(page) for path, page in pages.items()}
+        for page in pages.values():
             try:
-                referenced.add(rel(target.resolve(), bundle.resolve())[:-3])
-            except ValueError:
-                pass
-        for ref in as_list(concepts.get(cid, {}).get("relates_to")):
-            referenced.add(str(ref).lstrip("/")[:-3])
-    for cid in concepts:
-        if cid not in referenced:
-            rep.warn(cid, "W4", "孤儿页：没有页面链接到它")
+                for message in link_errors(page, bundle, known):
+                    report("links", page.path, message)
+            except (ValueError, OSError, yaml.YAMLError) as exc:
+                report("links", page.path, str(exc))
 
-    # 统计
-    by_type: dict[str, int] = {}
-    tiers = {"unverified": 0, "machine-confirmed": 0, "human-reviewed": 0}
-    expired = 0
-    for cid, meta in concepts.items():
-        t = str(meta.get("type", "?"))
-        by_type[t] = by_type.get(t, 0) + 1
-        tiers[trust_tier(meta)] += 1
-        if meta.get("stale_after"):
-            try:
-                if datetime.fromisoformat(str(meta["stale_after"]).replace("Z", "+00:00")) < datetime.now(timezone.utc):
-                    expired += 1
-            except ValueError:
-                pass
-
-    methods = [m for m in concepts.values() if m.get("type") == "AttackMethod"]
-    cov_count = {c: sum(1 for m in methods if m.get("coverage") == c) for c in COVERAGES}
-    if methods and cov_count["stub"] / len(methods) > 0.5:
-        rep.warn("methods", "W5", f"stub 占比 {cov_count['stub']}/{len(methods)} 超过 50%，检索会大面积落空")
-
-    papers_by_dir: dict[str, int] = {}
-    for cid, m in concepts.items():
-        if m.get("type") == "Paper":
-            parts = cid.split("/")
-            key = parts[1] if len(parts) > 1 else "?"
-            papers_by_dir[key] = papers_by_dir.get(key, 0) + 1
-
-    open_problems = [
-        (cid, m.get("severity"))
-        for cid, m in concepts.items()
-        if m.get("type") == "Problem" and m.get("problem_state") in {"open", "confirmed"}
-    ]
-    hypotheses_open = sum(
-        1 for m in concepts.values()
-        if m.get("type") == "Hypothesis" and m.get("status") != "deprecated"
-    )
-
-    stats = {
-        "concepts": len(concepts),
-        "reserved": len(reserved),
-        "by_type": dict(sorted(by_type.items())),
-        "method_coverage": cov_count,
-        "trust_tiers": tiers,
-        "stale": expired,
-        "open_problems": len(open_problems),
-        "open_by_severity": {
-            s: sum(1 for _, sev in open_problems if sev == s) for s in ("high", "medium", "low")
-        },
-        "open_hypotheses": hypotheses_open,
-        "papers_by_direction": dict(sorted(papers_by_dir.items())),
-        "errors": len(rep.errors),
-        "warnings": len(rep.warns),
-    }
-    return rep, stats
+    return failures, len(pages)
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", help="仓库根目录，默认本脚本上级目录")
-    ap.add_argument("--json", action="store_true")
-    args = ap.parse_args()
-
-    root = Path(args.root).resolve() if args.root else Path(__file__).resolve().parent.parent
-    bundle = root / "docs" / "wiki"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle", type=Path, default=BUNDLE)
+    parser.add_argument("--layer", choices=(*LAYERS, "all"), default="all")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    bundle = args.bundle.resolve()
     if not bundle.is_dir():
-        print(f"找不到 bundle: {bundle}", file=sys.stderr)
-        return 2
-
-    rep, stats = run(root, bundle)
-
+        parser.error(f"找不到 bundle: {bundle}")
+    layers = set(LAYERS if args.layer == "all" else [args.layer])
+    issues, pages = run(bundle, layers)
     if args.json:
-        print(json.dumps({
-            "stats": stats,
-            "errors": [{"page": s, "code": c, "message": m} for s, c, m in rep.errors],
-            "warnings": [{"page": s, "code": c, "message": m} for s, c, m in rep.warns],
-        }, ensure_ascii=False, indent=2))
-        return 1 if rep.errors else 0
-
-    print("=" * 64)
-    print("OKF v0.2 bundle 检查  ·  docs/wiki")
-    print("=" * 64)
-    print(f"概念文档      {stats['concepts']}  (另 {stats['reserved']} 个保留文件)")
-    for t, n in stats["by_type"].items():
-        print(f"  {t:<14}{n}")
-    mc = stats["method_coverage"]
-    print(f"方法覆盖      full {mc['full']} / partial {mc['partial']} / stub {mc['stub']}")
-    pd = stats["papers_by_direction"]
-    if pd:
-        print("论文方向      " + " / ".join(f"{k} {v}" for k, v in pd.items()))
-    tt = stats["trust_tiers"]
-    print(f"信任等级      human {tt['human-reviewed']} / machine {tt['machine-confirmed']} / unverified {tt['unverified']}")
-    print(f"过期待确认    {stats['stale']}")
-    print(f"open 问题     {stats['open_problems']}  (high {stats['open_by_severity']['high']} / medium {stats['open_by_severity']['medium']} / low {stats['open_by_severity']['low']})")
-    print(f"活跃假设      {stats['open_hypotheses']}")
-    print()
-
-    def dump(title: str, rows: list[tuple[str, str, str]]) -> None:
-        if not rows:
-            print(f"{title}：无")
-            return
-        print(f"{title} ({len(rows)})")
-        grouped: dict[str, list[tuple[str, str, str]]] = {}
-        for scope, code, msg in rows:
-            grouped.setdefault(code, []).append((scope, code, msg))
-        for code in sorted(grouped):
-            items = grouped[code]
-            print(f"  [{code}] {len(items)} 项")
-            for scope, _, msg in items[:5]:
-                print(f"    - {scope}: {msg}")
-            if len(items) > 5:
-                print(f"    ... 其余 {len(items) - 5} 项用 --json 查看")
-        print()
-
-    dump("错误", rep.errors)
-    dump("告警", rep.warns)
-
-    print("-" * 64)
-    if rep.errors:
-        print(f"结论：不通过（{len(rep.errors)} 错 / {len(rep.warns)} 警）")
-        return 1
-    print(f"结论：通过（{len(rep.warns)} 警）")
-    return 0
+        print(json.dumps({"pages": pages, "layers": sorted(layers), "errors": issues}, ensure_ascii=False, indent=2))
+    else:
+        for issue in issues:
+            print(f"[{issue['layer']}] {issue['page']}  {issue['message']}")
+        print(f"已检查 {pages} 个 Markdown 文件（{', '.join(sorted(layers))}），{len(issues)} 个错误。")
+    return int(bool(issues))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

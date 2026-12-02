@@ -1,0 +1,6 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: OKF 0.2 concept frontmatter
+type: object
+required: [type]
+properties:
+  type: {type: string, pattern: '\S'}

@@ -1,0 +1,11 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Model-related 论文
+type: object
+required: [frontmatter]
+properties:
+  frontmatter:
+    type: object
+    required: [type]
+    properties:
+      type:
+        const: Model-related
