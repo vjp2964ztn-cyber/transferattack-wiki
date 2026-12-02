@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 方向术语 · Input transformation-based
-description: Input transformation-based 论文常用术语。
+description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 related:
   - /adversarial-examples/glossary.md
   - /glossary.md

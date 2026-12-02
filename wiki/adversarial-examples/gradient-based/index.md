@@ -1,13 +1,13 @@
 # Gradient-based
 
-梯度估计、更新方向与迭代规则。
+这一方向关注每一步如何得到更新方向、如何使用历史状态，以及迭代预算怎样影响比较。 阅读时把更新规则与输入变换、目标函数和代理模型的变化分开记录，便于判断收益来自哪里。
 
 ## 目录
 
-* [论文](papers/index.md) - 每篇论文的原始 PDF 与章节。
-* [方向模板](template/index.md) - 本方向的实体模板和阅读提纲。
-* [个人思考](thoughts/index.md) - 用户和 agent 的阅读判断、疑问与想法。
+* [Gradient-based 论文](papers/index.md) - 查找涉及梯度估计、更新规则与迭代预算的论文与原文证据。
+* [Gradient-based 阅读模板](template/index.md) - 按章节记录梯度估计、更新规则与迭代预算。
+* [Gradient-based 个人思考](thoughts/index.md) - 记录围绕梯度估计、更新规则与迭代预算的判断、疑问和改进线索。
 
 ## 条目
 
-* [方向术语 · Gradient-based](glossary.md) - Gradient-based 论文常用术语。
+* [方向术语 · Gradient-based](glossary.md) - 解释梯度估计、更新规则与动量，便于区分当前估计与历史状态。

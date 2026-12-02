@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Reference
-description: 定位原文 References，保留相关工作所用条目编号。
+description: 从原文参考文献回查 FGSM、物理环境对抗样本和迁移性研究的条目编号。
 status: draft
 coverage: partial
 tags:

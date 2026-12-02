@@ -1,13 +1,13 @@
 # Advanced objective
 
-损失函数、特征目标及扰动约束。
+这一方向关注论文优化的量及其约束，包括损失项、特征表示和各目标项的权重。 读实验时核对目标变化是否有相应消融，以及比较组是否使用相同的模型、更新规则与预算。
 
 ## 目录
 
-* [论文](papers/index.md) - 每篇论文的原始 PDF 与章节。
-* [方向模板](template/index.md) - 本方向的实体模板和阅读提纲。
-* [个人思考](thoughts/index.md) - 用户和 agent 的阅读判断、疑问与想法。
+* [Advanced objective 论文](papers/index.md) - 查找涉及被优化的量、目标项权重、约束与分项消融的论文与原文证据。
+* [Advanced objective 阅读模板](template/index.md) - 按章节记录被优化的量、目标项权重、约束与分项消融。
+* [Advanced objective 个人思考](thoughts/index.md) - 记录围绕被优化的量、目标项权重、约束与分项消融的判断、疑问和改进线索。
 
 ## 条目
 
-* [方向术语 · Advanced objective](glossary.md) - Advanced objective 论文常用术语。
+* [方向术语 · Advanced objective](glossary.md) - 区分目标函数、特征目标与目标项权重，便于查阅损失设计。

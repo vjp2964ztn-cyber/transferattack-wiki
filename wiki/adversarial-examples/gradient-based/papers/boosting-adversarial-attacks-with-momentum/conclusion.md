@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Conclusion
-description: 定位 §5 Discussion 和 §6 Conclusion，并保留旧阅读判断。
+description: 查阅讨论和结论中的迁移解释、集成评估与留出模型表现，同时区分保留的阅读判断。
 status: draft
 coverage: partial
 tags:
@@ -21,7 +21,7 @@ related:
 - reference.md
 - abstract.md
 - experiment.md
-- ../../../research/notes/dim-confound.md
+- ../../../thoughts/notes/dim-confound.md
 ---
 
 # Conclusion

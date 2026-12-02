@@ -158,21 +158,68 @@ def paper_template_sections(page: Document) -> dict[str, str]:
     return {name: blocks[heading] for name, heading in PAPER_SECTIONS.items()}
 
 
-def group_labels(catalog: dict) -> dict[Path, tuple[str, str]]:
+@dataclass(frozen=True)
+class IndexLabel:
+    title: str
+    summary: str = ""
+    introduction: str = ""
+
+
+def group_labels(catalog: dict) -> dict[Path, IndexLabel]:
     groups = {
-        Path(): ("论文知识库", ""),
-        Path("template"): ("公共模板", "论文提纲与研究记录模板。"),
+        Path(): IndexLabel("论文知识库", introduction=catalog.get("introduction", "")),
+        Path("template"): IndexLabel(
+            "公共模板", "论文、个人思考与研究假设的写作提纲。",
+            "为原始 PDF 建章节页时使用论文提纲。记录读者判断时使用个人思考模板，"
+            "需要明确对照和判定标准时使用假设模板。",
+        ),
     }
     for domain, entry in catalog["domains"].items():
         domain_path = Path(domain)
-        groups[domain_path] = (entry["title"], entry["description"])
-        groups[domain_path / "research"] = ("领域研究记录", "跨方向的协议、笔记、假设与待核问题。")
+        groups[domain_path] = IndexLabel(entry["title"], entry["description"], entry.get("introduction", ""))
+        thoughts = domain_path / "thoughts"
+        groups[thoughts] = IndexLabel(
+            "跨方向思考", "跨方向的阅读笔记、研究假设、待核问题和评测资料。",
+            "这里汇集涉及多个方向的判断与待核事项。阅读笔记记录问题的来路，假设列出对照和判定标准，"
+            "问题页追踪证据缺口。比较论文结果时可查评测协议，核对实现时可查代码地图。",
+        )
+        groups[thoughts / "notes"] = IndexLabel(
+            "跨方向阅读笔记", "问题缘由、现有依据和作者的初步判断。",
+            "从这里追溯研究问题如何提出，以及判断依据来自哪些论文章节。"
+            "有明确对照和判定标准的后续研究见假设目录。",
+        )
+        groups[thoughts / "hypotheses"] = IndexLabel(
+            "可检验假设", "按条件、对照组和判定标准整理待验证的想法。",
+            "假设页说明要区分哪些解释、如何设计对照，以及什么结果支持或推翻判断。"
+            "验证状态和依赖项记录在各页。",
+        )
+        groups[thoughts / "problems"] = IndexLabel(
+            "待核问题", "影响结果解释或复现的证据缺口及其核验状态。",
+            "各条目记录需要核对的论文证据、实现路径或实验条件，以及关闭问题所需的证据。",
+        )
+        groups[thoughts / "template"] = IndexLabel(
+            "跨方向思考模板", "为阅读笔记、可检验假设和待核问题提供固定格式。",
+            "按记录的用途选择模板。笔记整理阅读判断，假设定义对照和判定条件，问题追踪可定位的证据缺口。",
+        )
         for direction, entry in entry["directions"].items():
             scope = domain_path / direction
-            groups[scope] = (entry["title"], entry["description"])
-            groups[scope / "papers"] = ("论文", "每篇论文的原始 PDF 与章节。")
-            groups[scope / "thoughts"] = ("个人思考", "用户和 agent 的阅读判断、疑问与想法。")
-            groups[scope / "template"] = ("方向模板", "本方向的实体模板和阅读提纲。")
+            title = entry["title"]
+            focus = entry.get("reading_focus", "主要贡献与实验依据")
+            question = entry.get("thought_question", "哪些证据能够支撑当前的阅读判断？")
+            groups[scope] = IndexLabel(title, entry["description"], entry.get("introduction", ""))
+            groups[scope / "papers"] = IndexLabel(
+                f"{title} 论文", f"查找涉及{focus}的论文与原文证据。",
+                f"此处按原始标题列出 `type: {title}` 的论文。每篇论文的索引直达 PDF、章节与已归档图表。"
+                f"阅读时重点核对{focus}。",
+            )
+            groups[scope / "thoughts"] = IndexLabel(
+                f"{title} 个人思考", f"记录围绕{focus}的判断、疑问和改进线索。",
+                f"{question} 此处保存用户和 agent 的阅读判断，通常关联相关论文的具体章节和对照证据。",
+            )
+            groups[scope / "template"] = IndexLabel(
+                f"{title} 阅读模板", f"按章节记录{focus}。",
+                f"在本方向登记论文时，这份提纲为各章提供记录重点。优先标出{focus}对应的原文位置。",
+            )
     return groups
 
 
@@ -188,8 +235,10 @@ def global_paper_navigation(catalog: dict) -> list[str]:
     lines = ["", "## 论文类型（`type`）", ""]
     for domain, entry in catalog["domains"].items():
         domain_path = quote(domain)
-        lines.append(f"* [{markdown_label(entry['title'])}]({domain_path}/index.md) - "
-                     f"{markdown_label(entry['description'])}")
+        lines.append(
+            f"* [{markdown_label(entry['title'])}]({domain_path}/index.md) · "
+            f"[跨方向思考]({domain_path}/thoughts/index.md) - {markdown_label(entry['description'])}"
+        )
         for direction, metadata in entry["directions"].items():
             href = f"{domain_path}/{quote(direction)}"
             lines.append(
@@ -214,31 +263,47 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
 
     for folder, chapters in paper_folders.items():
         first = next(iter(chapters.values()))
-        summary = (chapters["abstract"].meta or {}).get("description", "") if "abstract" in chapters else ""
-        labels[folder.relative_to(bundle)] = (first.meta["paper_title"], str(summary))
+        abstract = chapters.get("abstract")
+        summary = (abstract.meta or {}).get("description", "") if abstract else ""
+        paper_type = first.meta.get("type", "")
+        introduction = f"论文类型为 `{paper_type}`。章节条目标明 PDF 起始页，图表附件可单独查看。"
+        if summary and paper_type:
+            introduction = f"{summary}\n\n{introduction}"
+        labels[folder.relative_to(bundle)] = IndexLabel(first.meta["paper_title"], str(summary), introduction)
         assets = folder / PAPER_ASSETS
         folders.add(assets)
-        labels[assets.relative_to(bundle)] = ("附件", "原文图片、图表和补充文件。")
+        labels[assets.relative_to(bundle)] = IndexLabel(
+            "原文图表与附件", "单独查看论文图表与补充文件。",
+            "这里收录从 PDF 归档的图表和补充材料。章节中保留图号与原文页码，便于回看上下文。",
+        )
 
     indexes = {}
     for folder in sorted(folders):
-        title, description = labels.get(folder.relative_to(bundle), (folder.name, ""))
+        label = labels.get(folder.relative_to(bundle), IndexLabel(folder.name))
         sections = {}
         for child in sorted(p for p in folders if p.parent == folder):
             if folder == bundle and child.name in catalog["domains"]:
                 continue
-            child_title, child_description = labels.get(child.relative_to(bundle), (child.name, ""))
+            child_label = labels.get(child.relative_to(bundle), IndexLabel(child.name))
             sections.setdefault("目录", []).append(
-                (child_title, f"{quote(child.name)}/index.md", child_description)
+                (child_label.title, f"{quote(child.name)}/index.md", child_label.summary)
             )
         if folder in paper_folders:
-            sections["原文"] = [("原始 PDF", PAPER_PDF, "")]
-            for name, label in PAPER_SECTIONS.items():
-                page = paper_folders[folder].get(name)
+            chapters = paper_folders[folder]
+            sections["原文"] = [("原始 PDF", PAPER_PDF, "归档全文与原始图表。")]
+            origin = paper_origin(next(iter(chapters.values())).meta or {})
+            if origin:
+                href = quote(origin, safe=":/?#[]@!$&'()*+,;=%")
+                sections["原文"].append(("原文来源", f"<{href}>", "核对公开版本和书目信息。"))
+            for name, heading in PAPER_SECTIONS.items():
+                page = chapters.get(name)
                 if page:
-                    summary = str((page.meta or {}).get("description") or "")
-                    sections.setdefault("章节", []).append((label, page.path.name, summary))
-            description = ""
+                    meta = page.meta or {}
+                    summary = "" if name == "abstract" and label.summary else str(meta.get("description") or "")
+                    page_start = re.fullmatch(r"paper\.pdf#page=([1-9][0-9]*)", str(meta.get("resource", "")))
+                    if page_start:
+                        summary = f"PDF 第 {page_start.group(1)} 页起。{summary}"
+                    sections.setdefault("章节", []).append((heading, page.path.name, summary))
         elif folder.name == PAPER_ASSETS and folder.parent in paper_folders:
             if folder.is_dir():
                 for asset in sorted(folder.iterdir()):
@@ -258,7 +323,8 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
                 sections.setdefault(section, []).append((name, quote(path.name), summary))
 
         lines = ['---', 'okf_version: "0.2"', '---', ''] if folder == bundle else []
-        lines.append(f"# {title}")
+        lines.append(f"# {label.title}")
+        description = label.introduction or label.summary
         if description:
             lines.extend(["", description])
         if folder == bundle and catalog["domains"]:
@@ -271,7 +337,12 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
                 blurb = f" - {markdown_label(summary)}" if summary else ""
                 lines.append(f"* [{markdown_label(name)}]({href}){blurb}")
         if not sections and (folder != bundle or not catalog["domains"]):
-            lines.extend(["", "暂无条目。"])
+            empty = {
+                "papers": "本方向暂无已归档论文。",
+                "thoughts": "本方向暂无思考记录。",
+                PAPER_ASSETS: "本论文暂无单独归档的附件。",
+            }
+            lines.extend(["", empty.get(folder.name, "暂无条目。")])
         indexes[folder / "index.md"] = "\n".join(lines) + "\n"
     return indexes
 

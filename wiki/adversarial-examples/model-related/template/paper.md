@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 论文模板 · Model-related
-description: Model-related 论文的阅读提纲。
+description: 记录源模型与评测模型、检查点、预处理和模型间对照。
 for_type: Model-related
 defaults:
   status: draft

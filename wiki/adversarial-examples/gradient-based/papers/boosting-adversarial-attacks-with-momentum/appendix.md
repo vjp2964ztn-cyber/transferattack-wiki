@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Appendix
-description: 定位原文 Appendix，补充范数约束和有目标设定下的评估。
+description: 从 Tables 4–7 查阅 L2 约束和有目标设定下的补充评估。
 status: draft
 coverage: partial
 tags:

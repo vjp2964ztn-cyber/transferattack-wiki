@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 个人思考模板
-description: 记录阅读判断和依据，按需分析优点、缺点、局限、新颖性和改进方向。
+description: 记录一个阅读判断及其证据，按问题选写优点、局限、新颖性或改进方向。
 for_type: Reflection
 defaults:
   status: draft

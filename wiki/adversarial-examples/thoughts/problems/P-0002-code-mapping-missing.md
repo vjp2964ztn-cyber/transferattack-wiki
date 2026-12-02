@@ -1,7 +1,7 @@
 ---
 type: Problem
 title: 方法页的 resource 字段未在真实仓库中核对，文档↔代码核查链路是断的
-description: codebase-map 的映射表全部未勾选，resource 路径按上游常见布局推断，未验证。
+description: 核对旧文档所引用的 TransferAttack 实现路径。当前映射待验证，会影响实验复现。
 tags: [code-anchor, automation]
 generated:
   by: workbuddy/agent
@@ -20,8 +20,8 @@ problem_type: P-BROKEN
 problem_state: open
 severity: high
 related:
-  - /adversarial-examples/research/codebase-map.md
-  - /adversarial-examples/research/hypotheses/H-0001-dim-confound.md
+  - /adversarial-examples/thoughts/codebase-map.md
+  - /adversarial-examples/thoughts/hypotheses/H-0001-dim-confound.md
 ---
 
 # P-0002 方法 ↔ 代码映射缺失

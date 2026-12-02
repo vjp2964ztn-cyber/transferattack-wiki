@@ -1,7 +1,7 @@
-# 方向模板
+# Generation-based 阅读模板
 
-本方向的实体模板和阅读提纲。
+在本方向登记论文时，这份提纲为各章提供记录重点。优先标出生成器的训练目标、训练数据、测试流程和测试时迁移对应的原文位置。
 
 ## 条目
 
-* [论文模板 · Generation-based](paper.md) - Generation-based 论文的阅读提纲。
+* [论文模板 · Generation-based](paper.md) - 分别记录生成器的训练数据、目标、测试流程和迁移证据。

@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 方向术语 · Gradient-based
-description: Gradient-based 论文常用术语。
+description: 解释梯度估计、更新规则与动量，便于区分当前估计与历史状态。
 related:
   - /adversarial-examples/glossary.md
   - /glossary.md

@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Acknowledge
-description: 定位原文 Acknowledgements，记录资助出处。
+description: 查阅作者致谢和资助来源，项目编号可在原文对应段落核对。
 status: draft
 coverage: partial
 tags:

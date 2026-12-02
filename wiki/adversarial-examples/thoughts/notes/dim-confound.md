@@ -1,7 +1,7 @@
 ---
 type: Reflection
 title: MI-FGSM 在 ViT 上的增益可能主要来自 DIM 的隐式增强，而非动量本身
-description: 一个关于归因混淆的怀疑：多数实验把 MI-FGSM 与 DIM 绑在一起测，导致动量的贡献被高估。
+description: 追踪一条待验证的阅读判断：同用 DIM 时，在 ViT 上观察到的增益能否单独归因于动量？
 tags: [note, example, vit, dim]
 generated:
   by: workbuddy/agent
@@ -18,7 +18,7 @@ sources:
 related:
   - /adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/experiment.md
   - /adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/method.md
-  - /adversarial-examples/research/hypotheses/H-0001-dim-confound.md
+  - /adversarial-examples/thoughts/hypotheses/H-0001-dim-confound.md
 ---
 
 # MI-FGSM 在 ViT 上的增益可能主要来自 DIM

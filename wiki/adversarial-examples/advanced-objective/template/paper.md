@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 论文模板 · Advanced objective
-description: Advanced objective 论文的阅读提纲。
+description: 定位变更的损失项、特征目标或约束，并记录对比实验的控制条件。
 for_type: Advanced objective
 defaults:
   status: draft

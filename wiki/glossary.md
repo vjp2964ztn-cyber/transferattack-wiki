@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 公共术语表
-description: 论文、个人思考、来源与验证状态的通用含义。
+description: 说明论文、阅读思考、来源和核验等级这四类信息在知识库中的含义。
 related:
   - /paper-reading.md
   - /adversarial-examples/glossary.md

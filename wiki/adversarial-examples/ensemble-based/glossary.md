@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 方向术语 · Ensemble-based
-description: Ensemble-based 论文常用术语。
+description: 解释代理集成、集成位置和集成权重，帮助阅读多模型组合。
 related:
   - /adversarial-examples/glossary.md
   - /glossary.md

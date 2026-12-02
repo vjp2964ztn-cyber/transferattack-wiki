@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Introduction
-description: 定位 §1。引言描述白盒效果、迁移性与黑盒评估的研究问题。
+description: 说明白盒效果与迁移性的取舍、无法查询目标模型时的研究问题，并展示原文 Figure 1。
 status: draft
 coverage: partial
 tags:

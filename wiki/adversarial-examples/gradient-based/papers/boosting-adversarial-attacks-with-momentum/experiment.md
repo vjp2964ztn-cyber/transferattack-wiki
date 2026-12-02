@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Experiment
-description: 定位 §4 Experiments。涵盖测试设置、单模型和集成对照。
+description: 查阅数据与模型设置、单模型基线和集成对照，并定位 Table 1–3 和竞赛结果。
 status: draft
 coverage: partial
 tags:
@@ -21,7 +21,7 @@ related:
 - acknowledge.md
 - conclusion.md
 - appendix.md
-- ../../../research/notes/dim-confound.md
+- ../../../thoughts/notes/dim-confound.md
 ---
 
 # Experiment

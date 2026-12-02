@@ -1,7 +1,7 @@
-# 方向模板
+# Advanced objective 阅读模板
 
-本方向的实体模板和阅读提纲。
+在本方向登记论文时，这份提纲为各章提供记录重点。优先标出被优化的量、目标项权重、约束与分项消融对应的原文位置。
 
 ## 条目
 
-* [论文模板 · Advanced objective](paper.md) - Advanced objective 论文的阅读提纲。
+* [论文模板 · Advanced objective](paper.md) - 定位变更的损失项、特征目标或约束，并记录对比实验的控制条件。
