@@ -1,0 +1,64 @@
+# papers 方向注册表
+#
+# 这里是 /papers/ 分目录的唯一事实来源。wiki_check.py 读这张表校验：
+#   1. 每个 id 必须在 /papers/ 下有同名目录，且目录内有 index.md
+#   2. 每篇 type: Paper 的文件必须落在某个已注册方向的目录里
+#   3. methods 里列的方法必须在 /methods/ 下有页面
+#
+# 论文归属规则只有一条：**目录即方向**。
+# 论文页不写方向字段，一篇只在一个目录里；一篇论文只回答一个问题，
+# 硬要给它挂两个方向，等于承认这个分类法没分清问题。
+#
+# 新增方向：加一段 + 建目录 + 写 index.md + 在 conventions.md 词表登记。
+#
+# 判据写的是「什么该进来」，也写了「什么不要进来」——后者更重要，
+# 没有边界的分类法最后所有东西都会挤进第一个维度。
+
+- id: gradient
+  title: 梯度与更新规则
+  question: 梯度怎么算、迭代方向怎么定
+  admit: 方法的核心改动发生在反向传播之后、施加扰动之前。去掉它的输入变换和目标函数，方法本身仍成立。
+  reject: 只是在输入上加变换（→ transform）；只换损失（→ objective）
+  methods: [fgsm, i-fgsm, mi-fgsm, ni-fgsm, vmi-fgsm, vni-fgsm, emi-fgsm, ai-fgtm, gra, gnp, mig, fgsra, anda, mef]
+
+- id: transform
+  title: 输入变换与数据增强
+  question: 送进模型的那张图长什么样
+  admit: 通过对输入做变换、缩放、混合、采样得到梯度或期望梯度，来抹掉模型特有特征。
+  reject: 变换只是实现细节、方法主张在别处（→ 按主张归类）
+  methods: [tim, dim, sim, admix, odi]
+
+- id: objective
+  title: 目标函数与损失设计
+  question: 优化什么
+  admit: 改的是损失、logit 组合、特征距离或扰动约束；同一套梯度更新可直接套用。
+  reject: 加了新模型结构（→ model）；目标是生成器训练（→ generation）
+  methods: [aa, potrip, logit, cfm, fft]
+
+- id: model
+  title: 代理模型与集成
+  question: 用哪个（哪些）模型做代理
+  admit: 主张落在代理模型的选择、集成方式、架构差异或特征谱上，而不是攻击迭代本身。
+  reject: 只是拿 ViT 当受害模型做评测（那是 /models/ 的事，不是论文方向）
+  methods: [sasd-ws, rfcoa]
+
+- id: generation
+  title: 生成式攻击
+  question: 扰动由另一个网络生成
+  admit: 有独立的生成器 / 元学习器 / 注意力模块负责产出扰动，梯度不再直接写进图像。
+  reject: 用梯度攻击去训练生成器（→ gradient 或 objective）
+  methods: [ttp, m3d, aim]
+
+- id: mechanism
+  title: 迁移性机理
+  question: 为什么能迁移
+  admit: 论文的目的是解释而不是提出方法。特征是分析、可视化、上界推导、消融归因。
+  reject: 提出方法顺带解释了两句（→ 按方法归）
+  methods: []
+
+- id: evaluation
+  title: 评测与综述
+  question: 怎么比才算数
+  admit: 评测协议、benchmark、复现研究、survey、对既有结论的再检验。
+  reject: 单篇论文的消融实验（那是论文自己的部分，不是独立方向）
+  methods: []
