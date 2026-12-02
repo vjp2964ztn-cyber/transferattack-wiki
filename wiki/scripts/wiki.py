@@ -239,7 +239,7 @@ def create(args, bundle: Path, catalog: dict) -> int:
     scope = Path(args.scope)
     scope_types = direction_types(catalog)
     if scope not in scope_types:
-        raise ValueError(f"未注册领域或方向: {args.scope!r}，见 schema/catalog.yaml")
+        raise ValueError(f"未注册领域或方向: {args.scope!r}，见 wiki/schema/catalog.yaml")
     ingest = args.command == "ingest"
     entity_type = scope_types[scope] if ingest else "Reflection"
     title = args.title.strip()
@@ -251,7 +251,7 @@ def create(args, bundle: Path, catalog: dict) -> int:
 
     folder = bundle / scope / ("papers" if ingest else "thoughts")
     if not folder.is_dir():
-        raise ValueError(f"缺少目录 {folder}，先运行 scripts/wiki.py index")
+        raise ValueError(f"缺少目录 {folder}，先运行 python wiki/scripts/wiki.py index")
     if not folder.resolve().is_relative_to(bundle):
         raise ValueError(f"目标目录越出 bundle: {folder}")
     path = folder / (slug if ingest else f"{slug}.md")
