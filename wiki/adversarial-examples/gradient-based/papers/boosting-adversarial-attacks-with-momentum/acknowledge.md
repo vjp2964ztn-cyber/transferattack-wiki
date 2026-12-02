@@ -25,4 +25,21 @@ related:
 
 [查看原始 PDF](paper.pdf#page=8)
 
-致谢列出国家自然科学基金、北京市自然科学基金、清华大学天工智能计算研究院及 NVIDIA NVAIL 计划等支持。项目编号和其他机构见 PDF 第 8 页致谢原文。
+<!-- pdf-extraction:start -->
+
+## 原文
+
+```text
+Acknowledgements
+The work is supported by the National NSF of China
+(Nos. 61620106010, 61621136008, 61332007, 61571261 and
+U1611461), Beijing Natural Science Foundation (No. L172037),
+Tsinghua Tiangong Institute for Intelligent Computing and the
+NVIDIA NVAIL Program, and partially funded by Microsoft Re-
+search Asia and Tsinghua-Intel Joint Research Institute.
+3Source code is available at https://github.com/dongyp13/
+Targeted-Adversarial-Attacks.
+8
+```
+
+<!-- pdf-extraction:end -->

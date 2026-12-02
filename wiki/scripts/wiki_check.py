@@ -19,6 +19,7 @@ from jsonschema.exceptions import SchemaError
 from wiki_format import BUNDLE, RESERVED, SCHEMA, SLUG, Document, direction_types, expected_indexes
 from wiki_format import group_labels, load_config, read_document
 from wiki_format import PAPER_PDF, PAPER_SECTIONS, paper_origin, paper_scope, paper_template_sections, require_pdf
+from paper_pdf import BEGIN, END, MANIFEST, extract_paper, extraction_requests
 
 LAYERS = ("okf", "schema", "links")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -123,6 +124,37 @@ def paper_key(resource: str):
     return host, path, uri.query
 
 
+def extraction_errors(bundle: Path, folder: Path, chapters: list[Document]):
+    manifest = folder / MANIFEST
+    try:
+        if not manifest.resolve().is_relative_to(bundle):
+            raise ValueError("PDF 提取清单越出 bundle")
+        requests = extraction_requests(manifest)
+        expected = extract_paper(folder / PAPER_PDF, *requests)
+        if json.loads(manifest.read_text(encoding="utf-8")) != expected.manifest:
+            yield manifest, "PDF 提取清单与归档原文不一致"
+    except (ValueError, OSError) as exc:
+        yield manifest, f"无法核对 PDF 提取结果：{exc}"
+        return
+
+    if set(expected.chapters) != {page.path.stem for page in chapters}:
+        yield manifest, "PDF 提取清单与实际章节页不一致"
+    for page in chapters:
+        section = page.path.stem
+        span = expected.manifest["sections"].get(section)
+        if span is None:
+            continue
+        if (page.body.count(BEGIN) != 1 or page.body.count(END) != 1
+                or expected.block(section) not in page.body):
+            yield page.path, "原文或图表区块与归档 PDF 提取结果不一致"
+        if (page.meta or {}).get("resource") != f"{PAPER_PDF}#page={span['start'][0]}":
+            yield page.path, "章节起始页与 PDF 提取结果不一致"
+    for name, content in expected.images.items():
+        image = folder / "assets" / name
+        if not image.resolve().is_relative_to(bundle) or not image.is_file() or image.read_bytes() != content:
+            yield image, "原文图表缺失或与归档 PDF 提取结果不一致"
+
+
 def paper_errors(bundle: Path, folder: Path, chapters: list[Document], paper_ids: dict):
     if not SLUG.fullmatch(folder.name):
         yield folder, "论文目录名应为论文标题的小写连字符形式"
@@ -139,6 +171,8 @@ def paper_errors(bundle: Path, folder: Path, chapters: list[Document], paper_ids
     if not chapters:
         yield folder, "论文目录至少需要一篇章节页"
         return
+    if page_count is not None:
+        yield from extraction_errors(bundle, folder, chapters)
 
     title = (chapters[0].meta or {}).get("paper_title")
     origin = paper_origin(chapters[0].meta or {})
