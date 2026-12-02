@@ -1,194 +1,68 @@
-# 架构说明
+# 架构
 
-本文件写**构造与设计决策**：每层为什么这样分、每个字段为什么存在、哪些方案被否决过以及原因。
-格式细节见 [`docs/wiki/meta/conventions.md`](docs/wiki/meta/conventions.md)，日常操作见 [`README.md`](README.md)，agent 规程见 [`AGENTS.md`](AGENTS.md)。
+`wiki/` 是 [OKF 0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) bundle 根目录。首页声明 `okf_version: "0.2"`。每一层的 `index.md` 用 Markdown 链接和一句话描述披露下一级内容，`log.md` 按日期倒序记录变更。
 
-## 一、分层依据：能不能当依据
-
-目录不按主题切，按**可信度**切。同一个"ViT 迁移性"话题，素材可能分散在四处，它们的可信度完全不同：
-
+```text
+wiki/
+├── index.md
+├── log.md
+├── glossary.md
+├── template/                        公共模板
+├── paper-reading.md                 公共阅读与引用约定
+└── adversarial-examples/
+    ├── glossary.md
+    ├── research/                    跨方向的协议、笔记、假设和问题
+    ├── gradient-based/
+    ├── input-transformation-based/
+    ├── advanced-objective/
+    ├── model-related/
+    ├── ensemble-based/
+    └── generation-based/
+        ├── index.md
+        ├── glossary.md
+        ├── schema.yaml
+        ├── template/
+        ├── papers/
+        │   └── <论文标题>/
+        │       ├── index.md
+        │       ├── paper.pdf
+        │       ├── <章节名>.md
+        │       └── assets/
+        └── thoughts/
 ```
-事实层  methods/ models/        有 resource 可核对，错了能查出来
-论文层  papers/                 有 sources 可追溯，是证据而非结论
-判断层  notes/ hypotheses/      允许错，但必须标出来、必须可被推翻
-验证层  experiments/ findings/  有实验支撑，且写清边界
-```
 
-再加两条横切：`meta/` 存规则（约定、代码地图、评测口径、模板），`problems/` 存问题台账。
+每个子方向使用这套内部结构。`schema/catalog.yaml` 登记领域、方向、显示名和范围。论文目录表达主要研究方向，原文只登记一次。Model-related 侧重单个模型及其性质，Ensemble-based 侧重多模型组合。跨方向的评测协议和研究笔记放在领域的 `research/`。
 
-**为什么不用"方法/模型/优化/评估"这种主题分层？** 主题分层无法回答"这条能不能信"，而 agent 检索时最需要的恰是这个。同一目录下 `fgsm.md`（有正文）和 `dim.md`（占位）在主题上等价，在可信度上不等价——分层必须让这个差异在路径上就可见。
+仓库根目录的 `schema/` 存放方向配置和共用校验规则。`scripts/` 提供投喂、创建思考页、刷新索引和校验的入口。[操作手册](AGENTS.md)
 
-**为什么判断层要单独存在？** 感悟如果不收，思考就流失；如果混进事实层，agent 会把"你觉得"当"已确认"。唯一解法是物理隔开 + 强制标注，而不是靠 agent 自觉。
+## 模板与论文
 
-## 二、单页构造
+模板也是 OKF 概念，带有 `type: Template`、目标类型 `for_type`、初始 `defaults` 和正文提纲。论文模板的 `for_type` 填子方向名称。公共论文提纲用 `for_type: direction` 标记待填写的方向。个人思考和研究记录可用公共模板，方向模板优先。
+
+每篇论文用标题的连字符形式建目录。章名依次为 `abstract`、`introduction`、`related-work`、`method`、`experiment`、`acknowledge`、`conclusion`、`reference`、`appendix`。按原文创建实际存在的章节，致谢和附录可省略。每个章节用 `section` 标明章名，`type` 填子方向名称，`resource` 指向同目录的 PDF，可附 `#page=N`。来源写入 `sources`，论文标题写入 `paper_title`，供索引展示。
+
+每篇论文的 `assets/` 保存原图、图表和补充文件。章节用相对路径引用附件，附件索引随论文索引更新。
+
+子方向的 `thoughts/` 保存用户和 agent 的个人思考。页面用 `related` 关联论文章节，用 `generated.by` 记录生成者。
+
+## 关联检索
+
+`related` 是本库的 OKF frontmatter 扩展。它列出可继续检索的章节、个人思考和研究假设。条目可以是从 bundle 根出发的 `/路径/页面.md` 或相对当前页的路径。每篇论文的所有章节都须能沿 `related` 互相到达。
 
 ```yaml
----
-type: AttackMethod                # 必填，唯一规范强制字段
-title: MI-FGSM
-description: 一句话说清它改了什么   # agent 判断是否打开全文的唯一依据
-resource: repo://transferattack/attack/gradient_method/mi_fgsm.py
-tags: [gradient-based, momentum]
-coverage: partial                 # stub | partial | full（本库扩展）
-generated: { by: workbuddy/agent, at: 2026-12-02T11:05:00+08:00 }
-verified:  [{ by: workbuddy/agent, at: 2026-12-02T11:05:00+08:00 }]
-status: draft                     # draft | stable | deprecated
-stale_after: 2027-06-02T00:00:00+08:00
----
+related:
+  - experiment.md
+  - /adversarial-examples/research/notes/dim-confound.md
 ```
 
-方法页正文六段：一句话 / 做法 / 关键参数 / 迁移性证据 / **已知失效场景** / **与相邻方法的差异**。
+## 校验层
 
-### 几个字段的取舍
-
-| 字段 | 为什么不能省 |
+| 层 | 检查对象 |
 |---|---|
-| `resource` | 有它才能"读代码而不是读描述"。方法文档与代码默认值不一致，是这类仓库最高频的真问题 |
-| `coverage` | OKF 的 `status` 表达不了"内容完整度"。26 个占位页靠它免于被当结论引用 |
-| `sources[].id` + 正文 `[^id]` | 精确到**哪一句话**没出处。整页挂出处时，混引多篇的页面无法核对 |
-| `stale_after` | 代码一重构，方法页自动进待确认队列，而不是悄悄变成错的 |
-| `verified[].by` | 信任等级由**验证者身份**推导，不看数量。谁写的 ≠ 谁确认过的 |
+| `okf` | 可解析的 YAML frontmatter、非空 `type`、保留索引和日期日志。OKF 中的来源、生成和核验字段可选。 |
+| `schema` | 按 [页面 JSON Schema](schema/entities.yaml) 检查 frontmatter、各类型必填字段和 Markdown 章节，并检查方向布局、论文重复登记及索引同步。 |
+| `links` | 正文、引用式 Markdown 链接、图片、`resource`、`sources[].resource` 和 `related`。本地路径须在 bundle 内且可解析，`related` 须指向其他概念页，Markdown 锚点须存在。脚注须同时有正文定义和相应来源 ID。外部 HTTP(S) 链接检查格式。 |
 
-所有时间戳必须带时区。不带时区的时间跨机器比较会算错，而且错得很安静。
+每个子方向的 `schema.yaml` 约束该方向的章节页。论文投喂和全库巡检都执行共用规则和方向规则，并检查原始 PDF、页码范围、章节命名与章节间的可达性。
 
-## 三、两条链路
-
-**检索链路**（有人提问）
-
-```
-index.md → 子目录 index.md → frontmatter 过滤（coverage / status / verified）
-        → 正文 → resource 指向的代码 / sources 指向的论文
-```
-
-关键是**渐进式披露**：每个目录都有 `index.md`，agent 逐层收敛，不必把 50 个文件塞进上下文。这也是 `index.md` / `log.md` 被定为保留名的原因——它们是导航枢纽，不是概念页。
-
-**巡检链路**（定期体检）
-
-```
-wiki_check.py（机械：格式、链接、路径、编号）
-      ↓ 通过
-语义比对（文档参数 vs 代码签名 / 页面数字 vs 论文表格 / 跨页同一事实）
-      ↓
-problems/P-xxxx 落账，原文只降 status，不改结论
-```
-
-### 为什么禁止静默修复
-
-发现问题直接改原文使其自洽，是看起来最负责、实际最有害的做法：矛盾被抹平成自洽的假知识，下一个人再也发现不了。所以规矩是**只落账不改结论**——原文 `status` 降为 `draft`，问题页用 `relates_to` 回链。
-
-## 四、问题台账
-
-`type: Problem` 在 OKF 之上加三个字段，因为 `status` 表达不了"处理到哪一步"：
-
-```yaml
-problem_type: P-CONFLICT   # P-CONFLICT|P-UNSOURCED|P-GAP|P-STALE|P-BROKEN|P-AMBIG|P-RISK
-problem_state: open        # open|confirmed|fixed|wontfix
-severity: high             # high|medium|low
-resolution: <怎么验证的>    # fixed 时必填
-```
-
-编号 `P-0001` 一次性占用不复用。`fixed` 必须写清**怎么验证的**（跑了什么、对比了什么），只写"已修复"不合格。
-
-一个条目要成立，必须同时满足：可指认（能指到文件/行号/数字）、有证据（引用代码或论文位置）、有影响（会让复现或结论出错）。措辞偏好、排版、"建议补充更多内容"都不算。
-
-## 五、论文层：目录即方向
-
-```
-papers/
-├── directions.yaml    ← 方向注册表，唯一事实来源
-├── index.md           ← 方向表（自动生成）
-├── gradient/          梯度与更新规则
-├── transform/         输入变换与数据增强
-├── objective/         目标函数与损失设计
-├── model/             代理模型与集成
-├── generation/        生成式攻击
-├── mechanism/         迁移性机理
-└── evaluation/        评测与综述
-```
-
-划分依据是**攻击流程的哪个环节被改动了**，不是技术流派。好处是每个方向都能对上一组代码目录（`gradient/` ↔ `gradient_method/`，`transform/` ↔ `input_transformation/`），agent 能从论文直接跳到实现。
-
-`directions.yaml` 每个方向四项：`question`（问什么问题）、`admit`（什么该进来）、`reject`（什么不要进来）、`methods`（对应方法页）。
-
-**`reject` 比 `admit` 重要。** 没有边界的分类法，最后所有东西都会挤进第一个维度。
-
-### 被否决的方案
-
-早期版本给论文加过 `also_relevant_to: [transform, evaluation]` 字段来表达"一篇论文跨两个方向"。已删除，理由：
-
-- 一篇论文只回答一个问题。硬要挂两个方向，通常说明**方向划分本身没分清问题**——那时该改的是划分，不是给论文加备注
-- 同一篇论文被方法页、笔记多处引用是正常的，那属于 `sources` 交叉引用，不需要在 `papers/` 里复制
-
-同理，`inbox/`（待归类）也被删了：它与"每篇必须有方向"自相矛盾，且"待归类"桶最终会变成第二个根目录。
-
-### 索引表是生成的
-
-`papers/index.md` 与各方向页的表格位于 `<!-- auto:dirs -->` / `<!-- auto:dir -->` 标记之间，由 `scripts/papers_index.py` 按 frontmatter 渲染。手改会被下次刷新覆盖。
-
-这么做不是为了省事，是为了**消除两处不一致**：方向表与文件实际位置一旦不同步，agent 会导航到错的地方，而且不报错——只会静默返回错内容。
-
-## 六、检查码全表
-
-`E` 级阻塞（exit 1），`W` 级提示。
-
-| 码 | 检查内容 |
-|---|---|
-| E1 | `index.md` / `log.md` 是保留名，不得带 `type` |
-| E2 | 缺少 frontmatter |
-| E3 | 缺少必填字段 `type` |
-| E4 | `status` 非法 |
-| E5 | `coverage` 非法 |
-| E6 | `generated` 缺失，或缺 `by` / `at` |
-| E7 | Actor 格式非法（应 `human:x` / `name/model` / `process:x`） |
-| E8 | 时间不是 ISO 8601 带时区 |
-| E9 | `verified` 条目不是 `{by, at}` 映射 |
-| E10 | `sources` 条目缺 `resource` |
-| E11 | 正文脚注 `[^id]` 在 `sources` 里没有对应条目 |
-| E12 | `relates_to` 指向不存在的文件 |
-| E13 | 概念页正文断链 |
-| E14 | `resource` 指向的仓库路径不存在 |
-| E15 | 问题页路径不合 `problems/P-xxxx-<slug>.md` |
-| E16 | `problem_type` / `problem_state` / `severity` 取值非法 |
-| E17 | `problem_state: fixed` 但缺 `resolution` |
-| E18 | 问题编号重复 |
-| E19 | `index.md` / `log.md` 断链（入口断链比正文断链更致命） |
-| E20 | 论文页不在 `papers/<已注册方向>/` 下 |
-| E21 | 注册方向缺目录或缺 `index.md` |
-| E22 | 论文页写了方向字段（方向由目录唯一决定） |
-| W1 | `type` 不在本库词表内 |
-| W2 | 已过 `stale_after` |
-| W3 | `coverage` 非 stub 但缺正文段 |
-| W4 | 孤儿页（没有任何页面链接到它） |
-| W5 | `stub` 占比超过 50% |
-| W7 | 论文文件名不是论文名（如「作者-年份」式） |
-
-检查器自带一个缩进感知的 YAML 子集解析器，不依赖 PyYAML——本库要在别人机器上直接可跑，少一个安装步骤就少一次放弃。
-
-## 七、新增东西的动作
-
-**加一个论文方向**
-
-1. `docs/wiki/papers/directions.yaml` 加一段（写好 `reject`）
-2. 建 `docs/wiki/papers/<id>/`，写 `index.md`（一句定位语即可，判据由脚本渲染）
-3. `python3 scripts/papers_index.py` 刷新
-4. `python3 scripts/wiki_check.py` 确认 E21 不再触发
-
-**加一个 `type`**
-
-先在 `conventions.md` 的 type 词表登记，否则报 W1。新增类型必须同时说明：放哪个目录、正文固定哪几段、`stale_after` 取多久。
-
-**加一个检查规则**
-
-写进 `scripts/wiki_check.py` 后，**必须注入一个违规样例验证它真的会触发**，再删掉样例。没验证过的规则等于没写。
-
-## 八、已知局限
-
-| 局限 | 现状 | 缓解 |
-|---|---|---|
-| `resource` 路径未经真实仓库核对 | P-0002（high），`codebase-map.md` 全部未勾选 | 合并进仓库后立即跑检查器，逐条修正 |
-| 方法层内容稀疏 | 30 个方法里 26 个是占位 | P-0001（medium），优先补出现在最多页面「差异」段的那些 |
-| 验证层从未运转 | `experiments/` 与 `findings/` 为空 | 唯一路径是先解 P-0002，H-0001 才能开跑 |
-| 无人工确认记录 | `human 0 / machine 7 / unverified 43` | 逐页过一遍，在 `verified` 加 `human:<标识>` |
-| 语义巡检依赖模型判断 | 机械检查无论文含义的理解 | AGENTS.md 第 5 节给了清单，但要人复核 |
-
-前三条不是设计缺陷，是**空库的正常状态**——骨架先立，内容后填。真正需要警惕的是第四条：一个库如果永远没有 `human:` 记录，它就是在用 agent 的自我核对冒充人工确认。
+推荐用相对 Markdown 链接，方便直接在 GitHub 浏览。以 `/` 开头时按 OKF 从 bundle 根解析。外部链接和本地路径都可作来源。格式检查独立于本库的实体和链接要求。
