@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Method
-description: Method 的 PDF 定位与阅读记录。
+description: 比较式（3）与式（6）–（8）的梯度求值位置，查阅式（9）的尺度副本目标和模型增强定义。
 status: draft
 coverage: partial
 tags:
@@ -22,6 +22,9 @@ sources:
 related:
 - related-work.md
 - experiment.md
+- appendix.md
+- /adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/method.md
+- /adversarial-examples/thoughts/problems/P-0003-ni-fgsm-paper-parameters.md
 ---
 
 # Method

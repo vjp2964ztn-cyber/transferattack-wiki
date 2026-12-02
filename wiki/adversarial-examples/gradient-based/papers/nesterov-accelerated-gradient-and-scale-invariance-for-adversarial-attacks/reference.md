@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Reference
-description: Reference 的 PDF 定位与阅读记录。
+description: 按作者—年份回查 Nesterov 加速梯度、MI-FGSM、DIM、TIM 和防御基线的文献。
 status: draft
 coverage: partial
 tags:

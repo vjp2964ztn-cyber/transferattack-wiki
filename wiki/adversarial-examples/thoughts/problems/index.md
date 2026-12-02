@@ -5,3 +5,4 @@
 ## 条目
 
 * [方法页的 resource 字段未在真实仓库中核对，文档↔代码核查链路是断的](P-0002-code-mapping-missing.md) - 核对旧文档所引用的 TransferAttack 实现路径。当前映射待验证，会影响实验复现。
+* [NI-FGSM 论文的步长和尺度副本范围存在两套写法](P-0003-ni-fgsm-paper-parameters.md) - 对照 ICLR 2020 论文第 3.3、4.1 节与算法 1、2，记录会影响复现的两处参数差异。

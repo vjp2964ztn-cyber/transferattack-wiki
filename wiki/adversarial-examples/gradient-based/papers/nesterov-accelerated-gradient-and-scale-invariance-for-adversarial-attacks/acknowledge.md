@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Acknowledge
-description: Acknowledge 的 PDF 定位与阅读记录。
+description: 定位论文的资助来源和项目编号。
 status: draft
 coverage: partial
 tags:
