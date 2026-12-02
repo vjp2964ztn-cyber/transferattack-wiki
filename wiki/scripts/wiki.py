@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import json
 import os
 import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -21,8 +23,12 @@ import yaml
 from wiki_check import direction_validator, entity_errors, link_errors, paper_errors, paper_key, resolve_link, validator
 from wiki_format import BUNDLE, SCHEMA, SLUG, direction_types, document_text, documents, expected_indexes
 from wiki_format import load_config, markdown_label, read_document, template_path
-from wiki_format import OPTIONAL_SECTIONS, PAPER_ASSETS, PAPER_PDF, PAPER_SECTIONS, paper_origin, paper_scope
-from wiki_format import paper_template_sections, require_pdf
+from wiki_format import HUMAN_TRANSLATIONS, PAPER_ASSETS, PAPER_PDF, PAPER_SECTIONS
+from wiki_format import paper_origin, paper_scope, require_pdf, translation_dir
+from paper_pdf import BEGIN, END, MANIFEST, extract_paper, extraction_requests
+
+
+TRANSLATION_PROMPT = Path("template/paper-zh-CN.txt")
 
 
 @contextmanager
@@ -35,12 +41,14 @@ def write_lock(bundle: Path):
         os.close(descriptor)
 
 
-def save(path: Path, content: str | Path, *, replace=False):
+def save(path: Path, content: str | bytes | Path, *, replace=False):
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".wiki-", delete=False) as temp:
         staging = Path(temp.name)
         try:
             if isinstance(content, str):
                 temp.write(content.encode("utf-8"))
+            elif isinstance(content, bytes):
+                temp.write(content)
             else:
                 with content.open("rb") as source:
                     shutil.copyfileobj(source, temp)
@@ -64,9 +72,9 @@ def index_updates(bundle: Path, catalog: dict) -> dict[Path, str]:
     return updates
 
 
-def replace_files(updates: dict[Path, str]):
+def replace_files(updates: dict[Path, str | bytes], after=None):
     previous = {
-        path: path.read_text(encoding="utf-8") if path.exists() else None for path in updates
+        path: path.read_bytes() if path.exists() else None for path in updates
     }
     changed = []
     try:
@@ -74,7 +82,9 @@ def replace_files(updates: dict[Path, str]):
             path.parent.mkdir(parents=True, exist_ok=True)
             save(path, content, replace=True)
             changed.append(path)
-    except OSError:
+        if after is not None:
+            after()
+    except (OSError, ValueError, yaml.YAMLError):
         for path in reversed(changed):
             if previous[path] is None:
                 path.unlink()
@@ -133,20 +143,6 @@ def source_links(meta: dict, path: Path, bundle: Path) -> str:
     return "\n" + "\n".join(lines)
 
 
-def requested_sections(values: list[str] | None) -> dict[str, int | None]:
-    if not values:
-        return {name: None for name in PAPER_SECTIONS if name not in OPTIONAL_SECTIONS}
-    selected = {}
-    for item in values:
-        name, separator, page = item.partition("=")
-        if name not in PAPER_SECTIONS or name in selected:
-            raise ValueError(f"章节未知或重复: {name!r}")
-        if separator and (not page.isdecimal() or int(page) < 1):
-            raise ValueError(f"{name} 的 PDF 页码须为正整数")
-        selected[name] = int(page) if separator else None
-    return {name: selected[name] for name in PAPER_SECTIONS if name in selected}
-
-
 def download_pdf(url: str, target: Path):
     parsed = urlsplit(url)
     if (parsed.hostname or "").lower() in {"arxiv.org", "www.arxiv.org", "export.arxiv.org"}:
@@ -158,14 +154,43 @@ def download_pdf(url: str, target: Path):
     require_pdf(target)
 
 
-def ingest_paper(args, bundle, catalog, folder, template, meta, checks, pages):
+def workflow_command(script: str, bundle: Path, *args: str) -> str:
+    options = [] if bundle == BUNDLE else ["--bundle", str(bundle)]
+    return shlex.join(["python", f"wiki/scripts/{script}.py", *options, *args])
+
+
+def print_translation_next_step(bundle: Path, paper: Path):
+    command = workflow_command("wiki", bundle, "translation-prompt", str(paper))
+    print(f"中文译本由当前会话的 LLM 生成或更新。获取当篇提示词：{command}")
+
+
+def print_translation_prompt(bundle: Path, paper: Path) -> int:
+    output = translation_dir(bundle, paper)
+    manifest_path = paper / MANIFEST
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    print((bundle / TRANSLATION_PROMPT).read_text(encoding="utf-8").strip())
+    print(f"\n原始 PDF：{paper / PAPER_PDF}")
+    print(f"提取清单：{manifest_path}")
+    print(f"原文图表：{paper / PAPER_ASSETS}")
+    print(f"公共论文模板：{bundle / 'template' / 'paper.md'}")
+    print(f"译本目录页：{output / 'index.md'}")
+    print(f"中文总目录：{bundle.parent / HUMAN_TRANSLATIONS / 'index.md'}")
+    print("\n源章节（PDF 起始页） → 译文文件")
+    for name, span in manifest["sections"].items():
+        filename = f"{name}.md"
+        print(f"- {paper / filename}（第 {span['start'][0]} 页） → {output / filename}")
+    print("\n原文校验命令：" + workflow_command("wiki_check", bundle, "--json"))
+    print("译本校验命令：" + workflow_command("translation_check", bundle, str(paper)))
+    return 0
+
+
+def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
     if not (args.file or args.url):
         raise ValueError("投喂论文需要 --file 或 --url")
     for asset in args.asset or []:
         if not asset.is_file() or asset.name.startswith(".") or asset.suffix.lower() == ".md":
             raise ValueError(f"附件须为可读取的非 Markdown 文件: {asset}")
-    chapters = requested_sections(args.section)
-    prompts = paper_template_sections(template)
     if args.url:
         failure = resolve_link(args.url, folder / "index.md", bundle, {}, resource=True)
         if failure or urlsplit(args.url).scheme not in {"http", "https"}:
@@ -186,18 +211,22 @@ def ingest_paper(args, bundle, catalog, folder, template, meta, checks, pages):
                 download_pdf(args.url, original)
             except ValueError as exc:
                 raise ValueError("URL 返回的内容不是 PDF。请提供 PDF 直链或使用 --file。") from exc
-
+        extraction = extract_paper(original, args.section or [], args.figure or [])
+        chapters = extraction.manifest["sections"]
         folder.mkdir()
         try:
             save(folder / PAPER_PDF, original)
             assets = folder / PAPER_ASSETS
             assets.mkdir()
+            save(folder / MANIFEST, extraction.manifest_bytes())
+            for name, image in extraction.images.items():
+                save(assets / name, image)
             for asset in args.asset or []:
                 save(assets / asset.name, asset)
             names = list(chapters)
             generated = []
-            for i, (name, page_number) in enumerate(chapters.items()):
-                resource = PAPER_PDF + (f"#page={page_number}" if page_number else "")
+            for i, (name, span) in enumerate(chapters.items()):
+                resource = f"{PAPER_PDF}#page={span['start'][0]}"
                 related = [f"{neighbor}.md" for neighbor in names[max(0, i - 1):i + 2] if neighbor != name]
                 if i == 0:
                     related.extend(args.related or [])
@@ -209,6 +238,7 @@ def ingest_paper(args, bundle, catalog, folder, template, meta, checks, pages):
                     else f"{PAPER_SECTIONS[name]} 的 PDF 定位与阅读记录。",
                     "section": name,
                     "resource": resource,
+                    "coverage": "partial",
                     "sources": [{"id": "pdf", "resource": resource, "title": "原始 PDF"}],
                 }
                 if args.url:
@@ -216,7 +246,7 @@ def ingest_paper(args, bundle, catalog, folder, template, meta, checks, pages):
                 if related:
                     section_meta["related"] = list(dict.fromkeys(related))
                 path = folder / f"{name}.md"
-                body = f"# {PAPER_SECTIONS[name]}\n\n[查看原始 PDF]({resource})\n\n{prompts[name]}"
+                body = f"# {PAPER_SECTIONS[name]}\n\n[查看原始 PDF]({resource})\n\n{extraction.block(name)}"
                 save(path, document_text(section_meta, body))
                 generated.append(read_document(path))
             errors = []
@@ -231,7 +261,8 @@ def ingest_paper(args, bundle, catalog, folder, template, meta, checks, pages):
         except (OSError, ValueError, yaml.YAMLError):
             shutil.rmtree(folder)
             raise
-    print(f"已投喂 {folder.relative_to(bundle)}，归档 PDF 并生成 {len(chapters)} 个章节页。")
+    print(f"已投喂 {folder.relative_to(bundle)}，提取 {len(chapters)} 个章节和 {len(extraction.images)} 个图表文件。")
+    print_translation_next_step(bundle, folder)
     return 0
 
 
@@ -278,7 +309,7 @@ def create(args, bundle: Path, catalog: dict) -> int:
         meta["generated"] = {"by": args.by, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if ingest:
         local_schema = direction_validator(bundle / scope / "schema.yaml", entity_type)
-        return ingest_paper(args, bundle, catalog, path, template, meta, (shared_schema, local_schema), pages)
+        return ingest_paper(args, bundle, catalog, path, meta, (shared_schema, local_schema), pages)
 
     if args.source:
         meta["sources"] = [{"id": "source", "resource": args.source}]
@@ -307,12 +338,77 @@ def create(args, bundle: Path, catalog: dict) -> int:
     return 0
 
 
+def refresh_extraction(args, bundle: Path, catalog: dict) -> int:
+    folder = args.paper.resolve()
+    if not folder.is_relative_to(bundle) or paper_scope((folder / "abstract.md").relative_to(bundle)) is None:
+        raise ValueError("请指定 Wiki 内的论文目录")
+    assets = folder / PAPER_ASSETS
+    manifest = folder / MANIFEST
+    if any(not path.resolve().is_relative_to(bundle) for path in (assets, manifest, folder / PAPER_PDF)):
+        raise ValueError("论文数据路径越出 bundle")
+    pages = {path.stem: read_document(path) for path in folder.glob("*.md") if path.stem in PAPER_SECTIONS}
+    if not pages:
+        raise ValueError("论文目录缺少章节页")
+    previous_sections, previous_figures = extraction_requests(manifest) if manifest.exists() else (list(pages), [])
+    extraction = extract_paper(folder / PAPER_PDF, args.section or previous_sections, args.figure or previous_figures)
+    if set(pages) != set(extraction.chapters):
+        raise ValueError("重新提取须保留现有章节集合，请用 --section 对应现有文件")
+    updates = {manifest: extraction.manifest_bytes()}
+    updates.update({assets / name: image for name, image in extraction.images.items()})
+    for name, page in pages.items():
+        metadata = page.meta
+        resource = f"{PAPER_PDF}#page={extraction.manifest['sections'][name]['start'][0]}"
+        previous = metadata["resource"]
+        metadata["resource"] = resource
+        for source in metadata["sources"]:
+            if source.get("resource") == previous:
+                source["resource"] = resource
+        block = extraction.block(name)
+        if BEGIN in page.body and END in page.body:
+            start, _, rest = page.body.partition(BEGIN)
+            _, _, end = rest.partition(END)
+            body = start + block + end
+            body = body.replace(f"[查看原始 PDF]({previous})", f"[查看原始 PDF]({resource})", 1)
+        else:
+            heading, _, note = page.body.strip().partition("\n\n")
+            note = note.removeprefix(f"[查看原始 PDF]({previous})").strip()
+            body = f"{heading}\n\n[查看原始 PDF]({resource})\n\n{block}"
+            if note:
+                body += f"\n\n## 阅读笔记\n\n{note}"
+        updates[page.path] = document_text(metadata, body)
+
+    def validate_and_refresh():
+        updated = [read_document(page.path) for page in pages.values()]
+        errors = [message for _, message in paper_errors(bundle, folder, updated, {})]
+        errors.extend(error for page in updated for error in link_errors(page, bundle, {}))
+        if errors:
+            raise ValueError("\n".join(errors))
+        replace_files(index_updates(bundle, catalog))
+
+    replace_files(updates, after=validate_and_refresh)
+    print(f"已重新提取 {len(pages)} 个章节和 {len(extraction.images)} 个图表文件。")
+    print_translation_next_step(bundle, folder)
+    return 0
+
+
+def extraction_arguments(parser):
+    parser.add_argument("--section", action="append", metavar="NAME[=PAGE[:LINE]]",
+                        help="选择章节与起始位置，可重复。投喂时省略会识别 PDF 中的标题。")
+    parser.add_argument("--figure", action="append", metavar="NAME=SECTION,PAGE,L,T,R,B",
+                        help="裁切完整图表，可重复。坐标为 PDF 点数，从页左上角计算。")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, default=BUNDLE)
     commands = parser.add_subparsers(dest="command", required=True)
     indexing = commands.add_parser("index", help="生成全库索引")
     indexing.add_argument("--check", action="store_true")
+    extracting = commands.add_parser("extract", help="从已有论文的 PDF 重新提取原文与图片")
+    extracting.add_argument("paper", type=Path)
+    extraction_arguments(extracting)
+    translating = commands.add_parser("translation-prompt", help="输出供当前会话模型使用的当篇中文译本提示词")
+    translating.add_argument("paper", type=Path, help="Wiki 内的论文目录")
     for command in ("ingest", "new"):
         editor = commands.add_parser(command, help="投喂论文" if command == "ingest" else "按模板创建个人思考")
         editor.add_argument("scope", metavar="领域/子方向")
@@ -325,8 +421,7 @@ def main() -> int:
             editor.add_argument("--url")
             editor.add_argument("--file", type=Path)
             editor.add_argument("--asset", type=Path, action="append", help="归档一个图表或附件，可重复")
-            editor.add_argument("--section", action="append", metavar="NAME[=PAGE]",
-                                help="按实际章节重复指定，可附 PDF 起始页。省略时生成常见章节。")
+            extraction_arguments(editor)
         else:
             editor.add_argument("--source", help="个人思考的主要来源路径或 URL")
     args = parser.parse_args()
@@ -335,9 +430,13 @@ def main() -> int:
     try:
         if args.command == "index" and args.check:
             return refresh(bundle, catalog, check=True)
+        if args.command == "translation-prompt":
+            return print_translation_prompt(bundle, args.paper.resolve())
         with write_lock(bundle):
             if args.command == "index":
                 return refresh(bundle, catalog)
+            if args.command == "extract":
+                return refresh_extraction(args, bundle, catalog)
             return create(args, bundle, catalog)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(exc, file=sys.stderr)

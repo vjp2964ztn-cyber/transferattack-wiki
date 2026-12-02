@@ -29,9 +29,10 @@ PAPER_SECTIONS = {
     "reference": "Reference",
     "appendix": "Appendix",
 }
-OPTIONAL_SECTIONS = {"acknowledge", "appendix"}
 PAPER_PDF = "paper.pdf"
 PAPER_ASSETS = "assets"
+PDF_EXTRACTION = "extraction.json"
+HUMAN_TRANSLATIONS = Path("human/zh-CN")
 
 
 class FrontmatterLoader(yaml.SafeLoader):
@@ -115,6 +116,19 @@ def paper_scope(relative: Path) -> Path | None:
     if len(relative.parts) == 5 and relative.parts[2] == "papers":
         return Path(*relative.parts[:2])
     return None
+
+
+def translation_dir(bundle: Path, paper: Path) -> Path:
+    if not paper.is_relative_to(bundle):
+        raise ValueError("请指定 Wiki 内的论文目录")
+    scope = paper_scope(paper.relative_to(bundle) / "index.md")
+    if scope is None:
+        raise ValueError("请指定 Wiki 内的论文目录")
+    human = bundle.parent / HUMAN_TRANSLATIONS
+    folder = (human / scope / paper.name).resolve()
+    if not folder.is_relative_to(human):
+        raise ValueError("译本路径越出 human/zh-CN")
+    return folder
 
 
 def paper_origin(meta: dict) -> str | None:
@@ -291,6 +305,8 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
         if folder in paper_folders:
             chapters = paper_folders[folder]
             sections["原文"] = [("原始 PDF", PAPER_PDF, "归档全文与原始图表。")]
+            if (folder / PDF_EXTRACTION).is_file():
+                sections["原文"].append(("PDF 提取清单", PDF_EXTRACTION, "逐节页行范围和图表来源。"))
             origin = paper_origin(next(iter(chapters.values())).meta or {})
             if origin:
                 href = quote(origin, safe=":/?#[]@!$&'()*+,;=%")

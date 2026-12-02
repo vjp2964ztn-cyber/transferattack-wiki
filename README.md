@@ -5,9 +5,10 @@
 每篇论文有独立目录，收录原始 PDF、带页码的章节页和图表附件。读者可以从所需章节开始，再沿 `related` 补充上下文。用户和 agent 的判断放在子方向的 `thoughts/`，并关联相关证据。[MI-FGSM 论文示例](wiki/adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md)
 
 - 按论文 `type` 浏览各方向的论文、思考、术语和模板。[Wiki 首页](wiki/index.md)
+- 按章节阅读由归档会话的 LLM 生成的简体中文译本。[中文译本目录](human/zh-CN/index.md)
 - 安装工具、投喂论文、记录思考并运行校验。[操作手册](AGENTS.md)
 - 查看目录结构、页面格式和链接规则。[架构说明](ARCHITECTURE.md)
 
 ## 许可证
 
-本仓库的原创代码、配置和文档采用 MIT 许可证。归档论文 PDF、从原文提取的图表及其他第三方资料适用原权利人的条款。[MIT 许可证](LICENSE)
+本仓库的原创代码、配置和文档采用 MIT 许可证。归档论文 PDF、原文图表、论文译文及其他第三方资料适用原权利人的条款。[MIT 许可证](LICENSE)
