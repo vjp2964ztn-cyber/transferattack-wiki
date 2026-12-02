@@ -1,7 +1,9 @@
-# 论文知识库
+# TransferAttack 论文知识库
 
-[Wiki 首页](wiki/index.md) · [公共术语](wiki/glossary.md) · [公共模板](wiki/template/index.md) · [阅读约定](wiki/paper-reading.md)
+收录对抗样本论文、原文图表和个人阅读思考。知识库采用 OKF 0.2，目前覆盖梯度、输入变换、目标函数、模型、集成和生成式六个子方向。[对抗样本目录](wiki/adversarial-examples/index.md) · [OKF 0.2 规范](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)
 
-知识库按领域和子方向组织，页面使用 [Open Knowledge Format 0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)。目前的领域是[对抗样本](wiki/adversarial-examples/index.md)，包含 Gradient-based、Input transformation-based、Advanced objective、Model-related、Ensemble-based 和 Generation-based 六个方向。
+每篇论文有独立目录，收录原始 PDF、带页码的章节页和图表附件。读者可以从所需章节开始，再沿 `related` 补充上下文。用户和 agent 的判断放在子方向的 `thoughts/`，并关联相关证据。[MI-FGSM 论文示例](wiki/adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md)
 
-安装、投喂论文、归档附件、创建思考页和校验命令见 [AGENTS.md](AGENTS.md)。目录与校验规则见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+- 查找论文、术语和模板。[Wiki 首页](wiki/index.md)
+- 安装工具、投喂论文、记录思考并运行校验。[操作手册](AGENTS.md)
+- 查看目录结构、页面格式和链接规则。[架构说明](ARCHITECTURE.md)
