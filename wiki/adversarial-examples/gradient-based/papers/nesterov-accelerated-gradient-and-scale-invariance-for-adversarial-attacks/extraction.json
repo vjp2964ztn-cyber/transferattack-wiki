@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "pdf_sha256": "7632f7d292cbdfb677f49b050e062a3a73a82a6b82294b81c84b3c103a2dcbdc",
+  "section_requests": [
+    "abstract=1:18",
+    "introduction=1:37",
+    "related-work=2:30",
+    "method=4:2",
+    "experiment=5:49",
+    "conclusion=9:32",
+    "acknowledge=10:9",
+    "reference=10:12",
+    "appendix=12:2"
+  ],
+  "figure_requests": [
+    "algorithm-1=experiment,6,106,80,506,290",
+    "figure-1=experiment,7,105,78,507,272",
+    "table-1=experiment,8,106,79,506,441",
+    "table-2=experiment,8,106,450,506,562",
+    "table-3=experiment,8,106,643,506,721",
+    "figure-2=experiment,9,105,203,507,385",
+    "table-4=experiment,9,106,464,506,581",
+    "algorithm-2=appendix,12,106,150,506,382",
+    "figure-3=appendix,12,106,480,506,729"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        18
+      ],
+      "end": [
+        1,
+        36
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        37
+      ],
+      "end": [
+        2,
+        29
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        30
+      ],
+      "end": [
+        4,
+        1
+      ]
+    },
+    "method": {
+      "start": [
+        4,
+        2
+      ],
+      "end": [
+        5,
+        48
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        49
+      ],
+      "end": [
+        9,
+        31
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        10,
+        9
+      ],
+      "end": [
+        10,
+        11
+      ]
+    },
+    "conclusion": {
+      "start": [
+        9,
+        32
+      ],
+      "end": [
+        10,
+        8
+      ]
+    },
+    "reference": {
+      "start": [
+        10,
+        12
+      ],
+      "end": [
+        12,
+        1
+      ]
+    },
+    "appendix": {
+      "start": [
+        12,
+        2
+      ],
+      "end": [
+        12,
+        32
+      ]
+    }
+  },
+  "assets": {
+    "algorithm-1.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        106.0,
+        80.0,
+        506.0,
+        290.0
+      ]
+    },
+    "figure-1.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        105.0,
+        78.0,
+        507.0,
+        272.0
+      ]
+    },
+    "table-1.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        106.0,
+        79.0,
+        506.0,
+        441.0
+      ]
+    },
+    "table-2.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        106.0,
+        450.0,
+        506.0,
+        562.0
+      ]
+    },
+    "table-3.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        106.0,
+        643.0,
+        506.0,
+        721.0
+      ]
+    },
+    "figure-2.png": {
+      "page": 9,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        105.0,
+        203.0,
+        507.0,
+        385.0
+      ]
+    },
+    "table-4.png": {
+      "page": 9,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        106.0,
+        464.0,
+        506.0,
+        581.0
+      ]
+    },
+    "algorithm-2.png": {
+      "page": 12,
+      "kind": "crop",
+      "section": "appendix",
+      "box": [
+        106.0,
+        150.0,
+        506.0,
+        382.0
+      ]
+    },
+    "figure-3.png": {
+      "page": 12,
+      "kind": "crop",
+      "section": "appendix",
+      "box": [
+        106.0,
+        480.0,
+        506.0,
+        729.0
+      ]
+    },
+    "page-09-image-01.png": {
+      "page": 9,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-09-image-02.png": {
+      "page": 9,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-09-image-03.png": {
+      "page": 9,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-12-image-01.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}
