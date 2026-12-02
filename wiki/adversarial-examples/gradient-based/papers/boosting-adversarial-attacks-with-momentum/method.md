@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Method
-description: 定位 §3 Methodology。单模型方法、模型集成和扩展集中在这一节。
+description: 读原文第 3 节的 MI-FGSM、集成与扩展，式 (5)–(6) 是与迭代基线比较的主要位置。
 status: draft
 coverage: partial
 tags:
@@ -30,4 +30,4 @@ related:
 
 ## 旧笔记中的实现待核项
 
-原笔记列出了初始动量、归一化范数和默认衰减的核对项。实现路径和版本仍待核实，见[代码地图](../../../research/codebase-map.md)。
+原笔记列出了初始动量、归一化范数和默认衰减的核对项。实现路径和版本仍待核实，见[代码地图](../../../thoughts/codebase-map.md)。

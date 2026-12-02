@@ -238,9 +238,10 @@ def ingest_paper(args, bundle, catalog, folder, template, meta, checks, pages):
 def create(args, bundle: Path, catalog: dict) -> int:
     scope = Path(args.scope)
     scope_types = direction_types(catalog)
-    if scope not in scope_types:
-        raise ValueError(f"未注册领域或方向: {args.scope!r}，见 wiki/schema/catalog.yaml")
     ingest = args.command == "ingest"
+    domain_note = not ingest and scope.as_posix() in catalog["domains"]
+    if scope not in scope_types and not domain_note:
+        raise ValueError(f"未注册领域或方向: {args.scope!r}，见 wiki/schema/catalog.yaml")
     entity_type = scope_types[scope] if ingest else "Reflection"
     title = args.title.strip()
     if not title or len(title.splitlines()) != 1:
@@ -250,6 +251,8 @@ def create(args, bundle: Path, catalog: dict) -> int:
         raise ValueError("请用 --slug 指定小写字母、数字和连字符组成的文件名")
 
     folder = bundle / scope / ("papers" if ingest else "thoughts")
+    if domain_note:
+        folder /= "notes"
     if not folder.is_dir():
         raise ValueError(f"缺少目录 {folder}，先运行 python wiki/scripts/wiki.py index")
     if not folder.resolve().is_relative_to(bundle):
@@ -259,7 +262,8 @@ def create(args, bundle: Path, catalog: dict) -> int:
         raise FileExistsError(f"已存在: {path.relative_to(bundle)}")
 
     pages = documents(bundle)
-    template = pages[template_path(bundle, scope, entity_type, pages)]
+    template_scope = scope / "thoughts" if domain_note else scope
+    template = pages[template_path(bundle, template_scope, entity_type, pages)]
     shared_schema = validator(SCHEMA / "entities.yaml")
     errors = list(entity_errors(template, shared_schema))
     if errors:

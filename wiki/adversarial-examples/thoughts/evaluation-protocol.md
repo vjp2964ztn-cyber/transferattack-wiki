@@ -1,7 +1,7 @@
 ---
 type: Protocol
 title: 评测协议
-description: 数据集、数据划分、指标定义与复现最低要求，所有数字的口径来源。
+description: 比较论文结果前核对数据筛选、评测模型、迁移成功率口径与复现所需设置。
 tags: [meta, evaluation, reproducibility]
 implementation_hint: main.py
 generated:

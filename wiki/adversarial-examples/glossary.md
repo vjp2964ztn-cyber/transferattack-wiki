@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 术语表
-description: 全库统一用词与数字口径，防同义词混用导致检索漏召回。
+description: 核对代理模型、受害模型、迁移率与常见方法缩写，统一平均值和百分比的报告口径。
 tags: [meta, glossary]
 generated:
   by: workbuddy/agent

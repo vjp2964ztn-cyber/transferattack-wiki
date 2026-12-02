@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 方向术语 · Advanced objective
-description: Advanced objective 论文常用术语。
+description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 related:
   - /adversarial-examples/glossary.md
   - /glossary.md

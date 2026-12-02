@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 论文模板 · Generation-based
-description: Generation-based 论文的阅读提纲。
+description: 分别记录生成器的训练数据、目标、测试流程和迁移证据。
 for_type: Generation-based
 defaults:
   status: draft

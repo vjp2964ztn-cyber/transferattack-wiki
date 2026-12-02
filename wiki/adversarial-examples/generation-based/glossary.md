@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 方向术语 · Generation-based
-description: Generation-based 论文常用术语。
+description: 说明生成器、训练条件与测试时迁移，便于区分两阶段设置。
 related:
   - /adversarial-examples/glossary.md
   - /glossary.md

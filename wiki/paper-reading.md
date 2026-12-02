@@ -1,7 +1,7 @@
 ---
 type: Convention
 title: 论文阅读与知识关联
-description: 跨领域通用的原文登记、证据记录与阅读关联约定。
+description: 说明如何按 PDF 划分章节，记录原文位置、归档图表，并用 related 关联证据与思考。
 related:
   - /glossary.md
   - /template/paper.md

@@ -279,7 +279,7 @@ def catalog_errors(bundle: Path, pages: dict, catalog: dict, check: Draft202012V
             target = meta.get("for_type")
             key = (relative.parent, target) if isinstance(target, str) else None
             if relative.parent.name != "template" or relative.parent not in dirs:
-                yield path, "模板须位于公共或子方向 template/"
+                yield path, "模板须位于公共、子方向或跨方向思考的 template/"
             if key and key in templates:
                 yield path, f"同一作用域有多个 {target} 模板"
             if key:
@@ -291,10 +291,12 @@ def catalog_errors(bundle: Path, pages: dict, catalog: dict, check: Draft202012V
                     paper_template_sections(page)
                 except ValueError as exc:
                     yield path, str(exc)
-            elif isinstance(target, str) and target not in {"Finding", "Problem"}:
+            elif isinstance(target, str) and target != "Finding":
                 demo = {
                     "type": target, "title": "模板检查", "description": "检查模板章节。",
                 }
+                if target == "Problem":
+                    demo.update(problem_type="P-GAP", problem_state="open", severity="medium")
                 for error in schema_errors(check, {"frontmatter": demo, "sections": sections(page)}):
                     yield path, f"模板生成的 {target} 不符合 schema: {error}"
 

@@ -1,21 +1,26 @@
 # Boosting Adversarial Attacks with Momentum
 
+作者在迭代式对抗样本方法中引入动量，并用单模型与集成评估研究其对跨模型迁移的影响。
+
+论文类型为 `Gradient-based`。章节条目标明 PDF 起始页，图表附件可单独查看。
+
 ## 目录
 
-* [附件](assets/index.md) - 原文图片、图表和补充文件。
+* [原文图表与附件](assets/index.md) - 单独查看论文图表与补充文件。
 
 ## 原文
 
-* [原始 PDF](paper.pdf)
+* [原始 PDF](paper.pdf) - 归档全文与原始图表。
+* [原文来源](<https://arxiv.org/abs/1710.06081v3>) - 核对公开版本和书目信息。
 
 ## 章节
 
-* [Abstract](abstract.md) - 定位摘要。论文研究如何在迭代方法中改善跨模型迁移。
-* [Introduction](introduction.md) - 定位 §1。引言描述白盒效果、迁移性与黑盒评估的研究问题。
-* [Related Work](related-work.md) - 原文标题是 §2 Backgrounds，覆盖已有方法与防御。
-* [Method](method.md) - 定位 §3 Methodology。单模型方法、模型集成和扩展集中在这一节。
-* [Experiment](experiment.md) - 定位 §4 Experiments。涵盖测试设置、单模型和集成对照。
-* [Acknowledge](acknowledge.md) - 定位原文 Acknowledgements，记录资助出处。
-* [Conclusion](conclusion.md) - 定位 §5 Discussion 和 §6 Conclusion，并保留旧阅读判断。
-* [Reference](reference.md) - 定位原文 References，保留相关工作所用条目编号。
-* [Appendix](appendix.md) - 定位原文 Appendix，补充范数约束和有目标设定下的评估。
+* [Abstract](abstract.md) - PDF 第 1 页起。
+* [Introduction](introduction.md) - PDF 第 1 页起。说明白盒效果与迁移性的取舍、无法查询目标模型时的研究问题，并展示原文 Figure 1。
+* [Related Work](related-work.md) - PDF 第 2 页起。原文第 2 节 Backgrounds 回顾单步和迭代方法，以及对抗训练和集成对抗训练。
+* [Method](method.md) - PDF 第 3 页起。读原文第 3 节的 MI-FGSM、集成与扩展，式 \(5\)–\(6\) 是与迭代基线比较的主要位置。
+* [Experiment](experiment.md) - PDF 第 5 页起。查阅数据与模型设置、单模型基线和集成对照，并定位 Table 1–3 和竞赛结果。
+* [Acknowledge](acknowledge.md) - PDF 第 8 页起。查阅作者致谢和资助来源，项目编号可在原文对应段落核对。
+* [Conclusion](conclusion.md) - PDF 第 8 页起。查阅讨论和结论中的迁移解释、集成评估与留出模型表现，同时区分保留的阅读判断。
+* [Reference](reference.md) - PDF 第 9 页起。从原文参考文献回查 FGSM、物理环境对抗样本和迁移性研究的条目编号。
+* [Appendix](appendix.md) - PDF 第 10 页起。从 Tables 4–7 查阅 L2 约束和有目标设定下的补充评估。

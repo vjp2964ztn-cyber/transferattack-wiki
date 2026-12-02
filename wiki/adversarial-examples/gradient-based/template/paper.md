@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 论文模板 · Gradient-based
-description: Gradient-based 论文的阅读提纲。
+description: 记录梯度估计、更新规则、迭代预算与支持贡献的对照。
 for_type: Gradient-based
 defaults:
   status: draft

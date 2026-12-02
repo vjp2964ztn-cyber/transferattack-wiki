@@ -1,23 +1,61 @@
+introduction: >-
+  这里整理对抗样本论文的原文、分节笔记和阅读判断。按研究问题选择论文类型后，
+  从单篇论文索引直达所需章节、PDF 页码与图表。跨论文比较时回到各自的实验设置，
+  在个人思考里记录依据与待核问题。
 domains:
   adversarial-examples:
     title: 对抗样本
-    description: 对抗样本论文、迁移性证据与个人阅读思考。
+    description: 从梯度、输入、目标函数和模型等六个角度查找对抗样本论文与证据。
+    introduction: >-
+      这里关注对抗样本如何在不同模型间迁移，以及哪些实验能够解释这种迁移。
+      每篇论文按主要贡献归入一个类型。涉及多种技术时可从主方向进入论文，再沿章节的
+      related 找到其他证据。跨方向的评测口径、实现待核项和研究假设集中在领域的 thoughts。
     directions:
       gradient-based:
         title: Gradient-based
-        description: 梯度估计、更新方向与迭代规则。
+        description: 梯度如何估计、归一化并用于逐步更新，以及这些变化如何影响迁移。
+        introduction: >-
+          这一方向关注每一步如何得到更新方向、如何使用历史状态，以及迭代预算怎样影响比较。
+          阅读时把更新规则与输入变换、目标函数和代理模型的变化分开记录，便于判断收益来自哪里。
+        reading_focus: 梯度估计、更新规则与迭代预算
+        thought_question: 哪个对照能够单独检验更新规则的贡献？
       input-transformation-based:
         title: Input transformation-based
-        description: 输入变换、数据增强及变换条件下的迁移性证据。
+        description: 优化中的输入变换、采样方式与变换条件下的迁移性证据。
+        introduction: >-
+          这一方向关注优化阶段怎样变换输入，以及随机变换的采样方式如何进入实验。
+          查阅论文时区分优化中的输入变换和模型固定的预处理，同时核对无变换基线。
+        reading_focus: 变换种类、采样分布、变换次数与无变换对照
+        thought_question: 改动来自变换本身、采样次数，还是额外计算量？
       advanced-objective:
         title: Advanced objective
-        description: 损失函数、特征目标及扰动约束。
+        description: 通过损失项、特征目标或扰动约束改变优化目标的研究。
+        introduction: >-
+          这一方向关注论文优化的量及其约束，包括损失项、特征表示和各目标项的权重。
+          读实验时核对目标变化是否有相应消融，以及比较组是否使用相同的模型、更新规则与预算。
+        reading_focus: 被优化的量、目标项权重、约束与分项消融
+        thought_question: 哪一项证据能说明特征目标或损失项带来了变化？
       model-related:
         title: Model-related
-        description: 模型结构、输入处理以及单个代理模型的相关研究。
+        description: 单个代理模型的架构、权重与输入处理如何影响跨模型比较。
+        introduction: >-
+          这一方向关注单个代理模型及其性质。模型角色、权重版本和预处理都应记录，避免把不同
+          设置下的结果直接并列。涉及多个代理如何组合时，可以接着查阅 Ensemble-based。
+        reading_focus: 代理与评测模型、模型版本、预处理和跨架构对照
+        thought_question: 观察到的差异能否区分模型架构、权重和输入预处理的影响？
       ensemble-based:
         title: Ensemble-based
-        description: 多代理模型的选择、组合与集成。
+        description: 多个代理怎样选取与组合，以及组合在留出模型上的表现。
+        introduction: >-
+          这一方向关注多个代理模型的选择、集成位置和权重。查阅实验时先确认组合里有哪些模型，
+          哪些模型只用于评测，再比较单模型、不同组合方式与计算开销。
+        reading_focus: 代理组成、组合位置与权重、单模型基线和留出模型
+        thought_question: 加入更多代理与改变组合方式，各自带来了怎样的差异？
       generation-based:
         title: Generation-based
-        description: 通过独立生成器产出扰动的研究。
+        description: 独立生成器的训练设定、测试流程与测试时迁移。
+        introduction: >-
+          这一方向关注通过生成器产出扰动的工作。分别阅读生成器的训练目标与测试流程，
+          并核对训练和评测所用的数据、模型与计算预算。
+        reading_focus: 生成器的训练目标、训练数据、测试流程和测试时迁移
+        thought_question: 测试结果是否覆盖训练阶段未见过的模型或数据？

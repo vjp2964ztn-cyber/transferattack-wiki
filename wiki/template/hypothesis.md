@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 假设实体模板
-description: 记录可检验的研究假设。
+description: 把可疑的因果解释写成可检验的猜想，明确比较条件和接受、反驳或暂缓判断的标准。
 for_type: Hypothesis
 defaults:
   status: draft

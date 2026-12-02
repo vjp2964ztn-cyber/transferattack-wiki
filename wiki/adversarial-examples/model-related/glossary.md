@@ -1,7 +1,7 @@
 ---
 type: Glossary
 title: 方向术语 · Model-related
-description: Model-related 论文常用术语。
+description: 区分代理模型、评测模型与模型预处理，便于核对角色和输入设定。
 related:
   - /adversarial-examples/glossary.md
   - /glossary.md

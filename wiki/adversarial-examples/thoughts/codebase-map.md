@@ -1,7 +1,7 @@
 ---
 type: CodeMap
 title: 代码目录与页面映射
-description: 记录研究中涉及的实现路径和待核状态。
+description: 查找 TransferAttack 的候选实现位置及其核对状态，包括入口、方法目录和评测依赖。
 tags: [meta, code]
 implementation_hint: transferattack/
 generated:

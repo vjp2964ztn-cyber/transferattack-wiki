@@ -1,7 +1,7 @@
 ---
 type: Hypothesis
 title: H-0001 MI-FGSM 在 ViT 上的增益主要来自 DIM，而非动量
-description: 用四格对照（动量有/无 × DIM 有/无）判定动量项对 ViT 迁移率的独立贡献。
+description: 用动量与 DIM 的四组对照检验在 ViT 上观察到的迁移增益，记录混淆因素和判定标准。
 tags: [hypothesis, vit, dim, ablation]
 generated:
   by: workbuddy/agent
@@ -21,7 +21,7 @@ sources:
     implementation_hint: transferattack/attack/gradient_method/mi_fgsm.py
     title: MI-FGSM 实现
 related:
-  - /adversarial-examples/research/notes/dim-confound.md
+  - /adversarial-examples/thoughts/notes/dim-confound.md
   - /adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/method.md
 ---
 

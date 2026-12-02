@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 论文模板 · Ensemble-based
-description: Ensemble-based 论文的阅读提纲。
+description: 记录组成模型、组合位置和权重，并标出单模型对照和计算开销。
 for_type: Ensemble-based
 defaults:
   status: draft

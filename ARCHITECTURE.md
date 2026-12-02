@@ -14,7 +14,11 @@ wiki/
 └── adversarial-examples/
     ├── index.md
     ├── glossary.md
-    ├── research/                    跨方向的协议、笔记、假设和问题
+    ├── thoughts/                    跨方向思考与评测资料
+    │   ├── notes/
+    │   ├── hypotheses/
+    │   ├── problems/
+    │   └── template/
     ├── gradient-based/
     ├── input-transformation-based/
     ├── advanced-objective/
@@ -34,7 +38,7 @@ wiki/
         └── thoughts/
 ```
 
-每个子方向使用这套内部结构。`wiki/schema/catalog.yaml` 登记领域、方向、显示名和范围，也是首页论文类型导航的来源。论文目录表达主要研究方向，原文只登记一次。Model-related 侧重单个模型及其性质，Ensemble-based 侧重多模型组合。跨方向的评测协议和研究笔记放在领域的 `research/`。
+每个子方向使用这套内部结构。`wiki/schema/catalog.yaml` 登记领域、方向、显示名和范围，也是首页论文类型导航的来源。论文目录表达主要研究方向，原文只登记一次。Model-related 侧重单个模型及其性质，Ensemble-based 侧重多模型组合。跨方向的评测协议和研究笔记放在领域的 `thoughts/`。
 
 脚本按所在位置定位 `wiki/` 和共用 schema。操作手册中的命令以仓库根目录为起点。[操作手册](AGENTS.md)
 
@@ -46,7 +50,7 @@ wiki/
 
 每篇论文的 `assets/` 保存原图、图表和补充文件。章节用相对路径引用附件，附件索引随论文索引更新。
 
-子方向的 `thoughts/` 保存用户和 agent 的个人思考。页面用 `related` 关联论文章节，用 `generated.by` 记录生成者。
+子方向的 `thoughts/` 保存用户和 agent 的个人思考。跨方向内容在领域的 `thoughts/` 按笔记、假设与待核问题归档，对应提纲存于该目录的 `template/`。页面用 `related` 关联论文章节，用 `generated.by` 记录生成者。
 
 ## 关联检索
 
@@ -55,7 +59,7 @@ wiki/
 ```yaml
 related:
   - experiment.md
-  - /adversarial-examples/research/notes/dim-confound.md
+  - /adversarial-examples/thoughts/notes/dim-confound.md
 ```
 
 ## 校验层

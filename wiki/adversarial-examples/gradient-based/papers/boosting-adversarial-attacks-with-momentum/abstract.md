@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Abstract
-description: 定位摘要。论文研究如何在迭代方法中改善跨模型迁移。
+description: 作者在迭代式对抗样本方法中引入动量，并用单模型与集成评估研究其对跨模型迁移的影响。
 status: draft
 coverage: partial
 tags:
@@ -18,7 +18,7 @@ sources:
   title: Boosting Adversarial Attacks with Momentum
 related:
 - introduction.md
-- /adversarial-examples/research/notes/dim-confound.md
+- /adversarial-examples/thoughts/notes/dim-confound.md
 - method.md
 - experiment.md
 - conclusion.md

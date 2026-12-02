@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Related Work
-description: 原文标题是 §2 Backgrounds，覆盖已有方法与防御。
+description: 原文第 2 节 Backgrounds 回顾单步和迭代方法，以及对抗训练和集成对抗训练。
 status: draft
 coverage: partial
 tags:

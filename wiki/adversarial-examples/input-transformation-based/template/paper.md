@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 论文模板 · Input transformation-based
-description: Input transformation-based 论文的阅读提纲。
+description: 登记变换施加的对象、采样方法、次数及无变换对照。
 for_type: Input transformation-based
 defaults:
   status: draft

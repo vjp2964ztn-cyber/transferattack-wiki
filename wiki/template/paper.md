@@ -1,7 +1,7 @@
 ---
 type: Template
 title: 公共论文模板
-description: 各领域都可以复用的论文阅读结构。
+description: 给出从摘要到附录的分节记录要点，包括原文定位、比较条件与证据。
 for_type: direction
 defaults:
   status: draft
