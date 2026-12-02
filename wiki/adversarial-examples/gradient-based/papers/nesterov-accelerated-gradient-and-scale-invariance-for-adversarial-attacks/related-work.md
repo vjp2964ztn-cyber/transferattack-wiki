@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Related Work
-description: Related Work 的 PDF 定位与阅读记录。
+description: 原文第 2 节 Preliminaries。查阅无目标 ℓ∞ 约束、MI-FGSM 等攻击基线和两类防御。
 status: draft
 coverage: partial
 tags:

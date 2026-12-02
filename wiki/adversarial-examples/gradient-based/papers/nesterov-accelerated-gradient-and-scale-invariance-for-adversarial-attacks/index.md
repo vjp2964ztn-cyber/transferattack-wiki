@@ -17,11 +17,11 @@ ICLR 2020 论文。提出 NI-FGSM 与尺度不变攻击方法 SIM，并在 Image
 ## 章节
 
 * [Abstract](abstract.md) - PDF 第 1 页起。
-* [Introduction](introduction.md) - PDF 第 1 页起。Introduction 的 PDF 定位与阅读记录。
-* [Related Work](related-work.md) - PDF 第 2 页起。Related Work 的 PDF 定位与阅读记录。
-* [Method](method.md) - PDF 第 4 页起。Method 的 PDF 定位与阅读记录。
-* [Experiment](experiment.md) - PDF 第 5 页起。Experiment 的 PDF 定位与阅读记录。
-* [Acknowledge](acknowledge.md) - PDF 第 10 页起。Acknowledge 的 PDF 定位与阅读记录。
-* [Conclusion](conclusion.md) - PDF 第 9 页起。Conclusion 的 PDF 定位与阅读记录。
-* [Reference](reference.md) - PDF 第 10 页起。Reference 的 PDF 定位与阅读记录。
-* [Appendix](appendix.md) - PDF 第 12 页起。Appendix 的 PDF 定位与阅读记录。
+* [Introduction](introduction.md) - PDF 第 1 页起。将迁移性与优化泛化联系起来，列出 NI-FGSM、SIM 及与既有方法组合的贡献。
+* [Related Work](related-work.md) - PDF 第 2 页起。原文第 2 节 Preliminaries。查阅无目标 ℓ∞ 约束、MI-FGSM 等攻击基线和两类防御。
+* [Method](method.md) - PDF 第 4 页起。比较式（3）与式（6）–（8）的梯度求值位置，查阅式（9）的尺度副本目标和模型增强定义。
+* [Experiment](experiment.md) - PDF 第 5 页起。查阅 ImageNet 评估设置、图 1–2 与表 1–4，包括 §4.6 的 NI-FGSM 与 MI-FGSM 迭代对照。
+* [Acknowledge](acknowledge.md) - PDF 第 10 页起。定位论文的资助来源和项目编号。
+* [Conclusion](conclusion.md) - PDF 第 9 页起。查阅作者对迁移性结果的总结，以及对尺度不变性成因提出的批归一化假设。
+* [Reference](reference.md) - PDF 第 10 页起。按作者—年份回查 Nesterov 加速梯度、MI-FGSM、DIM、TIM 和防御基线的文献。
+* [Appendix](appendix.md) - PDF 第 12 页起。附录 A 给出算法 2，附录 B 用图 3 展示 12 组正常图像与对应的对抗图像。

@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Appendix
-description: Appendix 的 PDF 定位与阅读记录。
+description: 附录 A 给出算法 2，附录 B 用图 3 展示 12 组正常图像与对应的对抗图像。
 status: draft
 coverage: partial
 tags:

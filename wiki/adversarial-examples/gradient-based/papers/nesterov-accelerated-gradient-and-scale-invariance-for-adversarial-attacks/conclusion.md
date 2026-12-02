@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Conclusion
-description: Conclusion 的 PDF 定位与阅读记录。
+description: 查阅作者对迁移性结果的总结，以及对尺度不变性成因提出的批归一化假设。
 status: draft
 coverage: partial
 tags:

@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Introduction
-description: Introduction 的 PDF 定位与阅读记录。
+description: 将迁移性与优化泛化联系起来，列出 NI-FGSM、SIM 及与既有方法组合的贡献。
 status: draft
 coverage: partial
 tags:

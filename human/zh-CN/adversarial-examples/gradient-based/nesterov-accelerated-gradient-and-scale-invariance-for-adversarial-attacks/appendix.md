@@ -12,19 +12,21 @@
 
 **输出。** 对抗样本 $x^{\mathrm{adv}}$。
 
-1. 令 $\alpha=\epsilon/T$。
-2. 令 $g_0=0$，$x_0^{\mathrm{adv}}=x$。
-3. 对 $t=0,\ldots,T-1$ 执行以下步骤。
-   4. 令 $g=0$。
-   5. 按式（6）计算 $x_t^{\mathrm{nes}}$。沿此前累计梯度的方向前移一步。
-   6. 对 $i=0,\ldots,m-1$ 执行以下步骤，累加输入图像在各尺度副本上的梯度。
-      7. 计算梯度 $\nabla_x J(\mathcal{T}(S_i(x_t^{\mathrm{nes}});p),y^{\mathrm{true}})$。以概率 $p$ 对输入应用随机尺寸调整和填充。
-      8. 累加梯度，令 $g=g+\nabla_x J(\mathcal{T}(S_i(x_t^{\mathrm{nes}});p),y^{\mathrm{true}})$。
-   9. 求平均梯度，令 $g=\frac{1}{m}\cdot g$。
-   10. 用预定义的核 $W$ 对梯度做卷积，令 $g=W*g$。
-   11. 更新 $g_{t+1}=\mu\cdot g_t+g/\lVert g\rVert_1$。
-   12. 按式（8）更新 $x_{t+1}^{\mathrm{adv}}$。
-13. 返回 $x^{\mathrm{adv}}=x_T^{\mathrm{adv}}$。
+| 步骤 | 操作 |
+| ---: | --- |
+| 1 | 令 $\alpha=\epsilon/T$。 |
+| 2 | 令 $g_0=0$，$x_0^{\mathrm{adv}}=x$。 |
+| 3 | 对 $t=0,\ldots,T-1$ 执行第 4 至第 12 步。 |
+| 4 | 令 $g=0$。 |
+| 5 | 按式（6）计算 $x_t^{\mathrm{nes}}$。沿此前累计梯度的方向前移一步。 |
+| 6 | 对 $i=0,\ldots,m-1$ 执行第 7 至第 8 步，累加输入图像各尺度副本上的梯度。 |
+| 7 | 计算梯度 $\nabla_x J(\mathcal{T}(S_i(x_t^{\mathrm{nes}});p),y^{\mathrm{true}})$。以概率 $p$ 对输入应用随机尺寸调整和填充。 |
+| 8 | 累加梯度，令 $g=g+\nabla_x J(\mathcal{T}(S_i(x_t^{\mathrm{nes}});p),y^{\mathrm{true}})$。 |
+| 9 | 求平均梯度，令 $g=\frac{1}{m}\cdot g$。 |
+| 10 | 用预定义的核 $W$ 对梯度做卷积，令 $g=W\ast g$。 |
+| 11 | 更新 $g_{t+1}=\mu\cdot g_t+g/\lVert g\rVert_1$。 |
+| 12 | 按式（8）更新 $x_{t+1}^{\mathrm{adv}}$。 |
+| 13 | 返回 $x^{\mathrm{adv}}=x_T^{\mathrm{adv}}$。 |
 
 ![算法 2 原图](../../../../../wiki/adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/assets/algorithm-2.png)
 

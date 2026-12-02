@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Experiment
-description: Experiment 的 PDF 定位与阅读记录。
+description: 查阅 ImageNet 评估设置、图 1–2 与表 1–4，包括 §4.6 的 NI-FGSM 与 MI-FGSM 迭代对照。
 status: draft
 coverage: partial
 tags:
@@ -22,6 +22,7 @@ sources:
 related:
 - method.md
 - acknowledge.md
+- /adversarial-examples/thoughts/problems/P-0003-ni-fgsm-paper-parameters.md
 ---
 
 # Experiment
