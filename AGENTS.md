@@ -1,6 +1,6 @@
 # 论文知识库维护手册
 
-从 [wiki/index.md](wiki/index.md) 渐进检索。先确定领域和子方向，再查看论文、个人思考和术语。读候选页的 frontmatter，沿 `related` 找相关记录，沿 `sources` 核对证据。跨方向研究记录在领域的 `research/`。
+从 Wiki 首页的「论文类型」选领域和子方向。首页可直接进入该方向的论文清单和个人思考，也可进入子方向目录查看术语和模板。读候选页的 frontmatter，沿 `related` 找相关记录，沿 `sources` 核对证据。跨方向研究记录在领域的 `research/`。[Wiki 首页](wiki/index.md)
 
 ## 运行环境
 
@@ -14,10 +14,10 @@ python -m pip install -r requirements.txt
 
 ## 投喂论文与附件
 
-按论文的主要研究问题选定子方向。[方向配置](schema/catalog.yaml)
+按论文的主要研究问题选定子方向。[方向配置](wiki/schema/catalog.yaml)
 
 ```bash
-python scripts/wiki.py ingest adversarial-examples/gradient-based \
+python wiki/scripts/wiki.py ingest adversarial-examples/gradient-based \
   --title "论文的原文标题" --slug paper-title --file /path/to/paper.pdf \
   --section abstract=1 --section introduction=1 --section method=3 \
   --section experiment=5 --section conclusion=8 --section reference=9
@@ -33,7 +33,7 @@ python scripts/wiki.py ingest adversarial-examples/gradient-based \
 
 ```bash
 paper=/adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum
-python scripts/wiki.py new adversarial-examples/gradient-based \
+python wiki/scripts/wiki.py new adversarial-examples/gradient-based \
   --title "我的阅读问题" --slug reading-question --by human:your-id \
   --source "$paper/method.md" --related "$paper/experiment.md"
 ```
@@ -43,9 +43,9 @@ python scripts/wiki.py new adversarial-examples/gradient-based \
 ## 刷新索引与校验
 
 ```bash
-python scripts/wiki.py index
-python scripts/wiki.py index --check
-python scripts/wiki_check.py --json
+python wiki/scripts/wiki.py index
+python wiki/scripts/wiki.py index --check
+python wiki/scripts/wiki_check.py --json
 ```
 
 手工编辑后刷新索引，并运行全量校验。可用 `--layer okf`、`--layer schema` 或 `--layer links` 单独运行一层。论文使用共用 schema 和所在子方向的 `schema.yaml`。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。

@@ -12,9 +12,8 @@ from mdit_py_plugins.footnote import footnote_plugin
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-ROOT = Path(__file__).resolve().parent.parent
-BUNDLE = ROOT / "wiki"
-SCHEMA = ROOT / "schema"
+BUNDLE = Path(__file__).resolve().parent.parent
+SCHEMA = BUNDLE / "schema"
 RESERVED = {"index.md", "log.md"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)^---[ \t]*\r?$(?:\n|\Z)", re.M | re.S)
@@ -185,6 +184,22 @@ def markdown_label(text: str) -> str:
     return re.sub(r"([\\\[\]()\`*_<>])", r"\\\1", " ".join(text.split()))
 
 
+def global_paper_navigation(catalog: dict) -> list[str]:
+    lines = ["", "## 论文类型（`type`）", ""]
+    for domain, entry in catalog["domains"].items():
+        domain_path = quote(domain)
+        lines.append(f"* [{markdown_label(entry['title'])}]({domain_path}/index.md) - "
+                     f"{markdown_label(entry['description'])}")
+        for direction, metadata in entry["directions"].items():
+            href = f"{domain_path}/{quote(direction)}"
+            lines.append(
+                f"  * [{markdown_label(metadata['title'])}]({href}/index.md) · "
+                f"[论文]({href}/papers/index.md) · [思考]({href}/thoughts/index.md) - "
+                f"{markdown_label(metadata['description'])}"
+            )
+    return lines
+
+
 def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -> dict[Path, str]:
     labels = group_labels(catalog)
     folders = {bundle / group for group in labels}
@@ -210,6 +225,8 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
         title, description = labels.get(folder.relative_to(bundle), (folder.name, ""))
         sections = {}
         for child in sorted(p for p in folders if p.parent == folder):
+            if folder == bundle and child.name in catalog["domains"]:
+                continue
             child_title, child_description = labels.get(child.relative_to(bundle), (child.name, ""))
             sections.setdefault("目录", []).append(
                 (child_title, f"{quote(child.name)}/index.md", child_description)
@@ -244,6 +261,8 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
         lines.append(f"# {title}")
         if description:
             lines.extend(["", description])
+        if folder == bundle and catalog["domains"]:
+            lines.extend(global_paper_navigation(catalog))
         for section in ("目录", "原文", "章节", "附件", "条目", "待补", "日志"):
             if section not in sections:
                 continue
@@ -251,7 +270,7 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
             for name, href, summary in sections[section]:
                 blurb = f" - {markdown_label(summary)}" if summary else ""
                 lines.append(f"* [{markdown_label(name)}]({href}){blurb}")
-        if not sections:
+        if not sections and (folder != bundle or not catalog["domains"]):
             lines.extend(["", "暂无条目。"])
         indexes[folder / "index.md"] = "\n".join(lines) + "\n"
     return indexes

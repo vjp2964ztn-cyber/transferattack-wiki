@@ -45,7 +45,7 @@ related:
 
 ## 建议处理
 
-1. 在真实的 TransferAttack 仓库根目录跑 `python3 scripts/wiki_check.py`。
+1. 在实际使用的 TransferAttack 检出中核对代码地图里的候选路径。
 2. 逐条修 `resource` 指向不存在的页面，同时把 codebase-map 对应行勾上。
 3. 顺手核对 `transferattack/attack/__init__.py` 的方法名注册表，确认页面里的方法名与 `--attack` 接受的字符串**完全一致**（大小写、连字符、下划线都可能不同）。
 4. 某方法若在仓库中确实没有实现，删掉 `resource` 字段并记一条 `P-STALE`，不要留着错路径。

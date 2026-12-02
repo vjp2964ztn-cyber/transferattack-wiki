@@ -1,6 +1,6 @@
 # 架构
 
-`wiki/` 是 [OKF 0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) bundle 根目录。首页声明 `okf_version: "0.2"`。每一层的 `index.md` 用 Markdown 链接和一句话描述披露下一级内容，`log.md` 按日期倒序记录变更。
+`wiki/` 是 bundle 根目录，首页声明 `okf_version: "0.2"`。全局 `index.md` 按领域列出论文 `type`，直达各方向的论文清单和思考索引。方向与论文的索引继续导航到下一层，`log.md` 按日期倒序记录变更。[OKF 0.2 规范](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)
 
 ```text
 wiki/
@@ -8,8 +8,11 @@ wiki/
 ├── log.md
 ├── glossary.md
 ├── template/                        公共模板
+├── schema/                          方向配置与共用校验规则
+├── scripts/                         投喂、思考、索引与校验入口
 ├── paper-reading.md                 公共阅读与引用约定
 └── adversarial-examples/
+    ├── index.md
     ├── glossary.md
     ├── research/                    跨方向的协议、笔记、假设和问题
     ├── gradient-based/
@@ -31,9 +34,9 @@ wiki/
         └── thoughts/
 ```
 
-每个子方向使用这套内部结构。`schema/catalog.yaml` 登记领域、方向、显示名和范围。论文目录表达主要研究方向，原文只登记一次。Model-related 侧重单个模型及其性质，Ensemble-based 侧重多模型组合。跨方向的评测协议和研究笔记放在领域的 `research/`。
+每个子方向使用这套内部结构。`wiki/schema/catalog.yaml` 登记领域、方向、显示名和范围，也是首页论文类型导航的来源。论文目录表达主要研究方向，原文只登记一次。Model-related 侧重单个模型及其性质，Ensemble-based 侧重多模型组合。跨方向的评测协议和研究笔记放在领域的 `research/`。
 
-仓库根目录的 `schema/` 存放方向配置和共用校验规则。`scripts/` 提供投喂、创建思考页、刷新索引和校验的入口。[操作手册](AGENTS.md)
+脚本按所在位置定位 `wiki/` 和共用 schema。操作手册中的命令以仓库根目录为起点。[操作手册](AGENTS.md)
 
 ## 模板与论文
 
@@ -60,7 +63,7 @@ related:
 | 层 | 检查对象 |
 |---|---|
 | `okf` | 可解析的 YAML frontmatter、非空 `type`、保留索引和日期日志。OKF 中的来源、生成和核验字段可选。 |
-| `schema` | 按 [页面 JSON Schema](schema/entities.yaml) 检查 frontmatter、各类型必填字段和 Markdown 章节，并检查方向布局、论文重复登记及索引同步。 |
+| `schema` | 检查 frontmatter、各类型必填字段、Markdown 章节、方向布局、论文重复登记及索引同步。[页面 JSON Schema](wiki/schema/entities.yaml) |
 | `links` | 正文、引用式 Markdown 链接、图片、`resource`、`sources[].resource` 和 `related`。本地路径须在 bundle 内且可解析，`related` 须指向其他概念页，Markdown 锚点须存在。脚注须同时有正文定义和相应来源 ID。外部 HTTP(S) 链接检查格式。 |
 
 每个子方向的 `schema.yaml` 约束该方向的章节页。论文投喂和全库巡检都执行共用规则和方向规则，并检查原始 PDF、页码范围、章节命名与章节间的可达性。

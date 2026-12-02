@@ -205,7 +205,7 @@ def catalog_errors(bundle: Path, pages: dict, catalog: dict, check: Draft202012V
     paper_types = check.schema["$defs"]["paper_direction"]["enum"]
     shared_template = Path("template/paper.md")
     if set(scopes.values()) != set(paper_types):
-        yield bundle / "index.md", "schema/entities.yaml 的论文类型须与 schema/catalog.yaml 的方向名称一致"
+        yield bundle / "index.md", "wiki/schema/entities.yaml 的论文类型须与 wiki/schema/catalog.yaml 的方向名称一致"
     direction_checks = {}
     for scope, paper_type in sorted(scopes.items()):
         schema_path = bundle / scope / "schema.yaml"
@@ -228,7 +228,7 @@ def catalog_errors(bundle: Path, pages: dict, catalog: dict, check: Draft202012V
 
     for path, expected in expected_indexes(bundle, catalog, pages).items():
         if path not in pages or path.read_text(encoding="utf-8") != expected:
-            yield path, "索引需要刷新，运行 scripts/wiki.py index"
+            yield path, "索引需要刷新，运行 python wiki/scripts/wiki.py index"
 
     papers = {}
     for scope in scopes:
