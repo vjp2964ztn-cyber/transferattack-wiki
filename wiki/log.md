@@ -4,6 +4,7 @@
 
 ## 2026-12-02
 
+* 投喂论文 [Nesterov Accelerated Gradient and Scale Invariance for Adversarial Attacks](adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/index.md)
 * 为供人阅读的中文译本加入投喂提示词、公共模板和独立校验，译本入口位于仓库 README。
 * 投喂开始从 PDF 提取章节原文和图表。新增独立校验，重读原始 PDF 核对原文区块和生成图片。
 * 补充索引与页面描述，将跨方向研究资料并入领域 `thoughts/`，为笔记、假设和问题增加模板。
