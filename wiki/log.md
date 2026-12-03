@@ -4,6 +4,10 @@
 
 ## 2026-12-03
 
+* @workbuddy/agent 修 `paper_pdf.py` 的解压上限：pypdf 7 默认把单条流的解压输出限制在 75 MB，TIFS 这类把整页做成位图的论文会报「Limit reached while decompressing」并中止投喂，且中止时已在 `assets/` 留下 51 个半成品文件。现放宽到 400 MB，仍是防御性上限。
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 局部不变性](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · LI-Boost](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Boosting the Local Invariance for Better Adversarial Transferability](adversarial-examples/input-transformation-based/papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md)：按方向 R4 归 `input-transformation-based`——平移邻域内的变换发生在每次迭代，且变换本身是主改动。本篇与同方向 SID 的关键差异是自带 300 次等算力对照（MI 加到 300 迭代反而下降），SID 没有。提取缺陷已记入论文层 spec：Table II/III 跨页被切到 `method.md`。
 * @human:Lianxu 确认全库 41 份 `spec.md`：`status` 由 `draft` 升 `stable`，写入 `confirmed.by: human:Lianxu`。此前 41 份均由 `workbuddy/agent` 起草且未经人核——宪法约束的是 agent 自身，agent 起草兼确认等于自判，所以确认动作由人完成，`spec.py --confirm` 对非 `human:` 前缀直接拒绝（退出码 2）。
 * @workbuddy/agent 新增论文速览页 `digest.md` 与 `Digest` 类型：六节固定为「一句话 / 设定 / 方法 / 结果 / 局限 / 待核」，由 `schema/entities.yaml` 按字面强制，缺一节校验即失败。三篇论文的速览已填（[MI-FGSM](adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/digest.md)、[NI-FGSM](adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/digest.md)、[SID](adversarial-examples/input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/digest.md)），均在论文首页「速览」组置顶。
 * @workbuddy/agent 新增 `wiki/scripts/digest.py`：`scaffold` 按 `extraction.json` 生成骨架（章节、页码、图表数由脚本数，判断留空）、`check` 报 TODO 与空单元格、`prompt` 输出填写指令。`wiki.py ingest` 现在同时自动补 `spec.md` 与速览骨架——此前每投喂一次都会在论文首页留一个 `spec.md` 断链。

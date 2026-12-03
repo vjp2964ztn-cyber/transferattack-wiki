@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-03T19:58:16+08:00
+  at: 2026-12-03T20:32:58+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -27,5 +27,7 @@ related:
 | SIA | Structure Invariant Attack（SIA） | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | SSA | SSA，本文引 [19] 的标题为 Frequency domain model augmentation | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | BSR | Block Shuffle and Rotation（BSR） | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| LI-Boost | Local Invariance Boosting approach（LI-Boost） | 局部不变性攻击（它不改更新规则，是插件，须写成「在 X 之上加 LI-Boost」） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
+| 局部不变性 | local invariance | 平移不变性（SIA、TIM 的 translation invariance 指模型对整图平移的鲁棒；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 
 收录判据与加词命令见[领域术语表](../glossary.md#收录判据)。只在一篇论文里出现、且没有歧义的具体方法名不进表——它是该论文的词汇，不是本方向的词汇。
