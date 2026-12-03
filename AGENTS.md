@@ -100,6 +100,7 @@ python wiki/scripts/spec.py --check      # 缺 spec.md 的目录
 python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
 python wiki/scripts/glossary.py check    # 术语表结构、重复条目、未覆盖的论文
 python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
+python wiki/scripts/translation_check.py # 不带参数＝检查全部论文的中文译本
 ```
 
 手工编辑后刷新索引，并运行全量校验。可用 `--layer okf`、`--layer schema`、`--layer links` 或 `--layer spec` 单独运行一层。`spec` 层校验每份 `spec.md` 的继承链：`extends` 是否可达根宪法、是否成环、`overrides` 指向的编号是否存在、覆盖是否写了理由、`review_after` 是否过期、是否缺禁止段、`status: stable` 是否有人类确认记录。Schema 校验同时重读 PDF，核对提取清单、原文区块、起始页和生成图片。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。
