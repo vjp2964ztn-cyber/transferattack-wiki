@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "pdf_sha256": "028dc1a8a383593b34764fb71f7a18006ef90f944af2f3e6aa2333b225ed54da",
+  "section_requests": [
+    "abstract=1",
+    "introduction=1:64",
+    "related-work=2:43",
+    "method=3:17",
+    "experiment=5:6",
+    "conclusion=9:3",
+    "reference=9:17",
+    "appendix=11:1"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        15
+      ],
+      "end": [
+        1,
+        63
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        64
+      ],
+      "end": [
+        2,
+        42
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        43
+      ],
+      "end": [
+        3,
+        16
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        17
+      ],
+      "end": [
+        5,
+        5
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        6
+      ],
+      "end": [
+        9,
+        2
+      ]
+    },
+    "conclusion": {
+      "start": [
+        9,
+        3
+      ],
+      "end": [
+        9,
+        16
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        17
+      ],
+      "end": [
+        10,
+        80
+      ]
+    },
+    "appendix": {
+      "start": [
+        11,
+        1
+      ],
+      "end": [
+        14,
+        27
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-05.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-02.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-03.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-04.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-14-image-01.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-02.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-03.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-04.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-05.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-06.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-07.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-08.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-09.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-10.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-11.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-12.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-13.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-14.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-15.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-16.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-17.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-18.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-19.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-20.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-21.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-22.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-23.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-24.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-14-image-25.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    }
+  }
+}
