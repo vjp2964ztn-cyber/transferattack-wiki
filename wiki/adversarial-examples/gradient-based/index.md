@@ -12,4 +12,4 @@
 
 ## 条目
 
-* [方向术语 · Gradient-based](glossary.md) - 解释梯度估计、更新规则与动量，便于区分当前估计与历史状态。
+* [方向术语 · Gradient-based](glossary.md) - 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。

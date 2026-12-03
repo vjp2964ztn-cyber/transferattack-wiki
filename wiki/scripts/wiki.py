@@ -239,13 +239,13 @@ def scaffold_digest(folder: Path, bundle: Path, by: str) -> Path | None:
     return digest_tool.scaffold(folder, bundle, by)
 
 
-def print_glossary_next_step(bundle: Path, scope: Path, text: str):
-    """投喂只取术语候选，判断留给人：脚本猜不出哪个词该统一。"""
+def print_glossary_next_step(bundle: Path, paper: Path, text: str):
+    """将从论文中收录写作用语交给当前会话。"""
+    scope = paper.parent.parent.relative_to(bundle)
     own = bundle / scope / "glossary.md"
-    print(f"术语表未自动更新：{own.relative_to(bundle)}")
-    if not own.is_file():
-        print("  该方向缺少 glossary.md，先补齐再登记术语。")
-        return
+    print(f"请在本次会话核对并更新写作用语：{own.relative_to(bundle)}")
+    print("  读本篇原文，收录反复用于描述同一概念、方法、设定或结果的术语和搭配，包括非缩写。")
+    print("  沿用已有统一说法并补出处；新条目写明统一说法及原文页码。详见 AGENTS.md「从论文沉淀写作用语」。")
     known: set[str] = set()
     for layer in glossary_layers(bundle, scope):
         known |= glossary_wordpool(layer)
@@ -255,14 +255,14 @@ def print_glossary_next_step(bundle: Path, scope: Path, text: str):
     )
     hints = [(word, count) for word, count in counts.most_common() if count >= HINT_MINIMUM][:HINT_LIMIT]
     if hints:
-        print("  本文出现、三层术语表都没有的缩写（按频次）：" + "、".join(f"{word}×{count}" for word, count in hints))
-    else:
-        print("  未发现表外缩写；若本文引入了新概念，仍需人工核对。")
+        print("  表外缩写线索（按频次）：" + "、".join(f"{word}×{count}" for word, count in hints))
     command = workflow_command(
         "glossary", bundle, "add", scope.as_posix(),
-        "--term", "术语", "--canonical", "统一叫法", "--note", "papers/<论文目录>/index.md",
+        "--term", "术语", "--canonical", "统一叫法",
+        "--note", f"[原文第 N 页](papers/{paper.name}/{PAPER_PDF}#page=N)",
     )
-    print(f"  核对后登记：{command}")
+    print(f"  新增条目示例：{command}")
+    print("  校验：" + workflow_command("glossary", bundle, "check", scope.as_posix()))
 
 
 def print_translation_prompt(bundle: Path, paper: Path) -> int:
@@ -350,7 +350,6 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
                 body = f"# {PAPER_SECTIONS[name]}\n\n[查看原始 PDF]({resource})\n\n{extraction.block(name)}"
                 save(path, document_text(section_meta, body))
                 generated.append(read_document(path))
-            body_text = "\n".join(extraction.block(name) for name in chapters)
             errors = []
             for page in generated:
                 messages = list(entity_errors(page, *checks)) + list(link_errors(page, bundle, {}))
@@ -375,7 +374,7 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
         print("  主张、设定、关键数字、局限、待核填完之前，它不能被当结论引用。填写指令：")
         print(f"  {workflow_command('digest', bundle, 'prompt', str(folder))}")
     print_translation_next_step(bundle, folder)
-    print_glossary_next_step(bundle, Path(args.scope), body_text)
+    print_glossary_next_step(bundle, folder, "\n".join(extraction.chapters.values()))
     return 0
 
 
@@ -501,6 +500,7 @@ def refresh_extraction(args, bundle: Path, catalog: dict) -> int:
     replace_files(updates, after=validate_and_refresh)
     print(f"已重新提取 {len(pages)} 个章节和 {len(extraction.images)} 个图表文件。")
     print_translation_next_step(bundle, folder)
+    print_glossary_next_step(bundle, folder, "\n".join(extraction.chapters.values()))
     return 0
 
 

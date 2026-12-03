@@ -25,7 +25,7 @@ related:
 
 同义词混用有两个后果：检索时漏召回，以及"两处说法不同"被误判成矛盾。所以用词是硬约定。
 
-这张表只收**跨方向**的词。本方向专有的叫法在各方向的 `glossary.md` 里。什么词配进表、怎么加，见文末[收录判据](#收录判据)。
+这张表收录跨方向的统一用词。各方向的 `glossary.md` 记录本方向论文里可复用于写作的术语和搭配。[收录判据与登记命令](#收录判据)
 
 | 术语 | 统一叫法 | 不要写成 | 为什么 |
 |---|---|---|---|
@@ -77,15 +77,15 @@ related:
 1. **至少两个方向在用**。只在一个方向里出现的词，进该方向的 `glossary.md`，不进这里；
 2. **混用会造成实质错误**——检索漏召回、实验设置对不上、或结论被误读。"听起来不够专业"不构成理由。
 
-方向表的门槛更宽：同一个方向里**两篇论文之间**会混淆，就够进表。这个差异是有意的——跨方向混用影响检索，同方向混用影响复现。
+方向表也收录同一篇论文反复用来描述概念、操作、实验设定或结果的术语与固定搭配。登记时核对已有叫法，新条目写明统一说法和原文章节或 PDF 页码，已有条目补充出处或搭配。
 
-加词用命令，不要手改表格：
+新增条目用以下命令。更新已有条目后运行 `glossary.py check`。
 
 ```bash
 python3 wiki/scripts/glossary.py add adversarial-examples --term 迁移率 --canonical "transfer success rate / 迁移率" --avoid 成功率 --note "未限定评估对象时含义不明"
-python3 wiki/scripts/glossary.py add adversarial-examples/gradient-based --term 动量 --canonical momentum --avoid 惯性项 --note "papers/boosting-adversarial-attacks-with-momentum/index.md"
+python3 wiki/scripts/glossary.py add adversarial-examples/gradient-based --term 累积梯度 --canonical "accumulate gradients" --note "[MI-FGSM，PDF 第 2 页](papers/boosting-adversarial-attacks-with-momentum/paper.pdf#page=2)"
 ```
 
-命令会查重（同词已存在直接拒绝）、追加到表尾、更新 `generated.at`、写 `log.md`。手改也能过校验，但要自己保证不重复、不破坏列数。
+命令会查重、追加到表尾、更新 `generated.at` 并写入 `log.md`。
 
 方向表的第四列是**出处**，这张表的第四列是**为什么**——同一列位置装两种信息，是因为这两类表回答的问题不同：方向表要追到论文，这张表要解释用词分歧。
