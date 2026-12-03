@@ -4,6 +4,7 @@
 
 ## 2026-12-03
 
+* @process:codex 将 `anti-defensive-writing` 放入与 `wiki/` 同级的 `skills/`，并在 `AGENTS.md` 规定技能仅用于对照原文拆解论文及撰写入库内容。
 * @workbuddy/agent 补齐两篇缺失的中文译本：[SID](adversarial-examples/input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) 与 [LI-Boost](adversarial-examples/input-transformation-based/papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md)，各 8–9 个章节，均通过 `translation_check.py`。此前投喂只做了原文与速览，漏了 AGENTS.md 第 66–70 行要求的译本步骤，而 `wiki_check.py` 只扫 `wiki/`、`translation_check.py` 又只在手动指定论文时执行，缺译本不会报错——这是静默缺口。
 * @workbuddy/agent 记录一处结构性妥协：LI-Boost 的 `experiment.md` 与 `appendix.md` 因 PDF 整页位图，抽取产物是 93 个位图碎片而非独立插图，无法按图号逐张对应。译文在这两页末尾按归档顺序列出全部碎片（标注「位图碎片」），以满足 `translation_check.py` 的图片可回看要求，同时不臆造图号。正文表格同样不转录数值，只保留表注并注明须回看原页。
 * @process:codex 从 NI-FGSM／SIM 原文补录 27 个术语与写作搭配，补齐现有词条的原文位置。[Gradient-based 术语表](adversarial-examples/gradient-based/glossary.md)
