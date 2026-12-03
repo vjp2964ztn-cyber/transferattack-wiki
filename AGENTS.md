@@ -63,6 +63,12 @@ python wiki/scripts/wiki.py ingest adversarial-examples/gradient-based \
 
 阅读时先从论文索引选择章节。机器提取的内容在「原文」区块，公式、表格和多栏顺序需对照 PDF。证据说明与个人判断写入 `thoughts/`，用 `related` 指回章节。需要重抽既有论文时运行 `python wiki/scripts/wiki.py extract <论文目录>`，脚本会沿用 `extraction.json` 中的提取参数并保留原文区块以外的内容。[论文目录示例](wiki/adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md)
 
+### 论文入库技能
+
+`skills/` 中的技能仅供 agent 对照论文原文拆解并撰写入库内容时使用。写速览、术语用法或归档说明时，可用 `anti-defensive-writing` 让表述更直接，同时准确保留原文的事实、数据、适用范围和不确定性。[anti-defensive-writing](skills/anti-defensive-writing/SKILL.md)
+
+读取、检索、引用或核验 Wiki 既有内容时，只依照库内的 `spec.md` 和证据链，禁止加载或应用 `skills/` 中的技能。
+
 ### 从论文沉淀写作用语
 
 1. 读摘要、引言、方法和实验原文时，留意作者反复用来描述同一概念、操作、设定或结果的说法。收录可用于写作的术语和固定搭配，例如 `stabilize update directions`。同一篇论文反复使用的说法就可以收录。投喂脚本列出的缩写供查找线索，逐项用正文判断。
