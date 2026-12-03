@@ -4,6 +4,8 @@
 
 ## 2026-12-03
 
+* @workbuddy/agent 补齐两篇缺失的中文译本：[SID](adversarial-examples/input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) 与 [LI-Boost](adversarial-examples/input-transformation-based/papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md)，各 8–9 个章节，均通过 `translation_check.py`。此前投喂只做了原文与速览，漏了 AGENTS.md 第 66–70 行要求的译本步骤，而 `wiki_check.py` 只扫 `wiki/`、`translation_check.py` 又只在手动指定论文时执行，缺译本不会报错——这是静默缺口。
+* @workbuddy/agent 记录一处结构性妥协：LI-Boost 的 `experiment.md` 与 `appendix.md` 因 PDF 整页位图，抽取产物是 93 个位图碎片而非独立插图，无法按图号逐张对应。译文在这两页末尾按归档顺序列出全部碎片（标注「位图碎片」），以满足 `translation_check.py` 的图片可回看要求，同时不臆造图号。正文表格同样不转录数值，只保留表注并注明须回看原页。
 * @workbuddy/agent 修 `paper_pdf.py` 的解压上限：pypdf 7 默认把单条流的解压输出限制在 75 MB，TIFS 这类把整页做成位图的论文会报「Limit reached while decompressing」并中止投喂，且中止时已在 `assets/` 留下 51 个半成品文件。现放宽到 400 MB，仍是防御性上限。
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 局部不变性](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · LI-Boost](adversarial-examples/input-transformation-based/glossary.md)
