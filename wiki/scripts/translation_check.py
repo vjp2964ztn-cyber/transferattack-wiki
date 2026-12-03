@@ -30,7 +30,8 @@ def check(paper: Path, translation: Path, root: Path) -> list[str]:
     manifest = json.loads((paper / PDF_EXTRACTION).read_text(encoding="utf-8"))
     chapters = {f"{name}.md": span["start"][0] for name, span in manifest["sections"].items()}
     expected = {"index.md", *chapters}
-    actual = {path.name for path in translation.glob("*.md")}
+    # spec.md 与 digest.md 是保留文件名（译文树的宪法与速览），不是译文章节
+    actual = {path.name for path in translation.glob("*.md")} - {"spec.md", "digest.md"}
     errors = [f"缺少译文页面 {name}" for name in sorted(expected - actual)]
     errors.extend(f"译文页面无对应章节 {name}" for name in sorted(actual - expected))
 
