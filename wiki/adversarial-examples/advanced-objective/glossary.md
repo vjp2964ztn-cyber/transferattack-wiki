@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-03T19:50:00+08:00
+  at: 2026-12-03T22:08:37+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -23,5 +23,16 @@ related:
 | 目标函数 | objective function | "损失函数"（目标可以是特征层的量，不一定是损失） | — |
 | 特征目标 | feature-level objective | "中间层损失" | — |
 | 目标项权重 | objective term weight | "系数"（未指明是哪一项的） | — |
+| 特征级攻击 | feature-level attack | 特征攻击 | [Method §3.2，PDF 第 3 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=3) |
+| 权重矩阵 | feature importance weight matrix | 重要性矩阵 | [Method §3.2，PDF 第 3 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=3) |
+| 语义特征 | semantic features | 语义信息（两者常混用，指频域时写 low-frequency components） | [Method §3.2，PDF 第 3 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=3) |
+| 抽象特征 | abstract features | 高频特征（相关但不等同，频域说法写 high-frequency components） | [Method §3.2，PDF 第 3 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=3) |
+| 高频成分 | high-frequency components | 高频特征 | [Method §3.2，PDF 第 3 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=3) |
+| 块混合 | BlockMix | 分块混合、块替换 | [Method §3.4 式(3)，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
+| 频谱自混合 | Self-Mix | 频谱混合、频谱扰动 | [Method §3.3 式(2)，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
+| SAFER | Semantic and Abstract FEatures disRuption (SAFER) | SAFER 攻击（首次出现须写全称） | [Method §3.5，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
+| 混合强度 | mixing strength | 动量系数（本文 μ 同符两义，decay factor 另指 MIM 的衰减） | [Method §3.3，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
+| 集成次数 | ensemble number | 变换次数（本文 N 指求权重矩阵时的变换副本数） | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
+| 目标层 | target layer | 攻击层 | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

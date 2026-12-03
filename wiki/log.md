@@ -4,6 +4,20 @@
 
 ## 2026-12-03
 
+* @workbuddy/agent 修 `wiki.py` 的两处 `by=None`：`ingest` 不传 `--by` 时，spec 与速览骨架的 `generated.by` 会写成字符串 `None`，投喂日志也会写成 `@None`。根因是 `scaffold_specs` / `scaffold_digest` 收到显式 None 覆盖了函数默认值，现统一兜底为 `workbuddy/agent`，`digest.scaffold` 也加了同名默认。
+* @workbuddy/agent 投喂论文 [Disrupting Semantic and Abstract Features for Better Adversarial Transferability](adversarial-examples/advanced-objective/papers/disrupting-semantic-and-abstract-features/index.md)（SAFER，MM '25）。归 `advanced-objective` 而非 `input-transformation-based`：BlockMix 与 Self-Mix 只用于估 FIA 式权重矩阵，不参与梯度平均，真正改变的是 `L=Σ(Δ⊙f_k)` 里的 Δ；把变换改成 DIM 那种用法即退化为另一篇论文。这是该方向第一篇，方向 spec 的空缺由此填补。速览记了三个可核的问题：正文称对 NAA 平均领先 3.1%，按 Table 1 七个黑箱相减为 3.4%；Table 1 与 Table 5 的 MIM 基线不同（VGG-16 39.6 对 38.9）；Algorithm 1 中 μ 同时指 MIM 衰减因子与 Self-Mix 混合强度。摘要与 64 条参考文献已译，附录 25 张整页碎片按归档顺序列出、不臆造图号。
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 目标层](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 集成次数](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 混合强度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · SAFER](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 频谱自混合](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 块混合](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 高频成分](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 抽象特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 语义特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 权重矩阵](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 特征级攻击](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Disrupting Semantic and Abstract Features for Better Adversarial Transferability](adversarial-examples/advanced-objective/papers/disrupting-semantic-and-abstract-features/index.md)
 * @workbuddy/agent `wiki_check.py` 新增第五层 `translation`，把漏译本从「要人记得跑」改成「默认报错」。此前 `wiki_check.py` 只扫 `wiki/`，`translation_check.py` 又是独立命令，投喂只做提取不产译文时整条链路全绿——SID 与 LI-Boost 就是这样漏的。现按论文逐篇核对：缺整个目录只报一条（不再逐章刷屏）、缺章节与多出章节各报一条、总目录对每篇重复校验后归并到 `human/zh-CN/index.md` 报一次、页码与图片链接缺失照旧报。实测三场景：全绿 0 错误、缺目录 2 错误（总目录断链 + 缺目录）、缺单章 2 错误（缺页 + 首页断链），还原后回到 0。`translation_check.py` 保留独立入口，逻辑改为调用同一函数，不再有两份实现。
 * @workbuddy/agent 把 `paper-read` 从 `.workbuddy/reference/`（本地参考，不入库）移入 `skills/paper-read/`，与 `anti-defensive-writing` 并列。`AGENTS.md` 规定其唯一用途是对照 PDF 原文拆解：通读用 `read` 档、判断结论是否站得住用 `deep` 档，`skim` 档不得写入速览；产出英文分析，落库仍按六节写中文。禁令同时收紧——回答「库里某页写了什么」不得用它的分析顶替既有页面，否则等于绕过证据链把原文重读一遍。上游 agents/ 的自动激活配置未带入，避免它在读库场景被触发。
 * @process:codex 将 `anti-defensive-writing` 放入与 `wiki/` 同级的 `skills/`，并在 `AGENTS.md` 规定技能仅用于对照原文拆解论文及撰写入库内容。
