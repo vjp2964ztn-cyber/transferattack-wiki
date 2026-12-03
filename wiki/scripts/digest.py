@@ -183,7 +183,8 @@ TODO 3 到 6 条，只写改变更新方向的机制，每条链到章节页。
 """
 
 
-def scaffold(folder: Path, bundle: Path, by: str) -> Path | None:
+def scaffold(folder: Path, bundle: Path, by: str | None = None) -> Path | None:
+    by = by or "workbuddy/agent"
     path = folder / DIGEST_PAGE
     if path.exists():
         return None
