@@ -34,6 +34,8 @@ python wiki/scripts/spec.py --confirm wiki/spec.md --by human:<标识>
 
 首页可直接进入各方向的论文清单和个人思考，也可查看术语、模板和跨方向思考。读候选页的 frontmatter，沿 `related` 找相关记录，沿 `sources` 核对证据。[Wiki 首页](wiki/index.md)
 
+归档、重抽或通读论文时，同一会话主动把原文里反复使用的术语和搭配写入 Wiki。撰写、翻译或改写论文前，先查相关方向与领域的术语表。[从论文沉淀写作用语](#从论文沉淀写作用语)
+
 ## 运行环境
 
 在 Linux 或 macOS 的仓库根目录执行，使用 Python 3.10 或更新版本。
@@ -60,6 +62,13 @@ python wiki/scripts/wiki.py ingest adversarial-examples/gradient-based \
 - 对矢量图或多面板图，传入 `--figure NAME=SECTION,PAGE,LEFT,TOP,RIGHT,BOTTOM`；坐标以 PDF 左上角为原点，单位为点。脚本生成 PNG 并链接到指定章节。`--asset` 仍可归档外部附加材料。
 
 阅读时先从论文索引选择章节。机器提取的内容在「原文」区块，公式、表格和多栏顺序需对照 PDF。证据说明与个人判断写入 `thoughts/`，用 `related` 指回章节。需要重抽既有论文时运行 `python wiki/scripts/wiki.py extract <论文目录>`，脚本会沿用 `extraction.json` 中的提取参数并保留原文区块以外的内容。[论文目录示例](wiki/adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md)
+
+### 从论文沉淀写作用语
+
+1. 读摘要、引言、方法和实验原文时，留意作者反复用来描述同一概念、操作、设定或结果的说法。收录可用于写作的术语和固定搭配，例如 `stabilize update directions`。同一篇论文反复使用的说法就可以收录。投喂脚本列出的缩写供查找线索，逐项用正文判断。
+2. 对照所属方向和领域的 `glossary.md`。新用语登记到方向表，写明统一英文说法、需要时的中文译名，以及指向英文原文的章节或 PDF 页码。已有同义条目时，沿用原条目并补充出处或搭配。含义、对象或度量口径不同的说法保留区别。
+3. 用 `glossary.py add` 新增条目，已有条目直接更新。读完当前论文后实际写入，并运行 `python wiki/scripts/glossary.py check <领域/方向>` 校验。投喂完成前检查术语表是否已更新，或相关用语是否已经有条目和出处。
+4. 后续写作先查统一说法及其出处。同一概念在全文沿用同一术语，保留原文中自然且符合当前语境的搭配。校稿时把指同一概念的临时改写归回术语表中的说法。
 
 ### 生成供人阅读的中文译本
 
@@ -105,7 +114,7 @@ python wiki/scripts/translation_check.py # 不带参数＝检查全部论文的�
 
 手工编辑后刷新索引，并运行全量校验。可用 `--layer okf`、`--layer schema`、`--layer links` 或 `--layer spec` 单独运行一层。`spec` 层校验每份 `spec.md` 的继承链：`extends` 是否可达根宪法、是否成环、`overrides` 指向的编号是否存在、覆盖是否写了理由、`review_after` 是否过期、是否缺禁止段、`status: stable` 是否有人类确认记录。Schema 校验同时重读 PDF，核对提取清单、原文区块、起始页和生成图片。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。
 
-投喂论文**不会**自动写术语表。脚本只打印本次出现、三层术语表都没有的缩写（按频次），判断留给人——术语是判断，不是词频。登记用 `python wiki/scripts/glossary.py add <领域[/方向]> --term … --canonical … --avoid … --note …`，会查重并追加到表尾；`glossary.py check` 会指出本方向哪些论文还没出现在术语表的「出处」列。
+`glossary.py check` 会指出本方向哪些论文还没出现在术语表的「出处」列。每篇论文可对应多个条目，覆盖检查用于定位尚未登记的论文。
 
 ## 先读速览，再翻章节
 
