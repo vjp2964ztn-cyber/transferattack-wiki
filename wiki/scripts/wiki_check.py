@@ -21,9 +21,10 @@ from PIL import Image
 from wiki_format import BUNDLE, RESERVED, SCHEMA, SLUG, Document, direction_types, expected_indexes
 from wiki_format import group_labels, load_config, read_document
 from wiki_format import PAPER_PDF, PAPER_SECTIONS, paper_origin, paper_scope, paper_template_sections, require_pdf
+from wiki_format import HUMAN_TRANSLATIONS, PAPER_ASSETS, PDF_EXTRACTION, translation_dir
 from paper_pdf import BEGIN, END, MANIFEST, extract_paper, extraction_requests
 
-LAYERS = ("okf", "schema", "links", "spec")
+LAYERS = ("okf", "schema", "links", "spec", "translation")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 FOOTNOTE = re.compile(r"\[\^([^\]\s]+)\]")
 REFERENCE = re.compile(r"\[([^\[\]\n]+)\]\[([^\[\]\n]*)\]")
@@ -573,12 +574,76 @@ def spec_errors(bundle: Path, pages: dict[Path, Document]):
                 yield path, f"confirmed.by 必须是 human:<标识>，当前 `{confirmed.get('by')}`"
 
 
+def translation_targets(page: Document, token_type: str, attribute: str) -> set[tuple[Path, str]]:
+    targets = set()
+    for token in page.tokens:
+        for child in token.children or []:
+            if child.type != token_type:
+                continue
+            url = urlsplit(child.attrGet(attribute) or "")
+            if url.path and not (url.scheme or url.netloc):
+                targets.add(((page.path.parent / unquote(url.path)).resolve(), unquote(url.fragment)))
+    return targets
+
+
+def translation_errors(paper: Path, translation: Path, root: Path) -> list[str]:
+    """译本的章节覆盖、总目录入口与链接。缺目录只报一条，不逐章刷屏。"""
+    if not translation.is_dir():
+        return [f"缺少整个中文译本目录 {translation.relative_to(root).as_posix()}"]
+    manifest = json.loads((paper / PDF_EXTRACTION).read_text(encoding="utf-8"))
+    chapters = {f"{name}.md": span["start"][0] for name, span in manifest["sections"].items()}
+    expected = {"index.md", *chapters}
+    # spec.md 与 digest.md 是保留文件名（译文树的宪法与速览），不是译文章节
+    actual = {path.name for path in translation.glob("*.md")} - {"spec.md", "digest.md"}
+    errors = [f"缺少译文页面 {name}" for name in sorted(expected - actual)]
+    errors.extend(f"译文页面无对应章节 {name}" for name in sorted(actual - expected))
+
+    index = translation / "index.md"
+    pdf = paper / PAPER_PDF
+    anchors = {}
+    directory = root / HUMAN_TRANSLATIONS / "index.md"
+    if not directory.is_file() or not directory.resolve().is_relative_to(directory.parent):
+        errors.append("缺少有效的中文总目录 human/zh-CN/index.md")
+    else:
+        page = read_document(directory)
+        failures = list(link_errors(page, root, anchors))
+        if not failures and (index, "") not in translation_targets(page, "link_open", "href"):
+            failures.append(f"缺少论文入口 {index.relative_to(root)}")
+        errors.extend(f"中文总目录: {failure}" for failure in failures)
+    for name in sorted(expected & actual):
+        path = translation / name
+        if not path.resolve().is_relative_to(translation):
+            errors.append(f"{name}: 路径越出译本目录")
+            continue
+        page = read_document(path)
+        failures = list(link_errors(page, root, anchors))
+        if not failures:
+            links = translation_targets(page, "link_open", "href")
+            if name == "index.md":
+                required = {(pdf, ""), *((translation / chapter, "") for chapter in chapters)}
+            else:
+                required = {(index, ""), (pdf, f"page={chapters[name]}")}
+            for target, fragment in sorted(required - links):
+                suffix = f"#{fragment}" if fragment else ""
+                failures.append(f"缺少链接 {target.relative_to(root)}{suffix}")
+            images = translation_targets(page, "image", "src")
+            for filename, asset in manifest["assets"].items():
+                if f"{asset['section']}.md" == name and (paper / PAPER_ASSETS / filename, "") not in images:
+                    failures.append(f"缺少原文图片 {filename}")
+        errors.extend(f"{name}: {failure}" for failure in failures)
+    return errors
+
+
 def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
     pages = {}
     failures = []
 
     def report(layer: str, path: Path, message: str):
-        failures.append({"layer": layer, "page": path.relative_to(bundle).as_posix(), "message": message})
+        # 译本在 human/zh-CN 下，不在 bundle 内，退回仓库根取相对路径
+        resolved = path.resolve()
+        base = bundle if resolved.is_relative_to(bundle) else bundle.parent
+        label = resolved.relative_to(base).as_posix() if resolved.is_relative_to(base) else resolved.as_posix()
+        failures.append({"layer": layer, "page": label, "message": message})
 
     for path in sorted(bundle.rglob("*.md")):
         try:
@@ -616,6 +681,28 @@ def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
     if "spec" in layers:
         for path, message in spec_errors(bundle, pages):
             report("spec", path, message)
+
+    if "translation" in layers:
+        # 投喂只做提取、不产译文，漏掉的一篇在这里暴露，而不是等人发现
+        directory = bundle.parent / HUMAN_TRANSLATIONS / "index.md"
+        reported_directory: set[str] = set()
+        for paper in sorted({pdf.parent for pdf in bundle.rglob(PAPER_PDF)}):
+            try:
+                translation = translation_dir(bundle, paper)
+                messages = translation_errors(paper, translation, bundle.parent)
+            except (OSError, ValueError, yaml.YAMLError) as exc:
+                report("translation", paper, str(exc))
+                continue
+            target = translation if translation.is_dir() else paper
+            for message in messages:
+                # 总目录对每篇论文重复校验，归并到总目录一处报一次
+                if message.startswith("中文总目录: "):
+                    if message in reported_directory:
+                        continue
+                    reported_directory.add(message)
+                    report("translation", directory, message.removeprefix("中文总目录: "))
+                else:
+                    report("translation", target, message)
 
     return failures, len(pages)
 
