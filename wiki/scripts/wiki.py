@@ -302,7 +302,7 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
             if paper_scope(path.relative_to(bundle)) and origin and paper_key(origin) == key:
                 raise ValueError(f"论文已登记: {path.parent.relative_to(bundle)}")
 
-    log, log_text = add_log_entry(bundle, folder / "index.md", meta["title"], True, by=args.by)
+    log, log_text = add_log_entry(bundle, folder / "index.md", meta["title"], True, by=args.by or "workbuddy/agent")
     with tempfile.TemporaryDirectory(prefix="wiki-pdf-") as temporary:
         original = args.file or Path(temporary) / PAPER_PDF
         if args.file:
@@ -357,8 +357,9 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
             errors.extend(message for _, message in paper_errors(bundle, folder, generated, {}))
             if errors:
                 raise ValueError("\n".join(errors))
-            created = scaffold_specs(folder, bundle, args.by)
-            digest_page = scaffold_digest(folder, bundle, args.by)
+            by = args.by or "workbuddy/agent"
+            created = scaffold_specs(folder, bundle, by)
+            digest_page = scaffold_digest(folder, bundle, by)
             updates = index_updates(bundle, catalog)
             replace_files({**updates, log: log_text})
         except (OSError, ValueError, yaml.YAMLError):
