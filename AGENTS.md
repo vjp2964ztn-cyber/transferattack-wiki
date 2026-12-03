@@ -65,9 +65,13 @@ python wiki/scripts/wiki.py ingest adversarial-examples/gradient-based \
 
 ### 论文入库技能
 
-`skills/` 中的技能仅供 agent 对照论文原文拆解并撰写入库内容时使用。写速览、术语用法或归档说明时，可用 `anti-defensive-writing` 让表述更直接，同时准确保留原文的事实、数据、适用范围和不确定性。[anti-defensive-writing](skills/anti-defensive-writing/SKILL.md)
+`skills/` 中的技能仅供 agent 对照论文原文拆解并撰写入库内容时使用。
 
-读取、检索、引用或核验 Wiki 既有内容时，只依照库内的 `spec.md` 和证据链，禁止加载或应用 `skills/` 中的技能。
+拆解时按问题深度选档：通读方法与结果用 `paper-read` 的 `read` 档，判断结论是否站得住用 `deep` 档。它产出英文分析，落库仍按本库六节写中文；`skim` 档不能证明方法可靠性，不得直接写入速览。区分作者声称、自己的解释、代数自洽性检查与复现证据，前三者分别对应 `[作者]`、`[我的]`、`[待核]`。[paper-read](skills/paper-read/SKILL.md)
+
+写速览、术语用法或归档说明时，可用 `anti-defensive-writing` 让表述更直接，同时准确保留原文的事实、数据、适用范围和不确定性。[anti-defensive-writing](skills/anti-defensive-writing/SKILL.md)
+
+读取、检索、引用或核验 Wiki 既有内容时，只依照库内的 `spec.md` 和证据链，禁止加载或应用 `skills/` 中的技能。回答「库里某页写了什么」不能拿 `paper-read` 的分析顶替已有页面，那是把原文重读一遍，绕过了本库的证据链。
 
 ### 从论文沉淀写作用语
 
@@ -115,10 +119,14 @@ python wiki/scripts/spec.py --check      # 缺 spec.md 的目录
 python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
 python wiki/scripts/glossary.py check    # 术语表结构、重复条目、未覆盖的论文
 python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
-python wiki/scripts/translation_check.py # 不带参数＝检查全部论文的中文译本
+python wiki/scripts/translation_check.py # 同上第五层，单独查某篇或看逐篇结果
 ```
 
-手工编辑后刷新索引，并运行全量校验。可用 `--layer okf`、`--layer schema`、`--layer links` 或 `--layer spec` 单独运行一层。`spec` 层校验每份 `spec.md` 的继承链：`extends` 是否可达根宪法、是否成环、`overrides` 指向的编号是否存在、覆盖是否写了理由、`review_after` 是否过期、是否缺禁止段、`status: stable` 是否有人类确认记录。Schema 校验同时重读 PDF，核对提取清单、原文区块、起始页和生成图片。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。
+手工编辑后刷新索引，并运行全量校验。`wiki_check.py` 默认跑五层：`okf`、`schema`、`links`、`spec`、`translation`，也可用 `--layer` 单独运行一层。`translation` 层逐篇核对中文译本：缺整个目录、缺章节、多出章节、总目录入口、页码与图片链接都在这里报，缺目录时不再逐章刷屏。投喂只做提取不产译文，漏掉的一篇会在下一次全量校验里变成错误，而不是等人翻目录时才发现。
+
+`spec` 层校验每份 `spec.md` 的继承链：`extends` 是否可达根宪法、是否成环、`overrides` 指向的编号是否存在、覆盖是否写了理由、`review_after` 是否过期、是否缺禁止段、`status: stable` 是否有人类确认记录。Schema 校验同时重读 PDF，核对提取清单、原文区块、起始页和生成图片。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。
+
+投喂完成的判据是五项同时成立：索引无需刷新、`wiki_check.py` 零错误、速览无 TODO、术语表已补本方向用语、`translation_check.py` 通过本篇。任何一项缺失都不算投喂完成。
 
 `glossary.py check` 会指出本方向哪些论文还没出现在术语表的「出处」列。每篇论文可对应多个条目，覆盖检查用于定位尚未登记的论文。
 

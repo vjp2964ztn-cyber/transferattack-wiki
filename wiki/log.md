@@ -4,6 +4,8 @@
 
 ## 2026-12-03
 
+* @workbuddy/agent `wiki_check.py` 新增第五层 `translation`，把漏译本从「要人记得跑」改成「默认报错」。此前 `wiki_check.py` 只扫 `wiki/`，`translation_check.py` 又是独立命令，投喂只做提取不产译文时整条链路全绿——SID 与 LI-Boost 就是这样漏的。现按论文逐篇核对：缺整个目录只报一条（不再逐章刷屏）、缺章节与多出章节各报一条、总目录对每篇重复校验后归并到 `human/zh-CN/index.md` 报一次、页码与图片链接缺失照旧报。实测三场景：全绿 0 错误、缺目录 2 错误（总目录断链 + 缺目录）、缺单章 2 错误（缺页 + 首页断链），还原后回到 0。`translation_check.py` 保留独立入口，逻辑改为调用同一函数，不再有两份实现。
+* @workbuddy/agent 把 `paper-read` 从 `.workbuddy/reference/`（本地参考，不入库）移入 `skills/paper-read/`，与 `anti-defensive-writing` 并列。`AGENTS.md` 规定其唯一用途是对照 PDF 原文拆解：通读用 `read` 档、判断结论是否站得住用 `deep` 档，`skim` 档不得写入速览；产出英文分析，落库仍按六节写中文。禁令同时收紧——回答「库里某页写了什么」不得用它的分析顶替既有页面，否则等于绕过证据链把原文重读一遍。上游 agents/ 的自动激活配置未带入，避免它在读库场景被触发。
 * @process:codex 将 `anti-defensive-writing` 放入与 `wiki/` 同级的 `skills/`，并在 `AGENTS.md` 规定技能仅用于对照原文拆解论文及撰写入库内容。
 * @workbuddy/agent 补齐两篇缺失的中文译本：[SID](adversarial-examples/input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) 与 [LI-Boost](adversarial-examples/input-transformation-based/papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md)，各 8–9 个章节，均通过 `translation_check.py`。此前投喂只做了原文与速览，漏了 AGENTS.md 第 66–70 行要求的译本步骤，而 `wiki_check.py` 只扫 `wiki/`、`translation_check.py` 又只在手动指定论文时执行，缺译本不会报错——这是静默缺口。
 * @workbuddy/agent 记录一处结构性妥协：LI-Boost 的 `experiment.md` 与 `appendix.md` 因 PDF 整页位图，抽取产物是 93 个位图碎片而非独立插图，无法按图号逐张对应。译文在这两页末尾按归档顺序列出全部碎片（标注「位图碎片」），以满足 `translation_check.py` 的图片可回看要求，同时不臆造图号。正文表格同样不转录数值，只保留表注并注明须回看原页。
