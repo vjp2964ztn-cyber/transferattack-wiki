@@ -128,13 +128,13 @@ def refresh(bundle: Path, catalog: dict, *, check=False) -> int:
     return int(check and bool(updates))
 
 
-def add_log_entry(bundle: Path, path: Path, title: str, paper: bool, action: str | None = None):
+def add_log_entry(bundle: Path, path: Path, title: str, paper: bool, action: str | None = None, by: str = "workbuddy/agent"):
     log = bundle / "log.md"
     text = log.read_text(encoding="utf-8") if log.exists() else "# 变更日志\n"
     today = date.today().isoformat()
     href = quote(path.relative_to(bundle).as_posix())
     action = action or ("投喂论文" if paper else "新建思考")
-    entry = f"* {action} [{markdown_label(title)}]({href})\n"
+    entry = f"* @{by} {action} [{markdown_label(title)}]({href})\n"
     match = re.search(r"^## (\d{4}-\d{2}-\d{2})\s*$", text, re.M)
     if match is None or match[1] < today:
         offset = match.start() if match else len(text)
@@ -302,7 +302,7 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
             if paper_scope(path.relative_to(bundle)) and origin and paper_key(origin) == key:
                 raise ValueError(f"论文已登记: {path.parent.relative_to(bundle)}")
 
-    log, log_text = add_log_entry(bundle, folder / "index.md", meta["title"], True)
+    log, log_text = add_log_entry(bundle, folder / "index.md", meta["title"], True, by=args.by)
     with tempfile.TemporaryDirectory(prefix="wiki-pdf-") as temporary:
         original = args.file or Path(temporary) / PAPER_PDF
         if args.file:
