@@ -25,6 +25,8 @@ related:
 
 同义词混用有两个后果：检索时漏召回，以及"两处说法不同"被误判成矛盾。所以用词是硬约定。
 
+这张表只收**跨方向**的词。本方向专有的叫法在各方向的 `glossary.md` 里。什么词配进表、怎么加，见文末[收录判据](#收录判据)。
+
 | 术语 | 统一叫法 | 不要写成 | 为什么 |
 |---|---|---|---|
 | 迁移攻击 | transfer-based attack / 迁移攻击 | "黑盒攻击" | 黑盒还包括 query-based，混用会把两族方法搅在一起 |
@@ -67,3 +69,23 @@ related:
 ## 平均迁移率
 
 必须单独标注**对哪些模型求平均**。不同论文平均的模型集合不同，直接比较平均值是无意义的。这是本库最容易出现矛盾的地方。
+
+## 收录判据
+
+一个词进这张表，须同时满足两条：
+
+1. **至少两个方向在用**。只在一个方向里出现的词，进该方向的 `glossary.md`，不进这里；
+2. **混用会造成实质错误**——检索漏召回、实验设置对不上、或结论被误读。"听起来不够专业"不构成理由。
+
+方向表的门槛更宽：同一个方向里**两篇论文之间**会混淆，就够进表。这个差异是有意的——跨方向混用影响检索，同方向混用影响复现。
+
+加词用命令，不要手改表格：
+
+```bash
+python3 wiki/scripts/glossary.py add adversarial-examples --term 迁移率 --canonical "transfer success rate / 迁移率" --avoid 成功率 --note "未限定评估对象时含义不明"
+python3 wiki/scripts/glossary.py add adversarial-examples/gradient-based --term 动量 --canonical momentum --avoid 惯性项 --note "papers/boosting-adversarial-attacks-with-momentum/index.md"
+```
+
+命令会查重（同词已存在直接拒绝）、追加到表尾、更新 `generated.at`、写 `log.md`。手改也能过校验，但要自己保证不重复、不破坏列数。
+
+方向表的第四列是**出处**，这张表的第四列是**为什么**——同一列位置装两种信息，是因为这两类表回答的问题不同：方向表要追到论文，这张表要解释用词分歧。
