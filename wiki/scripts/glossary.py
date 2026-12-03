@@ -136,7 +136,7 @@ def append(args, bundle: Path, catalog: dict) -> int:
     updated = stamp(updated, moment)
     original = path.read_text(encoding="utf-8")
     title = (page.meta or {}).get("title", path.stem)
-    log, log_text = add_log_entry(bundle, path, f"{title} · {args.term}", False, action=f"@{args.by} 登记术语")
+    log, log_text = add_log_entry(bundle, path, f"{title} · {args.term}", False, action="登记术语", by=args.by)
     original_log = log.read_text(encoding="utf-8")
     replace_files({path: updated, log: log_text})
     errors = list(entity_errors(read_document(path), validator(SCHEMA / "entities.yaml")))

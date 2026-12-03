@@ -7,18 +7,33 @@ import hashlib
 import io
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from urllib.parse import quote
 
 import pypdfium2 as pdfium
-from pypdf import PdfReader
+from pypdf import PdfReader, get_configuration, overwrite_configuration
 from pypdf.errors import PyPdfError
 
 from wiki_format import PAPER_SECTIONS, PDF_EXTRACTION as MANIFEST, SLUG, markdown_label
 
 BEGIN = "<!-- pdf-extraction:start -->"
 END = "<!-- pdf-extraction:end -->"
+# pypdf 7 默认把单条流的解压输出卡在 75 MB。期刊论文常把整页扫描成位图放进
+# 单个流，一条 9 MB 的 TIFS 论文就能超过它，报 "Limit reached while decompressing"。
+# 放宽到 400 MB 仍是防御性上限，只避免把正常论文当压缩炸弹拒收。
+STREAM_LIMIT = 400_000_000
+
+
+def relax_stream_limits():
+    overwrite_configuration(
+        replace(
+            get_configuration(),
+            zlib_maximum_output_length=STREAM_LIMIT,
+            image_maximum_buffer_size=STREAM_LIMIT,
+            maximum_declared_stream_length=STREAM_LIMIT,
+        )
+    )
 ALIASES = {
     "abstract": r"abstract|summary",
     "introduction": r"introduction",
@@ -171,6 +186,7 @@ def pdf_lines(reader: PdfReader) -> list[tuple[int, int, str]]:
 
 
 def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extraction:
+    relax_stream_limits()
     try:
         with path.open("rb") as stream:
             digest = hashlib.sha256()
