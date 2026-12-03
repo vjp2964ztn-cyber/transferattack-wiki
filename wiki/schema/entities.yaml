@@ -16,7 +16,7 @@ properties:
         anyOf:
         - $ref: '#/$defs/paper_direction'
         - enum: [Glossary, Convention, CodeMap, Protocol, Reflection,
-                 Hypothesis, Experiment, Finding, Problem, Template]
+                 Hypothesis, Experiment, Finding, Problem, Template, Digest]
       title:
         $ref: '#/$defs/text'
       description:
@@ -89,6 +89,34 @@ allOf:
           section:
             enum: [abstract, introduction, related-work, method, experiment, acknowledge,
                    conclusion, reference, appendix]
+- if:
+    properties:
+      frontmatter:
+        properties:
+          type:
+            const: Digest
+  then:
+    properties:
+      frontmatter:
+        required:
+        - sources
+        properties:
+          sources:
+            minItems: 1
+      sections:
+        allOf:
+        - contains:
+            const: 一句话
+        - contains:
+            const: 设定
+        - contains:
+            const: 方法
+        - contains:
+            const: 结果
+        - contains:
+            const: 局限
+        - contains:
+            const: 待核
 - if:
     properties:
       frontmatter:

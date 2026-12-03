@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
@@ -15,13 +16,14 @@ from urllib.parse import unquote, urlsplit
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
+from PIL import Image
 
 from wiki_format import BUNDLE, RESERVED, SCHEMA, SLUG, Document, direction_types, expected_indexes
 from wiki_format import group_labels, load_config, read_document
 from wiki_format import PAPER_PDF, PAPER_SECTIONS, paper_origin, paper_scope, paper_template_sections, require_pdf
 from paper_pdf import BEGIN, END, MANIFEST, extract_paper, extraction_requests
 
-LAYERS = ("okf", "schema", "links")
+LAYERS = ("okf", "schema", "links", "spec")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 FOOTNOTE = re.compile(r"\[\^([^\]\s]+)\]")
 REFERENCE = re.compile(r"\[([^\[\]\n]+)\]\[([^\[\]\n]*)\]")
@@ -60,7 +62,10 @@ def schema_errors(check: Draft202012Validator, value: dict):
 
 
 def okf_errors(page: Document, bundle: Path, check: Draft202012Validator):
-    if page.path.name not in RESERVED:
+    if page.path.name == "spec.md":
+        return
+    # digest.md 在 RESERVED 里（不被当章节页），但内容有表格与判断，不能按索引校验
+    if page.path.name not in RESERVED or page.path.name == "digest.md":
         if page.meta is None:
             yield "概念页缺少 YAML frontmatter"
         else:
@@ -124,6 +129,24 @@ def paper_key(resource: str):
     return host, path, uri.query
 
 
+def same_asset(path: Path, content: bytes) -> bool:
+    """归档图表是否与 PDF 重提取结果一致。
+
+    先比字节（命中时最快）；不等时退回像素比对。PNG 字节流受 Pillow、zlib
+    版本与渲染平台影响，同一张图在不同机器上可以字节不同而像素完全相同，
+    只比字节会把这类环境差异误报成内容损坏。
+    """
+    try:
+        if path.read_bytes() == content:
+            return True
+        with Image.open(path) as archived, Image.open(io.BytesIO(content)) as fresh:
+            if archived.size != fresh.size:
+                return False
+            return archived.convert("RGBA").tobytes() == fresh.convert("RGBA").tobytes()
+    except (OSError, ValueError):
+        return False
+
+
 def extraction_errors(bundle: Path, folder: Path, chapters: list[Document]):
     manifest = folder / MANIFEST
     try:
@@ -151,7 +174,7 @@ def extraction_errors(bundle: Path, folder: Path, chapters: list[Document]):
             yield page.path, "章节起始页与 PDF 提取结果不一致"
     for name, content in expected.images.items():
         image = folder / "assets" / name
-        if not image.resolve().is_relative_to(bundle) or not image.is_file() or image.read_bytes() != content:
+        if not image.resolve().is_relative_to(bundle) or not image.is_file() or not same_asset(image, content):
             yield image, "原文图表缺失或与归档 PDF 提取结果不一致"
 
 
@@ -457,6 +480,99 @@ def link_errors(page: Document, bundle: Path, known_anchors: dict):
             yield f"{location} {href!r}: {failure}"
 
 
+SPEC_RULE = re.compile(r"^#{2,}\s+(R\d+)\b", re.M)
+SPEC_OVERRIDE = re.compile(r"^#{2,}\s+overrides\s+(R\d+)\b", re.M)
+SPEC_OVERRIDE_BODY = re.compile(r"^#{2,}\s+overrides\s+(R\d+)\s*$([\s\S]*?)(?=^#{2,}\s|\Z)", re.M)
+SPEC_FENCE = re.compile(r"```.*?```", re.S)
+
+
+def spec_errors(bundle: Path, pages: dict[Path, Document]):
+    """校验分层宪法的继承链。
+
+    规则编号在文件内唯一；overrides 引用的是父链上的编号，两者不在同一编号空间，
+    因此不比较跨层同号。层与层之间是否冲突只能人工判断，机器能查的是链是否成立。
+    """
+    root = (bundle / "spec.md").resolve()
+    specs = {path.resolve(): page for path, page in pages.items() if path.name == "spec.md"}
+    rules: dict[Path, list[str]] = {}
+    overrides: dict[Path, set[str]] = {}
+    parents: dict[Path, Path | None] = {}
+
+    for path, page in specs.items():
+        body = SPEC_FENCE.sub("", page.body)
+        found = SPEC_RULE.findall(body)
+        rules[path] = found
+        overrides[path] = set(SPEC_OVERRIDE.findall(body))
+        meta = page.meta or {}
+        if path == root:
+            parents[path] = None
+            if "extends" in meta:
+                yield path, "根宪法不应声明 extends"
+            continue
+        if len(found) != len(set(found)):
+            yield path, "同一编号出现两次"
+        extends = meta.get("extends")
+        if not isinstance(extends, str) or not extends:
+            yield path, "缺少 extends"
+            parents[path] = None
+            continue
+        target = (path.parent / extends).resolve()
+        if target.name != "spec.md" or not target.is_file():
+            yield path, f"extends 指向的 {extends} 不存在或不是 spec.md"
+            parents[path] = None
+            continue
+        if not target.is_relative_to(bundle.resolve()):
+            yield path, "extends 越出 bundle"
+        parents[path] = target
+
+    for path in sorted(specs):
+        chain_seen, current = [], path
+        while current is not None:
+            if current in chain_seen:
+                yield path, "extends 成环"
+                chain_seen = []
+                break
+            chain_seen.append(current)
+            current = parents.get(current)
+        if chain_seen and chain_seen[-1] != root:
+            yield path, "继承链未抵达根宪法 spec.md"
+
+        inherited: set[str] = set()
+        visited = {path}
+        current = parents.get(path)
+        while current is not None and current not in visited:
+            visited.add(current)
+            inherited.update(rules.get(current, []))
+            current = parents.get(current)
+        for number in sorted(overrides[path]):
+            if number not in inherited:
+                yield path, f"overrides {number} 在父链上不存在"
+        for number, rest in SPEC_OVERRIDE_BODY.findall(SPEC_FENCE.sub("", specs[path].body)):
+            if not rest.strip():
+                yield path, f"overrides {number} 没有写明理由"
+
+        meta = specs[path].meta or {}
+        review = meta.get("review_after")
+        if isinstance(review, str):
+            try:
+                if date.fromisoformat(review) < date.today():
+                    yield path, f"review_after {review} 已过期"
+            except ValueError:
+                yield path, "review_after 不是 ISO 日期"
+        if "禁止" not in SPEC_FENCE.sub("", specs[path].body):
+            yield path, "缺少禁止段——只有鼓励的规则没有约束力"
+
+        state = meta.get("status")
+        if state not in {"draft", "stable"}:
+            yield path, f"status 必须是 draft 或 stable，当前 `{state}`"
+        confirmed = meta.get("confirmed")
+        if state == "stable":
+            if not isinstance(confirmed, dict) or not confirmed.get("by"):
+                yield path, "status: stable 但缺少 confirmed——宪法必须由人定稿"
+            elif not str(confirmed.get("by", "")).startswith("human:"):
+                yield path, f"confirmed.by 必须是 human:<标识>，当前 `{confirmed.get('by')}`"
+
+
 def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
     pages = {}
     failures = []
@@ -481,7 +597,7 @@ def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
     if "schema" in layers:
         schema = validator(SCHEMA / "entities.yaml")
         for page in pages.values():
-            if page.path.name not in RESERVED:
+            if page.path.name not in RESERVED or page.path.name == "digest.md":
                 for message in entity_errors(page, schema):
                     report("schema", page.path, message)
         catalog = load_config(SCHEMA / "catalog.yaml")
@@ -496,6 +612,10 @@ def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
                     report("links", page.path, message)
             except (ValueError, OSError, yaml.YAMLError) as exc:
                 report("links", page.path, str(exc))
+
+    if "spec" in layers:
+        for path, message in spec_errors(bundle, pages):
+            report("spec", path, message)
 
     return failures, len(pages)
 

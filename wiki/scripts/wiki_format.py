@@ -14,7 +14,8 @@ from pypdf.errors import PyPdfError
 
 BUNDLE = Path(__file__).resolve().parent.parent
 SCHEMA = BUNDLE / "schema"
-RESERVED = {"index.md", "log.md"}
+RESERVED = {"index.md", "log.md", "spec.md", "digest.md"}
+DIGEST_PAGE = "digest.md"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 FRONTMATTER = re.compile(r"\A---\r?\n(.*?)^---[ \t]*\r?$(?:\n|\Z)", re.M | re.S)
 MARKDOWN = MarkdownIt("commonmark").enable("table").use(footnote_plugin)
@@ -304,6 +305,12 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
             )
         if folder in paper_folders:
             chapters = paper_folders[folder]
+            if (folder / DIGEST_PAGE).is_file():
+                sections["速览"] = [(
+                    "论文速览",
+                    DIGEST_PAGE,
+                    "先读这一页：主张、设定、关键数字、局限与待核。",
+                )]
             sections["原文"] = [("原始 PDF", PAPER_PDF, "归档全文与原始图表。")]
             if (folder / PDF_EXTRACTION).is_file():
                 sections["原文"].append(("PDF 提取清单", PDF_EXTRACTION, "逐节页行范围和图表来源。"))
@@ -327,7 +334,7 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
                         sections.setdefault("附件", []).append((asset.name, quote(asset.name), ""))
         else:
             for path, page in pages.items():
-                if path.parent != folder or path.name == "index.md":
+                if path.parent != folder or path.name in RESERVED:
                     continue
                 meta = page.meta or {}
                 if path.name == "log.md":
@@ -340,12 +347,13 @@ def expected_indexes(bundle: Path, catalog: dict, pages: dict[Path, Document]) -
 
         lines = ['---', 'okf_version: "0.2"', '---', ''] if folder == bundle else []
         lines.append(f"# {label.title}")
+        lines.extend(["", "> 本层规则：[spec.md](spec.md)；未写明的条款继承上层。"])
         description = label.introduction or label.summary
         if description:
             lines.extend(["", description])
         if folder == bundle and catalog["domains"]:
             lines.extend(global_paper_navigation(catalog))
-        for section in ("目录", "原文", "章节", "附件", "条目", "待补", "日志"):
+        for section in ("目录", "速览", "原文", "章节", "附件", "条目", "待补", "日志"):
             if section not in sections:
                 continue
             lines.extend(["", f"## {section}", ""])

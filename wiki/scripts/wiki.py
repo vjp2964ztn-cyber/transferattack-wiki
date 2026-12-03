@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
+import hashlib
 import json
 import os
 import re
@@ -12,13 +12,22 @@ import shutil
 import sys
 import tempfile
 import unicodedata
+from collections import Counter
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
+try:
+    import fcntl
+except ImportError:  # Windows 没有 flock
+    fcntl = None
+    import msvcrt
+
 import yaml
+
+import spec as spec_tool
 
 from wiki_check import direction_validator, entity_errors, link_errors, paper_errors, paper_key, resolve_link, validator
 from wiki_format import BUNDLE, SCHEMA, SLUG, direction_types, document_text, documents, expected_indexes
@@ -33,12 +42,27 @@ TRANSLATION_PROMPT = Path("template/paper-zh-CN.txt")
 
 @contextmanager
 def write_lock(bundle: Path):
-    descriptor = os.open(bundle, os.O_RDONLY)
-    try:
-        fcntl.flock(descriptor, fcntl.LOCK_EX)
-        yield
-    finally:
-        os.close(descriptor)
+    """跨进程互斥写入。
+
+    POSIX 用 flock 锁目录 fd；Windows 打不开目录、也没有 flock，
+    改为在系统临时目录对同名锁文件加 msvcrt 锁，避免在 bundle 里留下文件。
+    """
+    digest = hashlib.sha256(str(bundle.resolve()).encode()).hexdigest()[:16]
+    lock = Path(tempfile.gettempdir()) / f"wiki-{digest}.lock"
+    with lock.open("a+b") as handle:
+        handle.seek(0)
+        if fcntl is None:
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            handle.seek(0)
+            if fcntl is None:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
 def save(path: Path, content: str | bytes | Path, *, replace=False):
@@ -104,12 +128,12 @@ def refresh(bundle: Path, catalog: dict, *, check=False) -> int:
     return int(check and bool(updates))
 
 
-def add_log_entry(bundle: Path, path: Path, title: str, paper: bool):
+def add_log_entry(bundle: Path, path: Path, title: str, paper: bool, action: str | None = None):
     log = bundle / "log.md"
     text = log.read_text(encoding="utf-8") if log.exists() else "# 变更日志\n"
     today = date.today().isoformat()
     href = quote(path.relative_to(bundle).as_posix())
-    action = "投喂论文" if paper else "新建思考"
+    action = action or ("投喂论文" if paper else "新建思考")
     entry = f"* {action} [{markdown_label(title)}]({href})\n"
     match = re.search(r"^## (\d{4}-\d{2}-\d{2})\s*$", text, re.M)
     if match is None or match[1] < today:
@@ -162,6 +186,83 @@ def workflow_command(script: str, bundle: Path, *args: str) -> str:
 def print_translation_next_step(bundle: Path, paper: Path):
     command = workflow_command("wiki", bundle, "translation-prompt", str(paper))
     print(f"中文译本由当前会话的 LLM 生成或更新。获取当篇提示词：{command}")
+
+
+ABBREVIATION = re.compile(r"\b[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,7}){0,2}\b")
+HINT_LIMIT = 10
+HINT_MINIMUM = 3
+PUBLISHERS = {
+    "iclr", "nips", "neurips", "icml", "cvpr", "iccv", "eccv", "aaai", "ijcai",
+    "ieee", "acm", "arxiv", "springer", "pmlr", "jmlr", "tmlr", "openreview", "acl", "cvf",
+}
+
+
+def glossary_layers(bundle: Path, scope: Path) -> list[Path]:
+    """方向表 → 领域表 → 根表。术语的已知词池是三层之和，不是只看本层。"""
+    layers = []
+    folder = bundle / scope
+    while True:
+        candidate = folder / "glossary.md"
+        if candidate.is_file():
+            layers.append(candidate)
+        if folder == bundle:
+            break
+        folder = folder.parent
+    return layers
+
+
+def glossary_wordpool(path: Path) -> set[str]:
+    """术语表里出现过的一切英文词，用于过滤已知缩写。"""
+    if not path.is_file():
+        return set()
+    text = path.read_text(encoding="utf-8")
+    return {word.casefold() for word in re.findall(r"[A-Za-z][A-Za-z0-9-]{1,}", text)}
+
+
+def scaffold_specs(folder: Path, bundle: Path, by: str) -> list[Path]:
+    """投喂生成的 index.md 顶部写着「本层规则：[spec.md]」，缺文件就是断链。
+
+    骨架只能保证不断链，实质规则仍要人写——所以输出要说清 TODO 未填。
+    """
+    made = []
+    for candidate in (folder, folder / PAPER_ASSETS):
+        created = spec_tool.scaffold(candidate, bundle, by)
+        if created is not None:
+            made.append(created)
+    return made
+
+
+def scaffold_digest(folder: Path, bundle: Path, by: str) -> Path | None:
+    """速览是 agent 的入口页；先生成骨架，索引才能把它列在论文首页最前。"""
+    import digest as digest_tool  # 延迟导入：digest 依赖本模块的 write_lock
+
+    return digest_tool.scaffold(folder, bundle, by)
+
+
+def print_glossary_next_step(bundle: Path, scope: Path, text: str):
+    """投喂只取术语候选，判断留给人：脚本猜不出哪个词该统一。"""
+    own = bundle / scope / "glossary.md"
+    print(f"术语表未自动更新：{own.relative_to(bundle)}")
+    if not own.is_file():
+        print("  该方向缺少 glossary.md，先补齐再登记术语。")
+        return
+    known: set[str] = set()
+    for layer in glossary_layers(bundle, scope):
+        known |= glossary_wordpool(layer)
+    counts = Counter(
+        word for word in ABBREVIATION.findall(text)
+        if word.casefold() not in known and word.casefold() not in PUBLISHERS
+    )
+    hints = [(word, count) for word, count in counts.most_common() if count >= HINT_MINIMUM][:HINT_LIMIT]
+    if hints:
+        print("  本文出现、三层术语表都没有的缩写（按频次）：" + "、".join(f"{word}×{count}" for word, count in hints))
+    else:
+        print("  未发现表外缩写；若本文引入了新概念，仍需人工核对。")
+    command = workflow_command(
+        "glossary", bundle, "add", scope.as_posix(),
+        "--term", "术语", "--canonical", "统一叫法", "--note", "papers/<论文目录>/index.md",
+    )
+    print(f"  核对后登记：{command}")
 
 
 def print_translation_prompt(bundle: Path, paper: Path) -> int:
@@ -249,6 +350,7 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
                 body = f"# {PAPER_SECTIONS[name]}\n\n[查看原始 PDF]({resource})\n\n{extraction.block(name)}"
                 save(path, document_text(section_meta, body))
                 generated.append(read_document(path))
+            body_text = "\n".join(extraction.block(name) for name in chapters)
             errors = []
             for page in generated:
                 messages = list(entity_errors(page, *checks)) + list(link_errors(page, bundle, {}))
@@ -256,13 +358,24 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
             errors.extend(message for _, message in paper_errors(bundle, folder, generated, {}))
             if errors:
                 raise ValueError("\n".join(errors))
+            created = scaffold_specs(folder, bundle, args.by)
+            digest_page = scaffold_digest(folder, bundle, args.by)
             updates = index_updates(bundle, catalog)
             replace_files({**updates, log: log_text})
         except (OSError, ValueError, yaml.YAMLError):
             shutil.rmtree(folder)
             raise
     print(f"已投喂 {folder.relative_to(bundle)}，提取 {len(chapters)} 个章节和 {len(extraction.images)} 个图表文件。")
+    if created:
+        names = "、".join(path.relative_to(bundle).as_posix() for path in created)
+        print(f"已补 {len(created)} 份 spec 骨架（避免索引顶部断链）：{names}")
+        print("  骨架只是占位，TODO 未填等于这一层没有规则。按本层最容易犯的错补实质条款。")
+    if digest_page:
+        print(f"已生成速览骨架（coverage: stub）：{digest_page.relative_to(bundle).as_posix()}")
+        print("  主张、设定、关键数字、局限、待核填完之前，它不能被当结论引用。填写指令：")
+        print(f"  {workflow_command('digest', bundle, 'prompt', str(folder))}")
     print_translation_next_step(bundle, folder)
+    print_glossary_next_step(bundle, Path(args.scope), body_text)
     return 0
 
 
