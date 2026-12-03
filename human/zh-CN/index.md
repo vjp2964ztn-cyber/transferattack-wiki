@@ -8,3 +8,5 @@
 | --- | --- |
 | Gradient-based | [用动量增强对抗攻击（MI-FGSM）](adversarial-examples/gradient-based/boosting-adversarial-attacks-with-momentum/index.md) |
 | Gradient-based | [面向对抗攻击的 Nesterov 加速梯度与尺度不变性（NI-FGSM、SIM）](adversarial-examples/gradient-based/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/index.md) |
+| Input transformation-based | [利用空间不变性提升对抗迁移性（SID）](adversarial-examples/input-transformation-based/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| Input transformation-based | [增强局部不变性以提升对抗迁移性（LI-Boost）](adversarial-examples/input-transformation-based/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
