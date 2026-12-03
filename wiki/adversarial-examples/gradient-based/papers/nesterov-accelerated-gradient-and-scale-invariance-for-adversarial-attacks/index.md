@@ -1,5 +1,7 @@
 # Nesterov Accelerated Gradient and Scale Invariance for Adversarial Attacks
 
+> 本层规则：[spec.md](spec.md)；未写明的条款继承上层。
+
 ICLR 2020 论文。提出 NI-FGSM 与尺度不变攻击方法 SIM，并在 ImageNet 上比较单模型和集成模型生成的对抗样本的迁移性。
 
 论文类型为 `Gradient-based`。章节条目标明 PDF 起始页，图表附件可单独查看。
@@ -7,6 +9,10 @@ ICLR 2020 论文。提出 NI-FGSM 与尺度不变攻击方法 SIM，并在 Image
 ## 目录
 
 * [原文图表与附件](assets/index.md) - 单独查看论文图表与补充文件。
+
+## 速览
+
+* [论文速览](digest.md) - 先读这一页：主张、设定、关键数字、局限与待核。
 
 ## 原文
 

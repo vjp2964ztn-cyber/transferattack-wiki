@@ -1,5 +1,7 @@
 # Boosting Adversarial Attacks with Momentum
 
+> 本层规则：[spec.md](spec.md)；未写明的条款继承上层。
+
 作者在迭代式对抗样本方法中引入动量，并用单模型与集成评估研究其对跨模型迁移的影响。
 
 论文类型为 `Gradient-based`。章节条目标明 PDF 起始页，图表附件可单独查看。
@@ -7,6 +9,10 @@
 ## 目录
 
 * [原文图表与附件](assets/index.md) - 单独查看论文图表与补充文件。
+
+## 速览
+
+* [论文速览](digest.md) - 先读这一页：主张、设定、关键数字、局限与待核。
 
 ## 原文
 
