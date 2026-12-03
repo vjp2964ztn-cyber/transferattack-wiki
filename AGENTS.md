@@ -1,6 +1,38 @@
 # 论文知识库维护手册
 
-从 Wiki 首页的「论文类型」选领域和子方向。首页可直接进入各方向的论文清单和个人思考，也可查看术语、模板和跨方向思考。读候选页的 frontmatter，沿 `related` 找相关记录，沿 `sources` 核对证据。[Wiki 首页](wiki/index.md)
+## 读之前先读宪法
+
+每层目录都有一份 `spec.md`，写的是「什么样的内容配留在这里」。进入任何目录前，从 `wiki/` 到该目录，把路径上所有 `spec.md` **由外向内**读完。
+
+以读 gradient-based 的一篇论文为例，要依次读：
+
+```
+wiki/spec.md
+wiki/adversarial-examples/spec.md
+wiki/adversarial-examples/gradient-based/spec.md
+wiki/adversarial-examples/gradient-based/papers/spec.md
+wiki/adversarial-examples/gradient-based/papers/<slug>/spec.md
+```
+
+每层 `index.md` 顶部有一行指向本层 spec，顺着走即可，不需要记路径。
+
+**冲突仲裁**：下层写了 `overrides: Rn` 的，以该条为准；没写的，以 `wiki/spec.md` 为准。下层想放宽规则必须显式覆盖并给出理由，理由要能被反驳。
+
+**编号是槽位**：同一编号在全库指同一件事（`R2` 永远是「不算证据」）。方向层的 `R2` 是同一判据收窄到本方向，不是另一条规则。看到同号时按「同一条规则、更小的适用范围」理解；若某层的同号确实在讲别的事，那是编号漂移，应改编号而不是就地沿用。
+
+三层分工不要混：`spec.md` 管内容效力与判断，`schema/` 管格式，本手册管操作命令。
+
+**宪法由人定稿**。`status: draft` 的 spec 只是草案。确认动作只有一个：
+
+```bash
+python wiki/scripts/spec.py --confirm wiki/spec.md --by human:<标识>
+```
+
+它写入 `confirmed` 并升 `stable`。`wiki_check.py` 会拒绝「`stable` 却没有 `human:` 确认记录」的 spec——agent 不得代填，因为自己写规则自己遵守等于没有约束。
+
+## 从 Wiki 首页的「论文类型」选领域和子方向
+
+首页可直接进入各方向的论文清单和个人思考，也可查看术语、模板和跨方向思考。读候选页的 frontmatter，沿 `related` 找相关记录，沿 `sources` 核对证据。[Wiki 首页](wiki/index.md)
 
 ## 运行环境
 
@@ -64,9 +96,23 @@ python wiki/scripts/wiki.py new adversarial-examples/gradient-based \
 python wiki/scripts/wiki.py index
 python wiki/scripts/wiki.py index --check
 python wiki/scripts/wiki_check.py --json
+python wiki/scripts/spec.py --check      # 缺 spec.md 的目录
+python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
+python wiki/scripts/glossary.py check    # 术语表结构、重复条目、未覆盖的论文
+python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
 ```
 
-手工编辑后刷新索引，并运行全量校验。可用 `--layer okf`、`--layer schema` 或 `--layer links` 单独运行一层。Schema 校验同时重读 PDF，核对提取清单、原文区块、起始页和生成图片。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。
+手工编辑后刷新索引，并运行全量校验。可用 `--layer okf`、`--layer schema`、`--layer links` 或 `--layer spec` 单独运行一层。`spec` 层校验每份 `spec.md` 的继承链：`extends` 是否可达根宪法、是否成环、`overrides` 指向的编号是否存在、覆盖是否写了理由、`review_after` 是否过期、是否缺禁止段、`status: stable` 是否有人类确认记录。Schema 校验同时重读 PDF，核对提取清单、原文区块、起始页和生成图片。链接检查验证本地目标、锚点、脚注及来源 ID，外部 URL 检查格式。
+
+投喂论文**不会**自动写术语表。脚本只打印本次出现、三层术语表都没有的缩写（按频次），判断留给人——术语是判断，不是词频。登记用 `python wiki/scripts/glossary.py add <领域[/方向]> --term … --canonical … --avoid … --note …`，会查重并追加到表尾；`glossary.py check` 会指出本方向哪些论文还没出现在术语表的「出处」列。
+
+## 先读速览，再翻章节
+
+每篇论文目录有一份 `digest.md`，是给下一个 agent 的入口页：一句话主张、设定表、方法要点、带定位的结果、局限、待核。**读一篇论文先读它**，通常不必立刻翻章节页。它同时是论文首页的第一组链接。
+
+`wiki.py ingest` 会自动生成速览骨架并补 `spec.md`，但骨架是空的。填之前先取指令：`python wiki/scripts/digest.py prompt <论文目录>`。状态检查用 `digest.py check`，它会指出还有几处 TODO、几行空单元格，以及已填但 `coverage` 仍为 `stub` 的页。
+
+速览是判断，不是摘要。`[作者]` 标作者声称，`[我的]` 标读出来的判断，`[待核]` 标 PDF 里确认不了的——三者混写，下一个读者就分不清哪句能引用。
 
 在 [log.md](wiki/log.md) 记录归档、阅读思考或核验变更，保留原有日志日期与问题编号。
 

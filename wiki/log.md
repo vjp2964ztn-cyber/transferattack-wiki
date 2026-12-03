@@ -2,6 +2,25 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-03
+
+* @human:Lianxu 确认全库 41 份 `spec.md`：`status` 由 `draft` 升 `stable`，写入 `confirmed.by: human:Lianxu`。此前 41 份均由 `workbuddy/agent` 起草且未经人核——宪法约束的是 agent 自身，agent 起草兼确认等于自判，所以确认动作由人完成，`spec.py --confirm` 对非 `human:` 前缀直接拒绝（退出码 2）。
+* @workbuddy/agent 新增论文速览页 `digest.md` 与 `Digest` 类型：六节固定为「一句话 / 设定 / 方法 / 结果 / 局限 / 待核」，由 `schema/entities.yaml` 按字面强制，缺一节校验即失败。三篇论文的速览已填（[MI-FGSM](adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/digest.md)、[NI-FGSM](adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/digest.md)、[SID](adversarial-examples/input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/digest.md)），均在论文首页「速览」组置顶。
+* @workbuddy/agent 新增 `wiki/scripts/digest.py`：`scaffold` 按 `extraction.json` 生成骨架（章节、页码、图表数由脚本数，判断留空）、`check` 报 TODO 与空单元格、`prompt` 输出填写指令。`wiki.py ingest` 现在同时自动补 `spec.md` 与速览骨架——此前每投喂一次都会在论文首页留一个 `spec.md` 断链。
+* @workbuddy/agent 为 SID 补齐论文层与 `assets/` 两份 `spec.md`：`ingest` 不自动生成它们，缺了会让索引顶部的 `spec.md` 链接断掉。核对参考文献后有两处与常见写法不同——SIA 是 Structure Invariant Attack，非 Smooth Input；SSA 在本文引的是 [19]「Frequency domain model augmentation」，全称标为待核，术语表按此登记。
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · BSR](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SSA](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SIA](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SID](adversarial-examples/input-transformation-based/glossary.md)
+* 投喂论文 [Leveraging Spatial Invariance to Boost Adversarial Transferability](adversarial-examples/input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md)
+* @workbuddy/agent 补上术语增量：投喂流程此前完全不碰 glossary，`wiki.py` 里没有一处相关代码。六份方向术语表由散文小节改为四列表（术语 / 统一叫法 / 不要写成 / 出处）并补齐 `generated`、`status`、`stale_after`；领域表新增[收录判据](adversarial-examples/glossary.md)，写明跨方向词与本方向词的准入差异。新增 `wiki/scripts/glossary.py`：`add` 查重后追加到表尾并只改 `generated.at` 一行（不重排 frontmatter）、记 log；`check` 校验列数与重复条目，并按「出处」列找出本方向尚未覆盖的论文。`wiki.py ingest` 结束时打印三层表都没有的缩写候选，不自动写入。
+* @workbuddy/agent 宪法补两条、修正一处编号归属：`R9` 升为根定义——证据、定位、边界三项齐全才升 `stable`，下层只写本层三项是什么；`R10` 新增「入站与索引」——`index.md` 全是 `wiki.py index` 的生成物，进索引无需审批，门槛因此必须卡在**建页**（一手对象 / 可推翻判断 / 结构性页面三者之一），退出用 `status: deprecated` 原位降级、不搬 `archive/`。六份 `papers/spec.md` 的 `R9` 统一改称「完成度」并回链根定义；`R5.5` 的 `stub` 更正为 `coverage: stub`。
+* @workbuddy/agent 重写 39 份 spec 的正文：根宪法改为**槽位制编号**（同一编号全库同义，`R9「完成度」`由 `<方向>/papers/spec.md` 引入），六个方向补上各自的归属边界与三类「不算本方向证据」，论文层补上按方向的必录设置，两篇已收录论文补上本篇的定位陷阱。此前的 26 份规则由模板批量生成，六方向同文，尚无判断力。
+* 确认状态成为可查事实：`spec.py --confirm <path> --by human:<标识>` 写入 `confirmed` 并升 `stable`；`spec` 层新增两条校验——`status` 只能是 `draft`/`stable`，`stable` 必须带 `human:` 确认记录。`spec.py` 不再生成规则正文，只保留 `--check`/`--status`/`--confirm`/`--scaffold`。
+* @workbuddy/agent 加入分层宪法：每个目录一份 `spec.md`，由外向内继承，根为 [知识库宪法](spec.md)。`spec.md` 与 `index.md`、`log.md` 同属保留文件名，不作为导航条目；各层 `index.md` 顶部增加一行指向本层 spec。
+* 校验器新增 `spec` 层（`--layer spec`），检查继承链是否抵达根宪法、`extends` 是否成环、`overrides` 引用的编号是否存在、覆盖是否写了理由、编号是否重复、`review_after` 是否过期、是否缺禁止段。新增 `wiki/scripts/spec.py`，为缺少 spec 的目录生成骨架。
+* 修正两处 Windows 兼容问题：`wiki.py` 的写入锁在无 `fcntl` 平台改用 `msvcrt`，锁文件移出 bundle；图表比对由逐字节改为像素级，避免 PNG 编码差异被误报为图片损坏。
+
 ## 2026-12-02
 
 * @process:codex 归档 [Nesterov Accelerated Gradient and Scale Invariance for Adversarial Attacks](adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/index.md) 的 ICLR 2020 论文（arXiv v5），补齐简体中文译本，记录 [P-0003](adversarial-examples/thoughts/problems/P-0003-ni-fgsm-paper-parameters.md) 的参数差异。
