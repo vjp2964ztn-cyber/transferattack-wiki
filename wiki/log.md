@@ -2,6 +2,25 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-04
+
+* @workbuddy/agent 在 Tesla T4 上跑通标定，实测 139–158 BP/秒（6.3–7.2 ms/BP），推翻此前「单 BP 30–100 ms」的先验——高估了 4 至 14 倍。新增 [T4 标定记录](adversarial-examples/thoughts/notes/calibration-t4-2026-12-04.md)，记原始表、环境与「这是最乐观下界」的理由（脚本不含数据加载与落盘、模型用随机权重）。三条读数：变换开销只占 12% 且与 N 无关（N=3/10/30 全落在 139–140，因为每多一个副本就多一次反传、也多恰好一次 warp）；等 BP 的四格墙钟极差 1.4%，这条是 H-0002 对照成立的前提，不是先验；[H-0001](adversarial-examples/thoughts/hypotheses/H-0001-dim-confound.md) 全成本 4 个标准实验、约 5 分钟，是全库最便宜的一条，却与 H-0002 卡在同一个 P-0002。据此补上 H-0001 缺失的「成本全景」段，并把 H-0002 与评测协议第 2、5 条的假设值换成实测值。
+
+* @workbuddy/agent `idea_forge.py check` 从四件字面判据扩到十项（七硬三软）。新增「成本全景四件套齐全」（ERROR）、「空白主张所在段落能指到表/图/节/页码/论文」（WARN）、「单日归档超过 15 条」（WARN）。加完立刻抓到两处真问题：H-0001 建页时没写成本段，靠人眼看才漏过去；`dead-ends.md` 首轮把 17 条候选记成 14 条——10 条编号归档加 4 条合并说明共 14 条死，再加 3 条成页，总数是 17，原句把「死的」当成了「总数」。口径改为「17 = 3 条成页 + 10 条编号 + 4 条合并」，并写明成页的三条不进本表，它们没被排除。
+
+* @workbuddy/agent 新增 `wiki/scripts/calibrate.py`，把「标定」从口头约定变成一条命令。此前墙钟只能按经验假设折算，因为没有脚本能在这台机器上量吞吐；现在脚本独立于本库其他模块与 TransferAttack 代码，按 `(T, N)` 组合各标一次，输出每图秒、BP/秒、图/秒（整条攻击）与 1000 图折算时长，用随机权重模型省掉预训练下载，变换部分用亚像素平移模拟每步开销。评测协议的「成本」节与 `AGENTS.md` 的创意技能节记下命令与换算方式（取「图/秒（整条攻击）」那一列，不用 BP/秒除 BP）。
+
+* @workbuddy/agent 把成本从「预设上限」改为「每次给全景」。原设计要求先定一个全局 BP 上限才能判门 2，等于让人替库做一次前置决策；现在改为每个候选必写四件套（BP 数、图数、折合标准实验、墙钟区间）加一句量级建议，贵不贵由看表的人定。新增参照单位「1 个标准实验 = `T=10, N=1`, 1000 图 = 10⁴ BP」，成本一律折成标准实验倍数，比裸写反传次数直观且不依赖硬件。门 2 相应改名为「成本说清没有」，判的是写全没写全，不是够不够便宜。墙钟要求给区间并标明是否假设值——假精确比区间更容易误导。
+
+* @workbuddy/agent 把 [H-0002](adversarial-examples/thoughts/hypotheses/H-0002-budget-split.md) 的「不成立」下限从 2 点抬到 3 点。原下限落在噪声带以内：1000 张下单次 ASR 的 95% 区间半宽就是 3 点，真实效应为 0 时观测极差也会越过 2 点，结果是该给否定结论的地方被判成「测不出」。同时在页里写明残余风险——`R` 是四格极差而非单点差值，纯噪声下的极差更宽，故断言「分配重要」仍需 ≥3 个种子。
+* @workbuddy/agent 修正成本口径。[评测协议](adversarial-examples/thoughts/evaluation-protocol.md) 新增「成本：哪些进库，哪些现场测」一节，把成本拆成硬件无关的计量层（`BP = T × N × 图数`）与随环境失效的标定层（该配置下的吞吐 `q`），规定猜想页只写 BP、不写小时，标定绑配置而非绑机器，且标吞吐不标单次反传耗时——后者漏掉数据加载与变换，恰好在 `N` 大的格里低估成本。`skills/idea-forge` 的成本项与门 2 同步收紧，`dead-ends.md` 补一句「成本约束变了」指 BP 上限变，不是机器变快。
+
+* @workbuddy/agent 把创意环节固化成 `skills/idea-forge/`：五镜头问法、查新判定上限、已排除清单三份参考文件，加 `wiki/scripts/idea_forge.py` 的 `scan` 与 `check`。上一轮只出过一次结果，换会话就重来，原因是判据留在会话里没留在库里。查新门抄的是上游 `novelty-check` 的核心约束：ABANDON 只有一条资格——点名一篇已发表的论文包含该结果，说不出论文名就只能判 PROCEED；两档之间犹豫时选更宽松的那一档，因为被杀掉的想法不会回来。
+* @workbuddy/agent 补两条猜想的查新记录。[H-0001](adversarial-examples/thoughts/hypotheses/H-0001-dim-confound.md) 判 PROCEED WITH CAUTION：库内 0 命中，库外最接近 arXiv:2503.15404（FPR，CVPR 2025），它把 MIM 与输入增广只作兼容性实验，未做 DIM × 动量的四格归因；薄在「若其兼容性表已含 MIM+输入增广，则四格只剩一格未测」，须读其实验表确认。[H-0002](adversarial-examples/thoughts/hypotheses/H-0002-budget-split.md) 判 PROCEED：库外未找到等 BP 四格分配的工作，最接近 arXiv:2301.12968 只动 T 的调度不动 T×N 的分配。同页修掉重复的表格头。
+* @workbuddy/agent 把首轮淘汰的 10 条候选写入 `skills/idea-forge/references/dead-ends.md`，带编号与依据条款。此前只存在于会话里，下一轮会重新提出。
+
+* @workbuddy/agent 用五个结构空白镜头扫了现有五篇，产出 14 条候选，10 条淘汰、4 条落成 3 页（两条并入同一条笔记）：新增 [预算法与副本的联合分配](adversarial-examples/thoughts/notes/budget-split.md)、[1000 张下的抽样噪声](adversarial-examples/thoughts/notes/sample-size-noise.md) 两篇笔记与猜想 [H-0002](adversarial-examples/thoughts/hypotheses/H-0002-budget-split.md)；[评测协议](adversarial-examples/thoughts/evaluation-protocol.md) 增加「计算预算口径」一节，把「算力对齐」在五篇里的四种用法摊开，并定下 `BP = T × N` 的计数口径。淘汰的 10 条：4 条属转述原文结论（R2.3）、3 条无判定阈值（R2.1）、2 条是单篇内部矛盾只够进速览待核（R2.4）、1 条算不出成本（R4 第 4 项）。此次不新增页面类型、不新增 spec 条款，全部写入既有层级。
+
 ## 2026-12-03
 
 * @workbuddy/agent 修 `wiki.py` 的两处 `by=None`：`ingest` 不传 `--by` 时，spec 与速览骨架的 `generated.by` 会写成字符串 `None`，投喂日志也会写成 `@None`。根因是 `scaffold_specs` / `scaffold_digest` 收到显式 None 覆盖了函数默认值，现统一兜底为 `workbuddy/agent`，`digest.scaffold` 也加了同名默认。
