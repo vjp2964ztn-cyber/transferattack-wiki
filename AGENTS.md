@@ -71,7 +71,22 @@ python wiki/scripts/wiki.py ingest adversarial-examples/gradient-based \
 
 写速览、术语用法或归档说明时，可用 `anti-defensive-writing` 让表述更直接，同时准确保留原文的事实、数据、适用范围和不确定性。[anti-defensive-writing](skills/anti-defensive-writing/SKILL.md)
 
-读取、检索、引用或核验 Wiki 既有内容时，只依照库内的 `spec.md` 和证据链，禁止加载或应用 `skills/` 中的技能。回答「库里某页写了什么」不能拿 `paper-read` 的分析顶替已有页面，那是把原文重读一遍，绕过了本库的证据链。
+读取、检索、引用或核验 Wiki 既有内容时，只依照库内的 `spec.md` 和证据链，禁止加载 `paper-read` 与 `anti-defensive-writing`。回答「库里某页写了什么」不能拿 `paper-read` 的分析顶替已有页面，那是把原文重读一遍，绕过了本库的证据链。
+
+### 创意与感悟技能
+
+用 `idea-forge` 从库内已有材料生成候选创意与感悟。它只读库内页面（速览、笔记、问题、评测口径），**不读 PDF 原文**——需要回到原文核实时，按上一节的规则用 `paper-read`。
+
+```bash
+python wiki/scripts/idea_forge.py scan    # 汇总五篇速览的待核、笔记、问题、已排除项
+python wiki/scripts/idea_forge.py check   # 检查猜想有无来路、判定标准有无阈值、查新有无记录
+```
+
+四个镜头文件：[五镜头问法](skills/idea-forge/references/lenses.md)、[查新判定上限](skills/idea-forge/references/novelty-gate.md)、[已排除清单](skills/idea-forge/references/dead-ends.md)、[技能正文](skills/idea-forge/SKILL.md)。
+
+每个候选的成本全景要含实测吞吐换算的墙钟区间。没标定过就跑 `python wiki/scripts/calibrate.py`，按 `(T, N)` 组合各标一次，口径见[评测协议](wiki/adversarial-examples/thoughts/evaluation-protocol.md)的「成本」一节。标定值是这台机器这个配置的，换环境重标。
+
+四条硬规矩：**生成阶段只记不判**，五镜头扫完才过门；**候选不超过 15 条**，超出说明在凑数；**不凭印象淘汰**，淘汰必须落到 `dead-ends.md` 并写明依据；**ABANDON 必须点名一篇已发表论文**，说不出论文名就只能判 PROCEED。猜想的 `related` 至少要指向一条 `notes/` 或 `problems/`，来路不能是空的。
 
 ### 从论文沉淀写作用语
 
@@ -119,6 +134,7 @@ python wiki/scripts/spec.py --check      # 缺 spec.md 的目录
 python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
 python wiki/scripts/glossary.py check    # 术语表结构、重复条目、未覆盖的论文
 python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
+python wiki/scripts/idea_forge.py check # 猜想的来路、判定阈值、查新记录
 python wiki/scripts/translation_check.py # 同上第五层，单独查某篇或看逐篇结果
 ```
 
