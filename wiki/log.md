@@ -4,6 +4,12 @@
 
 ## 2026-12-05
 
+* @workbuddy/agent 填速览并生成中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/optiencode-vit-blackbox-transfer/`，6 篇译本全部通过校验）：OptiEncode 是中文期刊论文（西电学报 2026，15 页），英文标题未被自动识别，用 `--section NAME=页:行` 手工标定 7 章；7 张嵌入图已归档，图 7 是矢量折线图未抽成 PNG，译本中指向 PDF 第 12 页。审读发现两处需核：正文称「MI-FGSM 在 T2T-ViT-24 上生成、攻击 ViT-B/16 仅 15.70%」，但表 1 抽取值是 11.30（15.70 对应 ViT-B/16 代理攻击 T2T-ViT-24），疑代理／目标写反或文本层列错位；表 4 的差集（−）平均 82.0% 几乎等于交集 82.3%、VGG16 上还反超，与「交集同时满足决策敏感与架构共享」的理论叙事不完全一致。两处均记入速览「待核」，未改原文。术语反查报 4 处：3 处真错（「源模型」→ 代理模型、2 处「目标模型」→ 受害模型）已改；1 处「变换次数」是跨方向误报（本方向统一叫法，却 SAFER 表列为集成次数的禁用别名），登记进白名单。
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · OptiEncode](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 输入侧扰动编码](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 高频区域](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 共识区域](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [基于 ViT 的高迁移性黑盒对抗样本生成](adversarial-examples/input-transformation-based/papers/optiencode-vit-blackbox-transfer/index.md)
 * @workbuddy/agent 创意层加跨篇设定矩阵（`idea_forge.py matrix`），并把投喂与创意明确切开。起因是一个判断被证实：上一轮 17 条候选死 14 条，活下来的 3 条全部来自跨篇观察（`T` 五篇都等于 10），死掉的 10 条里有 5 条是「再加一个组件」——单篇材料只能产出这一类，而这一类在门 1 就死。原因在材料层：`scan` 汇总的全是单篇内部的东西（待核、笔记标题、问题标题），跨篇模式一条都看不见。矩阵从各篇速览的「## 设定」抽 `项 → 值` 并排对齐，键由模板固定，所以能直接比。当前五篇跑出：`步数 T` 全同（T=10）、`ε` 与 `衰减 μ` 有少数侧（P1 写成 `16` 与 `decay μ=1.0`）、`数据集`与`步长 α` 说不到一起、`代理模型`/`评测模型`/`基线`/`计算预算是否对齐` 四维是自由文本。信号分五档，因为下一步动作不同：`全同` 去挪、`二分` 查少数侧那篇是不是笔误、`n 种写法` 先统一再比、`自由文本` 只能人读、`单篇` 看是不是该篇引入的新维度。合并了 ε/T/α/μ 的那个键按子项拆开比——不拆的话整行只能得到「五篇写法都不同」，看不出 T 是全同的。比较前先做归一化（NFKC 把 `µ` 与 `μ` 认成一个字，数字去掉多余小数位，`1.0` 与 `1` 是同一个值），否则写法差异会冒充实质分歧。
 
 * @workbuddy/agent 候选格式从六项加到七项，新增「影响」：若成立，谁的什么做法要改，必须点名方法缩写或链到库内一页。`check` 相应加两条（缺段或没有指向算 ERROR，有指向但没写改什么算 WARN），总数从十项到十二项，八硬四软。H-0001 与 H-0002 已补：前者说清 ViT 上报告 MIM 增益的结论要重做归因，点名 MI-FGSM 速览与 FPR；后者说清报 ASR 时必须 T 与 N 一起报，点名四篇冻结 T=10 的论文与评测口径。四篇笔记也补了影响章（不强制，纯档案页可缺）。新增这一栏不是为了格式整齐，是为了在门 1 之前拦掉 D-06 那类——它们说不出来会改谁的做法。

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "pdf_sha256": "510d855dfa23c2c58279a5be3f8f00f5b50a31bc4217ee1eae69389b69b97d6a",
+  "section_requests": [
+    "abstract=1:28",
+    "introduction=2:10",
+    "related-work=3:14",
+    "method=4:5",
+    "experiment=7:3",
+    "conclusion=14:2",
+    "reference=14:11"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        28
+      ],
+      "end": [
+        2,
+        9
+      ]
+    },
+    "introduction": {
+      "start": [
+        2,
+        10
+      ],
+      "end": [
+        3,
+        13
+      ]
+    },
+    "related-work": {
+      "start": [
+        3,
+        14
+      ],
+      "end": [
+        4,
+        4
+      ]
+    },
+    "method": {
+      "start": [
+        4,
+        5
+      ],
+      "end": [
+        7,
+        2
+      ]
+    },
+    "experiment": {
+      "start": [
+        7,
+        3
+      ],
+      "end": [
+        14,
+        1
+      ]
+    },
+    "conclusion": {
+      "start": [
+        14,
+        2
+      ],
+      "end": [
+        14,
+        10
+      ]
+    },
+    "reference": {
+      "start": [
+        14,
+        11
+      ],
+      "end": [
+        15,
+        45
+      ]
+    }
+  },
+  "assets": {
+    "page-05-image-01.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-07-image-01.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-12-image-01.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-02.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-03.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-13-image-01.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  }
+}
