@@ -1,15 +1,20 @@
 """创意层的不变量检查与候选材料汇总。
 
-check 只查能从字面判定的东西：来路是否为空、判定标准有没有两档失败形态、成本四件套
-是否齐全、查新有没有记录、空白主张能否指到位置。判断本身对不对，脚本管不了，也不该管。
+check 只查能从字面判定的东西：来路是否为空、影响栏有没有指向、判定标准有没有两档失败
+形态、成本四件套是否齐全、查新有没有记录、空白主张能否指到位置。判断本身对不对，脚本
+管不了，也不该管。
 
 scan 把生成候选要读的材料拼成一份，省得逐页翻。
+
+matrix 单独输出跨篇设定矩阵。单篇速览只能给出它自己写进局限里的东西，跨篇并排才看得出
+哪些维度所有篇取同一个值——那些才是没被探索的。
 """
 from __future__ import annotations
 
 import argparse
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 from wiki_format import BUNDLE, Document, documents
@@ -37,6 +42,19 @@ COST_ITEMS = {
     "折合标准实验": re.compile(r"标准实验"),
     "墙钟": re.compile(r"小时|分钟|墙钟"),
 }
+SETTINGS = "设定"
+PLACEHOLDER = "—"
+# 短值才适合逐项比；超过这个长度说明写成了句子，只能人读。
+SHORT_VALUE = 16
+# 表格单元格的显示宽度，超过就截断。
+CELL_WIDTH = 24
+# 模板把四个量写进一行。拆开逐项比，才能看出哪个量是真的全同。
+COMPOUND = {"ε / 步数 / 步长": ("ε", "步数 T", "步长 α", "衰减 μ")}
+SPLIT_VALUE = re.compile(r"[、，,]\s*")
+# 候选的影响栏要能指到具体做法，不是「有意义」「值得研究」。
+IMPACT_ACTIONS = re.compile(r"改|不再|应当|应该|必须|会变|需重写|失效|不再成立|降到|升到")
+# 指到具体对象：库内链接、论文路径、或一个方法缩写（两个以上连续大写字母）。
+IMPACT_POINT = re.compile(r"\]\(|papers/|[A-Z]{2,}")
 
 
 def paragraphs(text: str) -> list[str]:
@@ -126,14 +144,29 @@ def hypothesis_errors(page: Document, relative: Path) -> tuple[list[str], list[s
         if missing:
             errors.append(f"「成本全景」缺 {'/'.join(missing)}")
 
-    warnings.extend(blank_warnings(body, ("猜想", "为什么可能是真的"), "猜想"))
+    impact = section(body, "影响")
+    if impact is None:
+        errors.append("缺少「影响」章节：说不出会改谁的什么做法，就是复述已知结论")
+    else:
+        if not IMPACT_POINT.search(impact):
+            errors.append(
+                "「影响」段没有指向任何具体方法或库内页面：点名一个方法缩写、一条链接，"
+                "否则读者无法核对谁的做法会变"
+            )
+        elif not IMPACT_ACTIONS.search(impact):
+            warnings.append("「影响」段有指向但没写会改什么（改/不再/应当/失效这类动作）")
+
+    warnings.extend(blank_warnings(body, ("猜想", "为什么可能是真的", "影响"), "猜想"))
     return errors, warnings
 
 
 def note_errors(page: Document) -> tuple[list[str], list[str]]:
     headings = sections(page.body)
     errors = [] if any("推翻" in heading for heading in headings) else ["笔记缺少「什么会推翻它」章节"]
-    return errors, blank_warnings(page.body, ("论断", "依据"), "笔记")
+    warnings = blank_warnings(page.body, ("论断", "依据"), "笔记")
+    if section(page.body, "影响") is None:
+        warnings.append("笔记没有「影响」章：候选落到 notes 也该说明会改谁的做法（不强制，纯档案页可缺）")
+    return errors, warnings
 
 
 def problem_errors(page: Document) -> list[str]:
@@ -204,6 +237,141 @@ def run_check(bundle: Path) -> int:
     return 1 if total else 0
 
 
+def settings_table(body: str) -> dict[str, str]:
+    """从速览的「## 设定」抽 项 → 值。
+
+    键由论文模板固定，所以五篇能直接对齐。单篇里看不出东西，并排放才行：
+    五篇取值全同的维度是没被探索的，取值五花八门的是没法比较的。
+    """
+    block = section(body, SETTINGS)
+    if not block:
+        return {}
+    rows: dict[str, str] = {}
+    for line in block.splitlines():
+        line = line.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) < 2 or not cells[0] or set(cells[0]) <= set("-: "):
+            continue
+        if cells[0] == "项":
+            continue
+        rows[cells[0]] = cells[1]
+    return rows
+
+
+def clean_cell(value: str) -> str:
+    text = re.sub(r"\s*\n\s*", " ", value).replace("**", "").replace("|", "/").strip()
+    return text if text else PLACEHOLDER
+
+
+def normalize(value: str) -> str:
+    """把「同一件事的不同写法」压成同一个串。
+
+    NFKC 让 µ（MICRO SIGN）与 μ（GREEK MU）相等、全角数字变半角；数字统一
+    去掉多余的小数位，1.0 与 1 是同一个值。措辞层面的差异不归一，那是真的不同。
+    """
+    text = unicodedata.normalize("NFKC", value).casefold()
+    text = re.sub(r"\s+", "", text)
+
+    def tidy(match: re.Match[str]) -> str:
+        number = float(match.group(0))
+        return str(int(number)) if number == int(number) else str(number)
+
+    return re.sub(r"\d+(?:\.\d+)?", tidy, text)
+
+
+def setting_signal(values: list[str], short: list[str]) -> str:
+    """一行取值能被怎么读。四种信号，对应四种不同的下一步。"""
+    present = [(label, value) for label, value in zip(short, values) if value != PLACEHOLDER]
+    if not present:
+        return "`无取值`"
+    if len(present) == 1:
+        return "`单篇` 只有一篇有"
+    if all(len(value) > SHORT_VALUE for _, value in present):
+        return "`自由文本` 无法机械比对"
+    groups: dict[str, list[str]] = {}
+    for label, value in present:
+        groups.setdefault(normalize(value), []).append(label)
+    spelled = len({value for _, value in present})
+    if len(groups) == 1:
+        if spelled == 1:
+            return "`全同` 没被探索"
+        return "`全同·写法异` 归一后相等"
+    if len(groups) == 2:
+        few = min(groups.values(), key=len)
+        if len(few) * 2 < len(present):
+            return f"`二分` {'/'.join(few)} 是少数侧"
+        return "`二分` 两侧接近均分"
+    return f"`{len(groups)} 种写法` 先统一再比"
+
+
+def expand_rows(order: list[str], tables: list[dict[str, str]]) -> list[tuple[str, list[str]]]:
+    """把合并了多个量的键拆成逐项可比的行。
+
+    模板把 ε、T、α、μ 塞进「ε / 步数 / 步长」一行，整行比只能得到「五篇写法都不同」。
+    拆开才看得出 T 五篇全是 10、μ 只是 1 与 1.0 的写法差异。
+    """
+    rows: list[tuple[str, list[str]]] = []
+    for key in order:
+        values = [clean_cell(table.get(key, PLACEHOLDER)) for table in tables]
+        parts = COMPOUND.get(key)
+        if parts and all(value != PLACEHOLDER for value in values):
+            pieces = [SPLIT_VALUE.split(value) for value in values]
+            if all(len(piece) == len(parts) for piece in pieces):
+                for index, part in enumerate(parts):
+                    rows.append((part, [piece[index].strip() for piece in pieces]))
+                continue
+        rows.append((key, values))
+    return rows
+
+
+def matrix(bundle: Path, quiet: bool = False) -> int:
+    pages = documents(bundle)
+    digests = sorted(path for path in pages if path.name == "digest.md")
+    if len(digests) < 2:
+        if not quiet:
+            print("跨篇矩阵至少需要两篇速览。单篇只能给出它自己的局限，给不出模式。")
+        return 0
+    columns = [path.parent.name for path in digests]
+    tables = [settings_table(pages[path].body) for path in digests]
+    order: list[str] = []
+    for table in tables:
+        for key in table:
+            if key not in order:
+                order.append(key)
+    short = [f"P{index + 1}" for index in range(len(columns))]
+    rows = expand_rows(order, tables)
+
+    print("## 1 跨篇设定矩阵\n")
+    print("所有篇取同一个值的维度，是没被探索过的；三种以上写法的维度，先统一才谈得上比较。\n")
+    print("| 维度 | " + " | ".join(short) + " | 信号 |")
+    print("|---" * (len(short) + 2) + "|")
+    for label, values in rows:
+        cells = [value if len(value) <= CELL_WIDTH else value[: CELL_WIDTH - 1] + "…" for value in values]
+        print(f"| {label} | " + " | ".join(cells) + f" | {setting_signal(values, short)} |")
+    print()
+    print("论文编号：" + " · ".join(f"{letter} = {name}" for letter, name in zip(short, columns)))
+    signals = {label: setting_signal(values, short) for label, values in rows}
+    flat = [label for label, icon in signals.items() if icon.startswith("`全同`") and "写法异" not in icon]
+    spelled = [label for label, icon in signals.items() if "写法异" in icon]
+    sided = [label for label, icon in signals.items() if icon.startswith("`二分`")]
+    loose = [label for label, icon in signals.items() if "种写法" in icon]
+    free = [label for label, icon in signals.items() if "自由文本" in icon]
+    if flat:
+        print(f"\n全同维度 {len(flat)} 个：" + "、".join(flat) + "——所有篇一致，动其中任何一个都还是空白。")
+    if spelled:
+        print(f"\n只是写法不同 {len(spelled)} 个：" + "、".join(spelled) + "——归一后相等，改一处写法即可，别当成分歧。")
+    if sided:
+        print(f"\n少数侧 {len(sided)} 个：" + "、".join(sided) + "——单独那一篇写得不一样，先确认是笔误、简写，还是真的不同。")
+    if loose:
+        print(f"\n说不到一起 {len(loose)} 个：" + "、".join(loose) + "——值本身写得不一样，先统一口径再比。")
+    if free:
+        print(f"\n自由文本 {len(free)} 个：" + "、".join(free) + "——数字混在句子里，机器读不出可比性，要人读。")
+    print()
+    return 0
+
+
 def scan(bundle: Path) -> int:
     pages = documents(bundle)
     digests = sorted(path for path in pages if path.name == "digest.md")
@@ -219,7 +387,12 @@ def scan(bundle: Path) -> int:
     print("# 候选材料\n")
     print(f"速览 {len(digests)} 篇 · 笔记 {len(notes)} 条 · 问题 {len(problems)} 条\n")
 
-    print("## 1 各篇「待核」\n")
+    if len(digests) >= 2:
+        matrix(bundle)
+    else:
+        print("## 1 跨篇设定矩阵\n\n（速览不足两篇，跳过——单篇只能给出它自己的局限，给不出模式）\n")
+
+    print("## 2 各篇「待核」\n")
     for path in digests:
         body = pages[path].body
         block = section(body, DIGEST_TODO)
@@ -234,18 +407,18 @@ def scan(bundle: Path) -> int:
                 print(line)
         print()
 
-    print("## 2 已有笔记")
+    print("## 3 已有笔记")
     for path, page in notes:
         print(f"- {path.name} · {(page.meta or {}).get('title', '')}")
     print()
 
-    print("## 3 已登记问题")
+    print("## 4 已登记问题")
     for path, page in problems:
         status = (page.meta or {}).get("status", "?")
         print(f"- {path.name} · {status} · {(page.meta or {}).get('title', '')}")
     print()
 
-    print("## 4 已排除（不得重提）")
+    print("## 5 已排除（不得重提）")
     if DEAD_ENDS.exists():
         for row in DEAD_ENDS.read_text(encoding="utf-8").splitlines():
             if re.match(r"^\|\s*D-\d+", row):
@@ -254,7 +427,7 @@ def scan(bundle: Path) -> int:
         print("- （无排除记录）")
     print()
 
-    print("## 5 评测口径小节")
+    print("## 6 评测口径小节")
     for path, page in pages.items():
         if path.name == "evaluation-protocol.md":
             for heading in sections(page.body):
@@ -267,9 +440,12 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", help="检查猜想、笔记、问题的必填结构")
     sub.add_parser("scan", help="汇总生成候选所需的材料")
+    sub.add_parser("matrix", help="只输出跨篇设定矩阵")
     args = parser.parse_args()
     if args.command == "check":
         return run_check(BUNDLE)
+    if args.command == "matrix":
+        return matrix(BUNDLE)
     return scan(BUNDLE)
 
 

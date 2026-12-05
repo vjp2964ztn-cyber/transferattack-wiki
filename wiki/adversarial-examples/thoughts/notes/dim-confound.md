@@ -46,6 +46,10 @@ related:
 - 跑四格对照（动量的有/无 × DIM 的有/无），若动量主效应仍显著，本论断不成立。
 - 找到某篇论文报告了纯 MI-FGSM 迁移 ViT 且与 MI-FGSM+DIM 接近，同样是反证。
 
+## 影响
+
+若成立，在 ViT 代理上推荐方法的顺序要反过来：先确认 DIM 是否已开，再谈动量。库内受影响的是 [MI-FGSM 速览](../../gradient-based/papers/boosting-adversarial-attacks-with-momentum/digest.md)里「动量提升 ViT 迁移」这句——它只在 CNN 上验过，ViT 部分是推断，应当标明。这条与 [H-0001](../hypotheses/H-0001-dim-confound.md) 是同一件事的笔记版与实验版，实验设计写在那边。
+
 ## 下一步
 
 已升级为假设：[H-0001](../hypotheses/H-0001-dim-confound.md)。本页保留作为思考来路。
