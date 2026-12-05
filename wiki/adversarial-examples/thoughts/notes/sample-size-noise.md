@@ -54,6 +54,14 @@ NI-FGSM 的「10%–35%」没有计入这一比较：它是相对口径，与其
 - 任一篇报告 McNemar 检验或判别集合重叠度，显示 3 至 4 点显著。
 - 证明这五篇的 1000 张不是从 ImageNet 抽样的子集，而是固定评测集——那样抽样误差为零，只剩实现随机性。但 NIPS 2017 子集本身是从 ImageNet 抽的，这条反驳不成立。
 
+## 影响
+
+若按这条口径读，库里至少三处结论要改标记，不是改数字：
+
+- [SID 速览](../../input-transformation-based/papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/digest.md)的 +3.5 与 [SAFER 速览](../../advanced-objective/papers/disrupting-semantic-and-abstract-features/digest.md)的 +3.1 都落在噪声带内，不能作为「方法有效」的证据，只能写成「方向一致但未超噪声」。
+- 反过来，LI-Boost 的 +9.7 至 +12.2 出界明显，这一条结论可以留。**同一份评判标准要同时用到有利和不利的两侧**，否则就是挑着用。
+- [H-0002](../hypotheses/H-0002-budget-split.md) 的判定下限取 3 点而不是 2 点，直接来自这篇的 ±3；改动这里必须先改那里。
+
 ## 下一步
 
 未升级为猜想。它现在的作用是给别处的判定标准定标：任何阈值小于 3 点的判据在这套评测下都读不出来，见 [H-0002](../hypotheses/H-0002-budget-split.md) 的判定标准一节。

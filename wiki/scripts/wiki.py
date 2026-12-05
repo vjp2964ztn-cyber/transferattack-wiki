@@ -188,6 +188,24 @@ def print_translation_next_step(bundle: Path, paper: Path):
     print(f"中文译本由当前会话的 LLM 生成或更新。获取当篇提示词：{command}")
 
 
+IDEA_MIN_PAPERS = 3
+
+
+def print_idea_next_step(bundle: Path, paper: Path):
+    """投喂与创意分开：单篇给不出模式，够篇数才提示去跑跨篇那一步。"""
+    direction = paper.parent.parent
+    count = len(list((direction / "papers").glob("*/digest.md")))
+    if count < IDEA_MIN_PAPERS:
+        print(f"本方向已有 {count} 篇速览，未到 {IDEA_MIN_PAPERS} 篇，本次不提示生成创意。")
+        print("  单篇只能给出它自己写进局限里的东西，那是全文最浅的一层；")
+        print("  投喂留下的是原料：结构化的「设定」表、带位置的「待核」、结果数字。")
+        return
+    print(f"本方向已有 {count} 篇速览，可以跑创意层了（投喂本身不产感悟）：")
+    print(f"  {workflow_command('idea_forge', bundle, 'matrix')}   # 跨篇设定矩阵")
+    print(f"  {workflow_command('idea_forge', bundle, 'scan')}     # 候选材料汇总")
+    print("  矩阵里所有篇取同一个值的维度是没被探索的；三种以上写法的是没统一、比不了的。")
+
+
 ABBREVIATION = re.compile(r"\b[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,7}){0,2}\b")
 HINT_LIMIT = 10
 HINT_MINIMUM = 3
@@ -376,6 +394,7 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
         print(f"  {workflow_command('digest', bundle, 'prompt', str(folder))}")
     print_translation_next_step(bundle, folder)
     print_glossary_next_step(bundle, folder, "\n".join(extraction.chapters.values()))
+    print_idea_next_step(bundle, folder)
     return 0
 
 
@@ -502,6 +521,7 @@ def refresh_extraction(args, bundle: Path, catalog: dict) -> int:
     print(f"已重新提取 {len(pages)} 个章节和 {len(extraction.images)} 个图表文件。")
     print_translation_next_step(bundle, folder)
     print_glossary_next_step(bundle, folder, "\n".join(extraction.chapters.values()))
+    print_idea_next_step(bundle, folder)
     return 0
 
 

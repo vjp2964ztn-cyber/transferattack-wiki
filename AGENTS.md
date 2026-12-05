@@ -77,16 +77,21 @@ python wiki/scripts/wiki.py ingest adversarial-examples/gradient-based \
 
 用 `idea-forge` 从库内已有材料生成候选创意与感悟。它只读库内页面（速览、笔记、问题、评测口径），**不读 PDF 原文**——需要回到原文核实时，按上一节的规则用 `paper-read`。
 
+**投喂不产感悟。** 单篇只能给出它自己写进局限里的东西，那是全文最浅的一层；创意要的是跨篇模式，至少三篇同类设定才成型。投喂留下的是原料：结构化的「设定」表、带位置的「待核」、结果数字。投喂脚本在本方向满 3 篇时会提示跑 `matrix`，没满不提示。
+
 ```bash
-python wiki/scripts/idea_forge.py scan    # 汇总五篇速览的待核、笔记、问题、已排除项
-python wiki/scripts/idea_forge.py check   # 检查猜想有无来路、判定标准有无阈值、查新有无记录
+python wiki/scripts/idea_forge.py matrix  # 跨篇设定矩阵：哪一维所有篇取同一个值、哪一维还没统一
+python wiki/scripts/idea_forge.py scan    # 汇总矩阵、各篇待核、笔记、问题、已排除项
+python wiki/scripts/idea_forge.py check   # 检查猜想有无来路、影响、判定阈值、查新记录
 ```
+
+矩阵里的五种信号对应五种下一步：`全同` 是没被探索的维度（H-0002 就是从「T 五篇都等于 10」来的）；`二分` 指出少数侧那篇，先确认是笔误、简写（`16` 与 `16/255` 这种）还是真的不同；`n 种写法` 说明这一维五篇各写各的、还比不了；`自由文本` 是数字混在句子里，机器读不出可比性，只能人读；`单篇` 可能那篇自己引入的新维度。它比的是字符串，判不出同义简写——`二分` 一律要人确认。
 
 四个镜头文件：[五镜头问法](skills/idea-forge/references/lenses.md)、[查新判定上限](skills/idea-forge/references/novelty-gate.md)、[已排除清单](skills/idea-forge/references/dead-ends.md)、[技能正文](skills/idea-forge/SKILL.md)。
 
 每个候选的成本全景要含实测吞吐换算的墙钟区间。没标定过就跑 `python wiki/scripts/calibrate.py`，按 `(T, N)` 组合各标一次，口径见[评测协议](wiki/adversarial-examples/thoughts/evaluation-protocol.md)的「成本」一节。标定值是这台机器这个配置的，换环境重标。
 
-四条硬规矩：**生成阶段只记不判**，五镜头扫完才过门；**候选不超过 15 条**，超出说明在凑数；**不凭印象淘汰**，淘汰必须落到 `dead-ends.md` 并写明依据；**ABANDON 必须点名一篇已发表论文**，说不出论文名就只能判 PROCEED。猜想的 `related` 至少要指向一条 `notes/` 或 `problems/`，来路不能是空的。
+五条硬规矩：**生成阶段只记不判**，五镜头扫完才过门；**候选不超过 15 条**，超出说明在凑数；**不凭印象淘汰**，淘汰必须落到 `dead-ends.md` 并写明依据；**ABANDON 必须点名一篇已发表论文**，说不出论文名就只能判 PROCEED；**影响栏填不出的候选直接淘汰**，说不出会改谁的做法就只是复述已知结论。猜想的 `related` 至少要指向一条 `notes/` 或 `problems/`，来路不能是空的。
 
 ### 从论文沉淀写作用语
 
@@ -143,7 +148,8 @@ python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
 python wiki/scripts/glossary.py check    # 术语表结构、重复条目、跨行矛盾、缩写放错节
 python wiki/scripts/glossary.py lint     # 反查 thoughts 与 digest 里用了「不要写成」的说法；--strict 让中文也算失败
 python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
-python wiki/scripts/idea_forge.py check # 猜想的来路、判定阈值、查新记录
+python wiki/scripts/idea_forge.py check # 猜想的来路、影响栏、判定阈值、查新记录
+python wiki/scripts/idea_forge.py matrix # 跨篇设定矩阵，看哪些维度被锁死、哪些还没统一
 python wiki/scripts/translation_check.py # 同上第五层，单独查某篇或看逐篇结果
 ```
 
