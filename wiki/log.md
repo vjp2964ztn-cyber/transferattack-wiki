@@ -4,6 +4,17 @@
 
 ## 2026-12-05
 
+* @workbuddy/agent 投喂 PIA 的中文译本与速览审读：PDF 14 页，罗马数字章节 I–VI（V 消融研究在 p11），但 `paper_pdf.py` 只识别到 I–IV 与 VI，用 `--section NAME=页:行` 手工标定 7 章，V 消融归入 experiment。译本 8 篇全部通过 translation_check。审读发现几处需按本库口径标注：主表 II 中单一 PIA 对最强基线 SID 的领先只有 0.7/0.7/1.0/0.1 点（四代理），而表 IX 的 5 次运行标准差为 0.35–0.50 点，差值与波动同量级，真正的 +3.3 点来自 PIA-Mix（PIA+SID 组池），不能单独归功于透视变换；表 VI 的净化防御（NRP/DiffPure）与对抗训练集成未报 clean accuracy，按领域 R2 其 ASR 变化不能单独归给攻击；威胁模型明说 viewpoint 类比只是几何动机、变换是纯数字图像操作，「视角不变」不等于对物理视角鲁棒。三点均写进速览局限与本篇 spec 的 R2/R5，未改原文。图 3(b)、图 5 的曲线值只在图里、不入文本层，spec 规定只能标「图读数」引用。
+
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · TPS](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · PIA-Mix](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · PIA](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 形变预算](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 互补变换池](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 多自由度顶点采样](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 自由度](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 透视变换](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Perspective-Invariant Attack with Enhanced Transferability of Adversarial Examples](adversarial-examples/input-transformation-based/papers/perspective-invariant-attack/index.md)
 * @workbuddy/agent 填速览并生成中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/optiencode-vit-blackbox-transfer/`，6 篇译本全部通过校验）：OptiEncode 是中文期刊论文（西电学报 2026，15 页），英文标题未被自动识别，用 `--section NAME=页:行` 手工标定 7 章；7 张嵌入图已归档，图 7 是矢量折线图未抽成 PNG，译本中指向 PDF 第 12 页。审读发现两处需核：正文称「MI-FGSM 在 T2T-ViT-24 上生成、攻击 ViT-B/16 仅 15.70%」，但表 1 抽取值是 11.30（15.70 对应 ViT-B/16 代理攻击 T2T-ViT-24），疑代理／目标写反或文本层列错位；表 4 的差集（−）平均 82.0% 几乎等于交集 82.3%、VGG16 上还反超，与「交集同时满足决策敏感与架构共享」的理论叙事不完全一致。两处均记入速览「待核」，未改原文。术语反查报 4 处：3 处真错（「源模型」→ 代理模型、2 处「目标模型」→ 受害模型）已改；1 处「变换次数」是跨方向误报（本方向统一叫法，却 SAFER 表列为集成次数的禁用别名），登记进白名单。
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · OptiEncode](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 输入侧扰动编码](adversarial-examples/input-transformation-based/glossary.md)
