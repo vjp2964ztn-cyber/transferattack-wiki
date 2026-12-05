@@ -9,3 +9,4 @@
 * [Boosting the Local Invariance for Better Adversarial Transferability](boosting-the-local-invariance-for-better-adversarial-transferability/index.md) - IEEE TIFS 论文。提出 LI-Boost，在优化循环内对扰动的平移邻域取最小值，提升扰动的局部不变性以增强迁移性；作为通用插件可叠加到梯度、输入变换、模型相关、目标函数与集成五类攻击。
 * [Leveraging Spatial Invariance to Boost Adversarial Transferability](leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) - ICCV 2025 论文。提出 SID（Spatial Invariance Diversity），在优化循环内做多尺度下采样、随机位置扰动与局部空间-频谱融合，比较其对输入变换类攻击迁移性的提升。
 * [基于 ViT 的高迁移性黑盒对抗样本生成](optiencode-vit-blackbox-transfer/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Perspective-Invariant Attack with Enhanced Transferability of Adversarial Examples](perspective-invariant-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
