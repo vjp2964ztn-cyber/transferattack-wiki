@@ -24,3 +24,9 @@
   - 学习率调度
   - 学习率衰减
   - 初始学习率
+
+# SAFER 方向表把「变换次数」列为「集成次数」的禁用别名；但在 input-transformation-based
+# 方向它就是统一叫法（number of transformations）。跨方向误报，登记正当搭配。
+变换次数:
+  - 随机变换次数
+  - 输入变换次数
