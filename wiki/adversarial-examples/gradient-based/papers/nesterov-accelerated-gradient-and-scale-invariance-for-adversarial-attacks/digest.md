@@ -21,7 +21,7 @@ stale_after: 2027-06-01T00:00:00+08:00
 
 ## 一句话
 
-在 ImageNet 1000 张、ε=16/255、T=10 下，把 Nesterov 前瞻与 5 个尺度副本叠加到 TIM 上（SI-NI-TIM），Inc-v3 单模型代理对 Inc-v3ens3 的成功率从 24.0% 提到 51.8%，对 IncRes-v2ens 从 12.9% 到 33.5%。`[作者]` 称扩展方法整体比基线高 10%–35%。
+在 ImageNet 1000 张、ε=16/255、T=10 下，把 Nesterov 前瞻与 5 个尺度副本叠加到 TIM 上（SI-NI-TIM），Inc-v3 单模型代理对 Inc-v3ens3 的迁移率从 24.0% 提到 51.8%，对 IncRes-v2ens 从 12.9% 到 33.5%。`[作者]` 称扩展方法整体比基线高 10%–35%。
 
 ## 设定
 
@@ -53,7 +53,7 @@ stale_after: 2027-06-01T00:00:00+08:00
 | Inc-v3 代理 → IncRes-v2ens | TIM 12.9 → SI-NI-TIM 33.5 | Table 1(a) | 单次 | 不对齐 |
 | Res-101 代理 → IncRes-v2ens | TI-DIM 37.8 → SI-NI-TI-DIM 56.4 | Table 1(c) | 单次 | 不对齐 |
 | 扩展方法整体优于基线 | 「10% ∼ 35%」 | §4.3 | 单次 | 不对齐 |
-| SI-NI-TI-DIM 平均成功率 | 90.3% | Table 3、§4.5 | 单次 | 与多模型设定 |
+| SI-NI-TI-DIM 平均迁移率 | 90.3% | Table 3、§4.5 | 单次 | 与多模型设定 |
 
 ## 局限
 

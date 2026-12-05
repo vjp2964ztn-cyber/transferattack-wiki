@@ -16,6 +16,8 @@ related:
 
 本表收录本方向论文中可复用于写作的术语和搭配。跨方向的统一用词见[对抗样本术语表](../glossary.md)。
 
+两张表分工不同：「术语表」说一个概念该怎么写，「方法名与缩写」说一个方法叫什么。判据是术语列——纯 ASCII 的缩写进后者，含中文的概念留在前者。
+
 `出处` 指向用到该说法的论文，新增或更新条目时定位到章节或 PDF 页。`—` 表示原文出处待补。
 
 | 术语 | 统一叫法 | 不要写成 | 出处 |
@@ -23,11 +25,16 @@ related:
 | 输入变换 | input transformation | "数据增强"（增强指训练期做法，这里是优化期做法） | — |
 | 变换分布 | transformation distribution | — | — |
 | 变换次数 | number of transformations | "采样数" | — |
-| SID | Spatial Invariance Diversity（SID） | 多位置攻击（只说位置，漏了多尺度与融合） | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| SIA | Structure Invariant Attack（SIA） | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| SSA | SSA，本文引 [19] 的标题为 Frequency domain model augmentation | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| BSR | Block Shuffle and Rotation（BSR） | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| LI-Boost | Local Invariance Boosting approach（LI-Boost） | 局部不变性攻击（它不改更新规则，是插件，须写成「在 X 之上加 LI-Boost」） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | 局部不变性 | local invariance | 平移不变性（SIA、TIM 的 translation invariance 指模型对整图平移的鲁棒；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
+
+## 方法名与缩写
+
+| 缩写 | 全称 | 备注 | 出处 |
+|---|---|---|---|
+| SID | Spatial Invariance Diversity (SID) | 不写「多位置攻击」——那只说位置，漏了多尺度与融合 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| SIA | Structure Invariant Attack (SIA) | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| SSA | 本文未展开，引 [19] 的标题为 Frequency domain model augmentation | 原文没给展开式，不要自己拼一个 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| BSR | Block Shuffle and Rotation (BSR) | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| LI-Boost | Local Invariance Boosting approach（LI-Boost） | 它不改更新规则，是插件；写「在 X 之上加 LI-Boost」，不写「局部不变性攻击」 | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

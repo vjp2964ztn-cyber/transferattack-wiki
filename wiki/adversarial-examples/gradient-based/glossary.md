@@ -16,6 +16,8 @@ related:
 
 本表收录本方向论文中可复用于写作的术语和搭配。跨方向的统一用词见[对抗样本术语表](../glossary.md)。
 
+两张表分工不同：「术语表」说一个概念该怎么写，「方法名与缩写」说一个方法叫什么。判据是术语列——纯 ASCII 的缩写进后者，含中文的概念留在前者。
+
 `出处` 指向用到该说法的论文，新增或更新条目时定位到章节或 PDF 页。`—` 表示原文出处待补。
 
 | 术语 | 统一叫法 | 用法与易混写法 | 出处 |
@@ -27,21 +29,17 @@ related:
 | 尺度不变性 | scale invariance | 形容词写 scale-invariant，描述作者观察可用 scale-invariant property | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) · [NI-FGSM §4.2，PDF 第 6 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=6) |
 | L1 归一化 | L1 normalization | 描述操作可写 normalize the gradient by its L1 norm | [MI-FGSM §3.1，PDF 第 4 页](papers/boosting-adversarial-attacks-with-momentum/paper.pdf#page=4) · [NI-FGSM 式（7），PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | Nesterov 加速梯度 | Nesterov accelerated gradient (NAG) | 泛称 momentum 会丢失具体优化方法 | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
-| NI-FGSM | Nesterov Iterative Fast Gradient Sign Method (NI-FGSM) | 首次出现写全称，后文统一用 NI-FGSM | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | 基于梯度的迭代攻击 | iterative gradient-based attack | 保留 iterative 与 gradient-based 两个限定 | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | 累积梯度 | accumulated gradient | 用来指迭代历史状态，单步梯度写 current gradient | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | 衰减因子 | decay factor | 本文用来指动量系数，步长写 step size | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | 稳定更新方向 | stabilize update directions | 明确被稳定的是更新方向 | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | 跳出较差的局部极大值 | escape from poor local maxima | 最大化设定下用 local maxima | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
-| SIM | Scale-Invariant Attack Method (SIM) | 指具体方法，模型性质写 scale invariance | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 保损变换 | loss-preserving transformation | 用来描述标签不变时损失值近似保持的变换 | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 模型增强 | model augmentation | 本文指从同一模型派生变换后的模型，训练数据扩充写 data augmentation | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 尺度副本 | scale copy | 复数可写 scale copies of the input image，本文缩放的是像素值 | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 缩放因子 | scale factor | 本文指像素值的倍率，副本数量写 number of scale copies | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 在尺度副本上优化对抗扰动 | optimize adversarial perturbations over scale copies | 按语境补 of the input image | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 避免对白盒模型过拟合 | avoid overfitting to the white-box model | 英文介词统一用 to，按语境保留 may 或 can help | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
-| SI-NI-FGSM | Scale-Invariant Nesterov Iterative Fast Gradient Sign Method (SI-NI-FGSM) | 指 NI-FGSM 与 SIM 的组合 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
-| SI-NI-TI-DIM | SI-NI-TI-DIM | 全文统一按 §3.4 和表 1–3 的写法，§4.1 另作 SI-NI-TIM-DIM | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | 提高对抗样本的迁移性 | improve the transferability of adversarial examples | 描述性质用 transferability，报告特定评测比例时用对应的成功率术语 | [NI-FGSM §1，PDF 第 2 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=2) |
 | 生成对抗样本 | generate adversarial examples | 原文也用 craft，叙述同一生成过程时优先沿用 generate | [NI-FGSM §3.1，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
 | 现有基线攻击 | existing baseline attacks | 比较对象可具体到方法名 | [NI-FGSM §1，PDF 第 2 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=2) |
@@ -53,5 +51,14 @@ related:
 | 对抗训练模型 | adversarially trained models | 具体使用集成对抗训练时补充训练设定 | [NI-FGSM §4.4，PDF 第 7 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=7) |
 | 在相同迭代次数下 | with the same number of iterations | 比较迭代次数时使用，只有计算预算也对齐时才可写 under the same computational budget | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
 | 用更少迭代达到相同攻击成功率 | achieve the same attack success rate with fewer iterations | 指匹配成功率后的迭代数比较 | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
+
+## 方法名与缩写
+
+| 缩写 | 全称 | 备注 | 出处 |
+|---|---|---|---|
+| NI-FGSM | Nesterov Iterative Fast Gradient Sign Method (NI-FGSM) | 首次出现写全称，后文统一用 NI-FGSM | [NI-FGSM §3.2，PDF 第 4 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=4) |
+| SIM | Scale-Invariant Attack Method (SIM) | 指具体方法；模型性质写 scale invariance | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
+| SI-NI-FGSM | Scale-Invariant Nesterov Iterative Fast Gradient Sign Method (SI-NI-FGSM) | 指 NI-FGSM 与 SIM 的组合 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
+| SI-NI-TI-DIM | SI-NI-TI-DIM | 全文统一按 §3.4 与表 1–3 的写法；§4.1 另作 SI-NI-TIM-DIM，是同一方法的两种写法，不是两个方法 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
