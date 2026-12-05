@@ -16,6 +16,8 @@ related:
 
 本表收录本方向论文中可复用于写作的术语和搭配。跨方向的统一用词见[对抗样本术语表](../glossary.md)。
 
+两张表分工不同：「术语表」说一个概念该怎么写，「方法名与缩写」说一个方法叫什么。判据是术语列——纯 ASCII 的缩写进后者，含中文的概念留在前者。
+
 `出处` 指向用到该说法的论文，新增或更新条目时定位到章节或 PDF 页。`—` 表示原文出处待补。
 
 | 术语 | 统一叫法 | 不要写成 | 出处 |
@@ -30,9 +32,14 @@ related:
 | 高频成分 | high-frequency components | 高频特征 | [Method §3.2，PDF 第 3 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=3) |
 | 块混合 | BlockMix | 分块混合、块替换 | [Method §3.4 式(3)，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | 频谱自混合 | Self-Mix | 频谱混合、频谱扰动 | [Method §3.3 式(2)，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
-| SAFER | Semantic and Abstract FEatures disRuption (SAFER) | SAFER 攻击（首次出现须写全称） | [Method §3.5，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | 混合强度 | mixing strength | 动量系数（本文 μ 同符两义，decay factor 另指 MIM 的衰减） | [Method §3.3，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | 集成次数 | ensemble number | 变换次数（本文 N 指求权重矩阵时的变换副本数） | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
 | 目标层 | target layer | 攻击层 | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
+
+## 方法名与缩写
+
+| 缩写 | 全称 | 备注 | 出处 |
+|---|---|---|---|
+| SAFER | Semantic and Abstract FEatures disRuption (SAFER) | 首次出现写全称，后文只写 SAFER，不写「SAFER 攻击」 | [Method §3.5，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

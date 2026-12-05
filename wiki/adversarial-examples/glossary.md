@@ -46,18 +46,22 @@ related:
 
 ## 缩写
 
-| 缩写 | 全称 |
-|---|---|
-| FGSM | Fast Gradient Sign Method |
-| I-FGSM / BIM | Iterative FGSM / Basic Iterative Method |
-| MI-FGSM | Momentum Iterative FGSM |
-| TIM | Translation-Invariant Method |
-| DIM | Diverse Input Method |
-| SIM | Scale-Invariant Method |
-| VMI | Variance-tuned Momentum Iterative |
-| SGM | Skip Gradient Method |
-| CFM | Clean Feature Mixup |
-| AA | Administrative Attack（RobustBench 引入） |
+这张表只回答「这个名字对应哪个全称、行文上注意什么」，不回答「一个概念该怎么写」——那是上面那张表的事。两类东西混在一张表里，读者就分不清哪行是"该这么写"、哪行是"这个方法叫什么"。
+
+判断依据是术语列：纯 ASCII 的缩写或专名进这张表，含中文的概念名留在上一张表。`glossary.py check` 按这条硬判。
+
+| 缩写 | 全称 | 备注 | 出处 |
+|---|---|---|---|
+| FGSM | Fast Gradient Sign Method | 单步，一次反传 | — |
+| I-FGSM / BIM | Iterative FGSM / Basic Iterative Method | 同一方法的两个名字，按所引论文用哪个写哪个 | — |
+| MI-FGSM | Momentum Iterative FGSM | 不写 MIM | [原文](gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md) |
+| TIM | Translation-Invariant Method | 指方法；模型性质写 translation invariance | — |
+| DIM | Diverse Input Method | — | — |
+| SIM | Scale-Invariant Method | 指方法；模型性质写 scale invariance | [原文](gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/index.md) |
+| VMI | Variance-tuned Momentum Iterative | 常与 FGSM 连写成 VMI-FGSM | — |
+| SGM | Skip Gradient Method | — | — |
+| CFM | Clean Feature Mixup | — | — |
+| AA | AutoAttack | RobustBench 的默认评测套件，是评测工具，不是一种新的攻击原理 | — |
 
 ## 数字口径
 
@@ -89,6 +93,8 @@ related:
 
 方向表也收录同一篇论文反复用来描述概念、操作、实验设定或结果的术语与固定搭配。登记时核对已有叫法，新条目写明统一说法和原文章节或 PDF 页码，已有条目补充出处或搭配。
 
+**缩写与方法名不进术语表。** `SID`、`SAFER`、`SI-NI-FGSM` 这类词回答的是"这个方法叫什么"，不是"一个概念该怎么写"，登记到 `## 方法名与缩写` 节。判据只有一条：术语列是纯 ASCII 的进方法名表，含中文的留在术语表。`check` 按这条查，报错就说明放错了节。
+
 新增条目用以下命令。更新已有条目后运行 `glossary.py check`。
 
 ```bash
@@ -101,10 +107,17 @@ python3 wiki/scripts/glossary.py add adversarial-examples --term 干净图 \
 python3 wiki/scripts/glossary.py add adversarial-examples/gradient-based --term 累积梯度 \
   --canonical "accumulate gradients" \
   --note "[MI-FGSM，PDF 第 2 页](papers/boosting-adversarial-attacks-with-momentum/paper.pdf#page=2)"
+
+# 方法名表：--canonical 是全称，--memo 是行文约定，--note 是出处
+python3 wiki/scripts/glossary.py add adversarial-examples/input-transformation-based \
+  --kind abbrev --term SID --canonical "Spatial Invariance Diversity (SID)" \
+  --memo "不写「多位置攻击」" --note "[原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md)"
 ```
 
-命令会查重、按表头列数写入（四列或五列都能处理）、更新 `generated.at` 并写入 `log.md`。
+命令会查重、按表头列数写入（四列、五列、方法名表都能处理）、更新 `generated.at` 并写入 `log.md`。
 
-写完之后用 `glossary.py lint` 反查自己写过的地方有没有踩到"不要写成"那一列——它扫 `thoughts/` 与各篇 `digest.md`，不扫原文摘录。
+写完之后用 `glossary.py lint` 反查自己写过的地方有没有踩到"不要写成"那一列——它扫 `thoughts/` 与各篇 `digest.md`，不扫原文摘录，也不扫 `spec.md`（宪法里必然要写被禁的说法，扫它只会自我命中）。
 
-两类表列数不同，是因为回答的问题不同：方向表要追到论文，所以第四列是**出处**；这张表要决定写法，所以多一列**可用**、最后一列是**依据**。
+中文同义词没有词边界，`白盒成功率` 会被子串匹配判成 `成功率`，所以中文命中一律只算提醒、不改退出码，靠 [`schema/glossary-allow.yaml`](../schema/glossary-allow.yaml) 里的白名单压掉「迁移成功率」「闭源模型」这类正当搭配，剩下的逐条看。加 `--strict` 才把中文提醒也算失败。
+
+三类表的列数不同，是因为回答的问题不同：方向表要追到论文，所以最后一列是**出处**；领域表要决定写法，所以多一列**可用**、末列是**依据**；方法名表要展开缩写，所以列是缩写、全称、备注、出处。

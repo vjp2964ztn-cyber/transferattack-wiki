@@ -95,6 +95,10 @@ python wiki/scripts/idea_forge.py check   # 检查猜想有无来路、判定标
 3. 用 `glossary.py add` 新增条目，已有条目直接更新。读完当前论文后实际写入，并运行 `python wiki/scripts/glossary.py check <领域/方向>` 校验。投喂完成前检查术语表是否已更新，或相关用语是否已经有条目和出处。
 4. 后续写作先查统一说法及其出处。同一概念在全文沿用同一术语，保留原文中自然且符合当前语境的搭配。校稿时把指同一概念的临时改写归回术语表中的说法。写完后跑 `glossary.py lint` 反查自己有没有踩到「不要写成」那一列。
 
+**缩写与方法名不进术语表。** 每张术语表里有两类表：「术语表」说一个概念该怎么写，「方法名与缩写」说一个方法叫什么。`SID`、`SAFER`、`SI-NI-FGSM` 属于后者，用 `--kind abbrev` 登记；`变换次数`、`局部不变性` 属于前者。判据是术语列——纯 ASCII 的缩写进方法名表，含中文的概念留在术语表，`check` 按这条硬判，报错就是放错了节。
+
+**`lint` 分两档退出码。** 英文写法按「不要写成」写就是失败；中文只提醒，因为中文没有词边界，`白盒成功率` 会被子串匹配判成 `成功率`。误报靠 [`wiki/schema/glossary-allow.yaml`](wiki/schema/glossary-allow.yaml) 的白名单压掉——只登记"更长写法里包含该词但含义不同"的搭配（`迁移成功率`、`闭源模型`），不登记个人习惯；白名单里的词若已不在任何「不要写成」列，`lint` 会提示过期。中文这一档要人看，`--strict` 才会让它算失败。
+
 **领域表分三档，不是二元对错**：`首选` 是全库统一写法；`可用` 是文献里也成立、引用原文时不必改的写法；`不要写成` 是会让人读错词义、或一眼看出不熟悉这个领域的写法。例如干净图一栏，`clean image` 首选，`benign image` 可用，`raw image` 不要写成——raw 指未经预处理的原始文件，在变换类方法里还专指"未做变换的图"，与"未加扰动"不是一件事。
 
 判一个词该进哪一档，用[领域术语表](wiki/adversarial-examples/glossary.md#收录判据)的三条判据：混用造成实质错误、词义精度、领域惯例。走第三条时必须写出"为什么不是另一个词"，说不出理由的属于口味，不进表。依据优先引库内论文的章节或页码。
@@ -136,8 +140,8 @@ python wiki/scripts/wiki.py index --check
 python wiki/scripts/wiki_check.py --json
 python wiki/scripts/spec.py --check      # 缺 spec.md 的目录
 python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
-python wiki/scripts/glossary.py check    # 术语表结构、重复条目、跨行矛盾
-python wiki/scripts/glossary.py lint     # 反查 thoughts 与 digest 里用了「不要写成」的说法
+python wiki/scripts/glossary.py check    # 术语表结构、重复条目、跨行矛盾、缩写放错节
+python wiki/scripts/glossary.py lint     # 反查 thoughts 与 digest 里用了「不要写成」的说法；--strict 让中文也算失败
 python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
 python wiki/scripts/idea_forge.py check # 猜想的来路、判定阈值、查新记录
 python wiki/scripts/translation_check.py # 同上第五层，单独查某篇或看逐篇结果
