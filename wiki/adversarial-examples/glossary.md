@@ -27,19 +27,22 @@ related:
 
 这张表收录跨方向的统一用词。各方向的 `glossary.md` 记录本方向论文里可复用于写作的术语和搭配。[收录判据与登记命令](#收录判据)
 
-| 术语 | 统一叫法 | 不要写成 | 为什么 |
-|---|---|---|---|
-| 迁移攻击 | transfer-based attack / 迁移攻击 | "黑盒攻击" | 黑盒还包括 query-based，混用会把两族方法搅在一起 |
-| 代理模型 | surrogate model / 代理模型 | "源模型"、"白盒模型" | — |
-| 受害模型 | target model / 受害模型 | "目标模型" | 会和 targeted 的"目标类"撞车 |
-| 迁移率 | transfer success rate / 迁移率 | "成功率" | 未限定评估对象时含义不明 |
-| 白盒成功率 | white-box success rate | 简称"成功率" | 同上 |
-| 扰动预算 | perturbation budget, ε | "噪声大小" | — |
-| 步长 | step size, α | "学习率" | 不是优化器的 lr |
-| 迭代数 | number of iterations, T / steps | "epoch" | — |
-| 无目标攻击 | untargeted attack | "非定向攻击" | 可用，但全库统一用前者 |
-| 有目标攻击 | targeted attack | "定向攻击" | 同上 |
-| 梯度方向失效 | gradient vanishing | "不 work"、"没效果" | 后者无法定位原因 |
+三档不是程度差别，是三种不同的判断：**首选**是全库统一写的那个；**可用**是同一概念在文献里也成立、引用原文时不必改的说法；**不要写成**是会让人读错词义、或一眼看出不熟悉这个领域的说法。中间一档存在，是因为把 `benign image` 这种通行写法一刀切成"禁止"并不诚实——它只是不如 `clean image` 常用。
+
+| 概念 | 首选 | 可用 | 不要写成 | 依据 |
+|---|---|---|---|---|
+| 干净图（未加扰动的输入） | clean image / clean example | benign image（RobustBench 系惯用）、original image（仅"与变换后的图相对"时） | raw image（指未经预处理的原始文件，与"未加扰动"不同义）、normal image（不成词） | 库内 SAFER 图 1 的 "raw image" 指未做变换的图，与 clean 不是一回事；benign 在 NI、SAFER 里通用，但全库统一写 clean |
+| 迁移攻击 | transfer-based attack / 迁移攻击 | — | "黑盒攻击" | 黑盒还包括 query-based，混用会把两族方法搅在一起 |
+| 代理模型 | surrogate model / 代理模型 | source model（原文用词） | "白盒模型" | 白盒说的是攻击者权限，不是模型的角色，两者不同维度 |
+| 受害模型 | target model / 受害模型 | victim model（原文用词） | "目标模型" | 会和 targeted 的"目标类"撞车 |
+| 迁移率 | transfer success rate / 迁移率 | — | "成功率" | 未限定评估对象时含义不明 |
+| 白盒成功率 | white-box success rate | — | 简称"成功率" | 同上 |
+| 扰动预算 | perturbation budget, ε | — | "噪声大小" | — |
+| 步长 | step size, α | — | "学习率" | 不是优化器的 lr |
+| 迭代数 | number of iterations, T / steps | — | "epoch" | — |
+| 无目标攻击 | untargeted attack | — | "非定向攻击" | 可用，但全库统一用前者 |
+| 有目标攻击 | targeted attack | — | "定向攻击" | 同上 |
+| 梯度方向失效 | gradient vanishing | — | "不 work"、"没效果" | 后者无法定位原因 |
 
 ## 缩写
 
@@ -72,20 +75,36 @@ related:
 
 ## 收录判据
 
-一个词进这张表，须同时满足两条：
+一个词进这张表，须满足下面三条**之一**（不是同时），外加前提前言：
 
-1. **至少两个方向在用**。只在一个方向里出现的词，进该方向的 `glossary.md`，不进这里；
-2. **混用会造成实质错误**——检索漏召回、实验设置对不上、或结论被误读。"听起来不够专业"不构成理由。
+> 前置：至少两个方向在用，或它决定全库怎么写。只在一个方向里出现的词，进该方向的 `glossary.md`。
+
+1. **混用造成实质错误**——检索漏召回、实验设置对不上、结论被误读。
+2. **词义精度**——两个词看着同义、实际不同指，混用会让读者理解错。`clean image` 与 `raw image` 是标本：前者指未加扰动的输入，后者指未经预处理的原始文件，在变换类方法里还专指"未做变换的图"。三者不是同一件事，写混了读者会以为攻击前后的对比做错了。
+3. **领域惯例**——同一概念有一个明显的主流写法，非主流写法会让读者判断作者不熟悉这个领域。这一条**必须写出为什么不是另一个词**，不能只写"不专业"。写着写着说不出理由的，说明它只是口味，退回不进表。
+
+第 2、3 条是后来加的。原先只收第 1 条，结果是表里全是"防误读"的硬约定，没有"该怎么写"的正面答案——写作者查完表仍然不知道该用 `clean` 还是 `benign`，而这恰恰是查术语表最常见的动机。
+
+**依据列写什么**：优先引库内论文的章节或 PDF 页码；查不到库内证据时，明说是领域惯例并给一篇代表性论文，不许假装有出处。依据为空且 `不要写成` 非空的条目，`glossary.py check` 会提醒。
 
 方向表也收录同一篇论文反复用来描述概念、操作、实验设定或结果的术语与固定搭配。登记时核对已有叫法，新条目写明统一说法和原文章节或 PDF 页码，已有条目补充出处或搭配。
 
 新增条目用以下命令。更新已有条目后运行 `glossary.py check`。
 
 ```bash
-python3 wiki/scripts/glossary.py add adversarial-examples --term 迁移率 --canonical "transfer success rate / 迁移率" --avoid 成功率 --note "未限定评估对象时含义不明"
-python3 wiki/scripts/glossary.py add adversarial-examples/gradient-based --term 累积梯度 --canonical "accumulate gradients" --note "[MI-FGSM，PDF 第 2 页](papers/boosting-adversarial-attacks-with-momentum/paper.pdf#page=2)"
+# 领域表五列：--ok 是「可用」，--note 是依据
+python3 wiki/scripts/glossary.py add adversarial-examples --term 干净图 \
+  --canonical "clean image / clean example" --ok "benign image（RobustBench 系惯用）" \
+  --avoid "raw image" --note "SAFER 图 1 的 raw 指未变换，与 clean 不同义"
+
+# 方向表四列：--note 是出处
+python3 wiki/scripts/glossary.py add adversarial-examples/gradient-based --term 累积梯度 \
+  --canonical "accumulate gradients" \
+  --note "[MI-FGSM，PDF 第 2 页](papers/boosting-adversarial-attacks-with-momentum/paper.pdf#page=2)"
 ```
 
-命令会查重、追加到表尾、更新 `generated.at` 并写入 `log.md`。
+命令会查重、按表头列数写入（四列或五列都能处理）、更新 `generated.at` 并写入 `log.md`。
 
-方向表的第四列是**出处**，这张表的第四列是**为什么**——同一列位置装两种信息，是因为这两类表回答的问题不同：方向表要追到论文，这张表要解释用词分歧。
+写完之后用 `glossary.py lint` 反查自己写过的地方有没有踩到"不要写成"那一列——它扫 `thoughts/` 与各篇 `digest.md`，不扫原文摘录。
+
+两类表列数不同，是因为回答的问题不同：方向表要追到论文，所以第四列是**出处**；这张表要决定写法，所以多一列**可用**、最后一列是**依据**。

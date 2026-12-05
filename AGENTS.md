@@ -93,7 +93,11 @@ python wiki/scripts/idea_forge.py check   # 检查猜想有无来路、判定标
 1. 读摘要、引言、方法和实验原文时，留意作者反复用来描述同一概念、操作、设定或结果的说法。收录可用于写作的术语和固定搭配，例如 `stabilize update directions`。同一篇论文反复使用的说法就可以收录。投喂脚本列出的缩写供查找线索，逐项用正文判断。
 2. 对照所属方向和领域的 `glossary.md`。新用语登记到方向表，写明统一英文说法、需要时的中文译名，以及指向英文原文的章节或 PDF 页码。已有同义条目时，沿用原条目并补充出处或搭配。含义、对象或度量口径不同的说法保留区别。
 3. 用 `glossary.py add` 新增条目，已有条目直接更新。读完当前论文后实际写入，并运行 `python wiki/scripts/glossary.py check <领域/方向>` 校验。投喂完成前检查术语表是否已更新，或相关用语是否已经有条目和出处。
-4. 后续写作先查统一说法及其出处。同一概念在全文沿用同一术语，保留原文中自然且符合当前语境的搭配。校稿时把指同一概念的临时改写归回术语表中的说法。
+4. 后续写作先查统一说法及其出处。同一概念在全文沿用同一术语，保留原文中自然且符合当前语境的搭配。校稿时把指同一概念的临时改写归回术语表中的说法。写完后跑 `glossary.py lint` 反查自己有没有踩到「不要写成」那一列。
+
+**领域表分三档，不是二元对错**：`首选` 是全库统一写法；`可用` 是文献里也成立、引用原文时不必改的写法；`不要写成` 是会让人读错词义、或一眼看出不熟悉这个领域的写法。例如干净图一栏，`clean image` 首选，`benign image` 可用，`raw image` 不要写成——raw 指未经预处理的原始文件，在变换类方法里还专指"未做变换的图"，与"未加扰动"不是一件事。
+
+判一个词该进哪一档，用[领域术语表](wiki/adversarial-examples/glossary.md#收录判据)的三条判据：混用造成实质错误、词义精度、领域惯例。走第三条时必须写出"为什么不是另一个词"，说不出理由的属于口味，不进表。依据优先引库内论文的章节或页码。
 
 ### 生成供人阅读的中文译本
 
@@ -132,7 +136,8 @@ python wiki/scripts/wiki.py index --check
 python wiki/scripts/wiki_check.py --json
 python wiki/scripts/spec.py --check      # 缺 spec.md 的目录
 python wiki/scripts/spec.py --status     # 每份 spec 的状态与确认人
-python wiki/scripts/glossary.py check    # 术语表结构、重复条目、未覆盖的论文
+python wiki/scripts/glossary.py check    # 术语表结构、重复条目、跨行矛盾
+python wiki/scripts/glossary.py lint     # 反查 thoughts 与 digest 里用了「不要写成」的说法
 python wiki/scripts/digest.py check     # 论文速览是否还有未填槽位
 python wiki/scripts/idea_forge.py check # 猜想的来路、判定阈值、查新记录
 python wiki/scripts/translation_check.py # 同上第五层，单独查某篇或看逐篇结果
