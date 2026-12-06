@@ -19,3 +19,4 @@
 | Advanced objective | [用双重对抗神经元归因实现可迁移攻击（DANAA）](adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/index.md) |
 | Advanced objective | [特征重要性感知攻击（FIA）](adversarial-examples/advanced-objective/fia-feature-importance-aware-attack/index.md) |
 | Advanced objective | [多特征注意力攻击（MFAA）](adversarial-examples/advanced-objective/mfaa-multi-feature-attention-attack/index.md) |
+| Advanced objective | [基于神经元归因的可迁移攻击（NAA）](adversarial-examples/advanced-objective/naa-neuron-attribution-based-attack/index.md) |
