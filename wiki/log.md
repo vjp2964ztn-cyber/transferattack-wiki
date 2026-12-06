@@ -2,6 +2,32 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-06
+
+* @workbuddy/agent 填 FRO 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/frontend-response-oriented-input-transformation/`，8 篇译本通过校验）。PDF 25 页、8 章，章节标题无编号格式，按 `--section NAME=页:行` 手工标定 8 节（abstract=1:6、introduction=1:36、related-work=3:13、method=4:57、experiment=12:29、conclusion=16:44、reference=16:68、appendix=21:10），72 张图表归档。**标题不一致**：文件名与 PDF `/Title` 元数据是 v1 的 `Enhancing Adversarial Transferability through Block Stretch and Shrink`，正文第 1 页印的是 v2 的 `Frontend Response-Oriented Input Transformation for Transferable Adversarial Attacks`（图 2 内仍留 7 处 v1 标签）；本库按正文标题建目录与引用，详见 [P-0005](adversarial-examples/thoughts/problems/P-0005-fro-two-titles.md)。按本库口径审出四条须标注：①增益是分层的——RN-18 代理 CNN 侧逐格 −0.1 到 +2.4 点（在噪声带内），Transformer 侧 +6.2 到 +8.2 点（出界）；ViT-B/16 代理块 FRO 平均 85.89% 反低于 SID 86.68%，「对代理稳健」不成立。②缺无变换基线，N=21 的收益与算子设计无法分离。③表 4 的 frontend response 是诊断量而非机制：6 方法各一个标量的秩相关，排序与迁移率不一致（SIA Gap 优于 OPS 但迁移率更低），且只取 RN-18 `layer1.0.conv2` 与 ViT `blocks.0` 一层一对，无层位置消融。④表 5 同 N 下耗时差 21 倍（N=101 时 FRO 1.85 s/图 vs SID 39.52 s/图），「统一 N」只对齐按 N 计的反传数，不对齐每视图开销；表 3 是 N 扫描而非等 BP 的 T×N 分配对照，不能作 H-0002 的证据。另记 [P-0006](adversarial-examples/thoughts/problems/P-0006-fro-table-text-mismatch.md)：§4.3「31 个最佳黑盒结果」与渲染页数到的 38 格不符、「Swin 只低 0.8%」与表算出的 0.2 不符、表 2 标题「eight classifiers」与表体 9 列不符，均未改原文。术语补 11 条概念与 8 条方法名（FRO/T-FRDM/Local Scaling Operator/Projection Operator 等），`lint` 清到 0 英文错误。
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Projection Operator](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Local Scaling Operator](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · T-FRDM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · FRO](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 变换诱导响应差异矩阵](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 前端响应关系差距](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 相干透视形变](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 分块拉伸-收缩](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 隐式集成规模](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 隐式集成](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 前端响应](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 填 CWT 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/component-wise-transformation/`，8 篇译本通过校验）。PDF 15 页、8 章，按 `--section NAME=页:行` 标定，7 张嵌入图归档。按本库口径审出三条须标注：①表 1 的 Mean 列 CWT 84.5 vs 最强基线 BSR 81.1 只高 3.4 点（四 CNN 代理为 +3.4/+3.4/+3.2/+2.3），落在 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带内，不能当「方法有效」的证据；出界的是另外两处——标准差系统性更低（14.3/8.3/11.2/14.0 对 16.7/10.9/14.1/15.3）与 Transformer 受害模型上的逐格领先（RN-18 代理 ViT-B 55.9 vs 49.1、PiT-B 68.8 vs 62.3）。②按 `BP = T×N` 算 CWT = 10×20 = 200，与 BSR 同为 200 对齐，但 DIM/SIM/Admix/US-MM/MaskBlock 不设 N（BP=10），§4.2 那句「at least 17.4%」是这一档的差距，不能与对 BSR 的 +3.4 点并列。③全文缺无变换对照（图 5 的 with/without pre-interpolation 只拆 CWT 内部一步）。另记 P-0004：表 4 图注把代理写成 classifier、表 A2 的 RN-101 组 US-MM 行与 RN-18 组逐格相同、Mean 列含代理自身白盒格而口径未说明；三处均未改原文。术语补 4 条概念与 4 条方法名（CWT/US-MM/MaskBlock/Admix），`lint` 清到 0 英文错误。
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Admix](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MaskBlock](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · US-MM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · CWT](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 缩放因子](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 选择性旋转](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 预插值](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 分块变换](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Frontend Response-Oriented Input Transformation for Transferable Adversarial Attacks](adversarial-examples/input-transformation-based/papers/frontend-response-oriented-input-transformation/index.md)
+* @workbuddy/agent 投喂论文 [Enhancing Adversarial Transferability via Component-Wise Transformation](adversarial-examples/input-transformation-based/papers/component-wise-transformation/index.md)
+
 ## 2026-12-05
 
 * @workbuddy/agent 投喂 PIA 的中文译本与速览审读：PDF 14 页，罗马数字章节 I–VI（V 消融研究在 p11），但 `paper_pdf.py` 只识别到 I–IV 与 VI，用 `--section NAME=页:行` 手工标定 7 章，V 消融归入 experiment。译本 8 篇全部通过 translation_check。审读发现几处需按本库口径标注：主表 II 中单一 PIA 对最强基线 SID 的领先只有 0.7/0.7/1.0/0.1 点（四代理），而表 IX 的 5 次运行标准差为 0.35–0.50 点，差值与波动同量级，真正的 +3.3 点来自 PIA-Mix（PIA+SID 组池），不能单独归功于透视变换；表 VI 的净化防御（NRP/DiffPure）与对抗训练集成未报 clean accuracy，按领域 R2 其 ASR 变化不能单独归给攻击；威胁模型明说 viewpoint 类比只是几何动机、变换是纯数字图像操作，「视角不变」不等于对物理视角鲁棒。三点均写进速览局限与本篇 spec 的 R2/R5，未改原文。图 3(b)、图 5 的曲线值只在图里、不入文本层，spec 规定只能标「图读数」引用。

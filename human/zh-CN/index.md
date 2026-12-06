@@ -12,4 +12,6 @@
 | Input transformation-based | [增强局部不变性以提升对抗迁移性（LI-Boost）](adversarial-examples/input-transformation-based/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | Input transformation-based | [基于 ViT 的高迁移性黑盒对抗样本生成（OptiEncode）](adversarial-examples/input-transformation-based/optiencode-vit-blackbox-transfer/index.md) |
 | Input transformation-based | [视角不变攻击：提升对抗样本的迁移性（PIA / PIA-Mix）](adversarial-examples/input-transformation-based/perspective-invariant-attack/index.md) |
+| Input transformation-based | [通过分块变换提升对抗迁移性（CWT）](adversarial-examples/input-transformation-based/component-wise-transformation/index.md) |
+| Input transformation-based | [面向前端响应的输入变换：用于可迁移对抗攻击（FRO）](adversarial-examples/input-transformation-based/frontend-response-oriented-input-transformation/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |

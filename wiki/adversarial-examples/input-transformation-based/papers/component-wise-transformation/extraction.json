@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "pdf_sha256": "79cf953e750c4f31e527cc2f77abf2fc884b361776577ab853f1b763d636bd51",
+  "section_requests": [
+    "abstract=1:4",
+    "introduction=1:28",
+    "related-work=2:48",
+    "method=2:89",
+    "experiment=5:54",
+    "conclusion=8:40",
+    "reference=9:1",
+    "appendix=12:2"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        4
+      ],
+      "end": [
+        1,
+        27
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        28
+      ],
+      "end": [
+        2,
+        47
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        48
+      ],
+      "end": [
+        2,
+        88
+      ]
+    },
+    "method": {
+      "start": [
+        2,
+        89
+      ],
+      "end": [
+        5,
+        53
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        54
+      ],
+      "end": [
+        8,
+        39
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        40
+      ],
+      "end": [
+        8,
+        52
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        12,
+        1
+      ]
+    },
+    "appendix": {
+      "start": [
+        12,
+        2
+      ],
+      "end": [
+        15,
+        1
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-08-image-01.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-02.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-14-image-01.png": {
+      "page": 14,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-15-image-01.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "appendix"
+    }
+  }
+}
