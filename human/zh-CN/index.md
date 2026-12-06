@@ -15,3 +15,4 @@
 | Input transformation-based | [通过分块变换提升对抗迁移性（CWT）](adversarial-examples/input-transformation-based/component-wise-transformation/index.md) |
 | Input transformation-based | [面向前端响应的输入变换：用于可迁移对抗攻击（FRO）](adversarial-examples/input-transformation-based/frontend-response-oriented-input-transformation/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |
+| Advanced objective | [通过黑盒特征攻击提升对抗样本迁移性（BFA）](adversarial-examples/advanced-objective/black-box-feature-attacks/index.md) |

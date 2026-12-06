@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-03T22:08:37+08:00
+  at: 2026-12-06T15:05:39+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -35,11 +35,17 @@ related:
 | 混合强度 | mixing strength | 动量系数（本文 μ 同符两义，decay factor 另指 MIM 的衰减） | [Method §3.3，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | 集成次数 | ensemble number | 变换次数（本文 N 指求权重矩阵时的变换副本数） | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
 | 目标层 | target layer | 攻击层 | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
+| 白盒特征 | white-box feature | 源模型特征（太宽泛，本文指源模型敏感的那部分） | [Method §3.1 式(1)，PDF 第 3 页](papers/black-box-feature-attacks/paper.pdf#page=3) |
+| 黑盒特征 | black-box feature | 未知模型特征（无法直接观测，本文借白盒攻击间接定义） | [Method §3.1 式(2)，PDF 第 3 页](papers/black-box-feature-attacks/paper.pdf#page=3) |
+| 拟合图像 | fitted image | 对抗样本（拟合图像是用来估计梯度的中间产物，不是最终攻击样本） | [Method §3.2 式(4)，PDF 第 3 页](papers/black-box-feature-attacks/paper.pdf#page=3) |
+| 拟合梯度 | fitted gradient | 特征梯度（拟合梯度是多个拟合程度的梯度聚合，不是单张图的） | [Method §3.3 式(7)，PDF 第 4 页](papers/black-box-feature-attacks/paper.pdf#page=4) |
+| 损失因子 | loss factor | 损失值（损失因子是逐元素量 F，损失 L 由它按正负求和得到） | [Method §3.4 式(8)，PDF 第 5 页](papers/black-box-feature-attacks/paper.pdf#page=5) |
 
 ## 方法名与缩写
 
 | 缩写 | 全称 | 备注 | 出处 |
 |---|---|---|---|
 | SAFER | Semantic and Abstract FEatures disRuption (SAFER) | 首次出现写全称，后文只写 SAFER，不写「SAFER 攻击」 | [Method §3.5，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
+| BFA | Black-box Feature Attack | 首次出现写全称，后文只写 BFA；不要写成「黑盒特征攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/black-box-feature-attacks/paper.pdf#page=1) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
