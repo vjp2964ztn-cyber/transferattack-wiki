@@ -120,8 +120,15 @@ def coverage_section(folder: Path, data: dict) -> str:
 
 
 def _yaml_scalar(value: str) -> str:
-    """把任意标题安全地写成 YAML 标量；含冒号的论文标题不能直接拼接。"""
-    return yaml.safe_dump(value, allow_unicode=True, default_flow_style=True).strip()
+    """把任意标题安全地写成 YAML 标量；含冒号的论文标题不能直接拼接。
+
+    safe_dump 对长标量会追加一行 '...'（YAML 文档结束符）。写进 frontmatter
+    后，解析器把 '...' 当成文档边界，下一行 'description:' 就成了无文档起始的
+    块映射，报 "expected '<document start>', but found '<block mapping start>'"。
+    文档结束符在 frontmatter 里没有意义，取它之前的内容即可。
+    """
+    dumped = yaml.safe_dump(value, allow_unicode=True, default_flow_style=True)
+    return dumped.split("\n...", 1)[0].strip()
 
 
 def stub(title: str, by: str, stamp: str, review: str, coverage: str) -> str:

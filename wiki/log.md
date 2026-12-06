@@ -4,6 +4,15 @@
 
 ## 2026-12-06
 
+* @workbuddy/agent 投喂 MFAA 并审读：PDF 13 页、罗马数字章节 I–VI，`paper_pdf.py` 漏识别 VI 结论节，手工标定 `--section conclusion=12:27`；7 章、248 张抽取图（method 独占 241 张，多为公式/字符碎片，已在 assets spec 说明）。归属 advanced-objective：随机像素消除只进导引图的梯度平均、不进每步输入变换，换成朴素梯度上升 LAG-EA 目标仍成立。按本库口径审出四条须标注：①正文用整段论证 Vgg-16 全面优于 Inc-v3/Res-152 是因其 3×3 同构卷积更利于 LAG 融合，实质是代理结构决定效果，触方向 R2.2「特征目标与代理耦合」，98.4% 等须带代理名；②消融 L1–L4 只有 Fig. 8 柱读数、未入文本层；③防御侧 +2.9/+3.3 点落在 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带内；④摘要集成基线 86.6% 与正文 Table 4 的 89.6% 不一致，未替作者选定。另记公式编号错位（算法第 4 步引式(9)、式(5) 未掩码而式(10) 掩码）、Future Works 自承 LAG 只从深到浅融合、不能融合浅层；64 条参考文献全部从文本层提取。术语补 5 条概念与 1 条方法名（层聚合梯度/导引图/集成注意力/随机像素消除/物体特有特征/MFAA），避开了与 FIA「聚合梯度」的混称。
+* @workbuddy/agent 修 `digest.py` 的 `_yaml_scalar`：`yaml.safe_dump(..., default_flow_style=True)` 对长标题会追加一行 `...`（YAML 文档结束符），拼进 frontmatter 后解析器报 `expected '<document start>', but found '<block mapping start>'`；MFAA 这种长标题稳定触发（DANAA 短标题未触发）。改为取 `...` 之前的内容，长标题与含冒号标题均可正确往返。向后兼容。
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · MFAA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 物体特有特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 随机像素消除](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 集成注意力](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 导引图](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 层聚合梯度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Enhancing the Transferability of Adversarial Attacks via Multi-Feature Attention](adversarial-examples/advanced-objective/papers/mfaa-multi-feature-attention-attack/index.md)
 * @workbuddy/agent 填 DANAA 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/`，7 篇译本通过校验）。PDF 15 页、7 节，章节标题无统一格式（§3–§5 用数字编号），按 `--section NAME=页:行` 手工标定；正文有 Fig 1–5 但只抽到 Fig 1 一张嵌入图，其余按页码引用。本次同时修 `wiki.py ingest`：本地 `--file` 时不再创建 `TemporaryDirectory`（绕开本工作区新建目录无法清理的 Windows 沙箱限制），URL 下载路径不变；修 `digest.py stub`：标题用 `yaml.safe_dump` 写成安全标量，含冒号的论文标题（本篇 `DANAA: ...`）不再破坏 frontmatter。两处均为向后兼容的脚本修复。按本库口径审出四条须标注：①对抗训练列对 NAA 领先 +5.9~+9.0 点、多数出 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带，正常模型列 +3.8/+4.2/+5.6 中两个贴噪声带，正文「全模型稳健领先」须分列。②**归因路径步数 τ 未报**：Algorithm 1 第 2 步 `for t=0←τ` 明确需要，§4.5 参数清单完全没有，算力无法与 NAA 核对。③目标层与 NAA 完全相同（Mixed_5b/concat 等），排除「换层=换代理」混淆，但本篇也答不了「换层是否更优」。④σ=0.25 作者自述是大 σ 利正常模型、小 σ 利对抗训练模型的折中，非普适最优。ε=16、步长 1.07 原文无 `/255`，本库记 16/255、1.07/255 并注明原文写法。全文只有式 (1)–(8)，Algorithm 1 的更新式未编号。术语补 3 条概念与 1 条方法名（神经元归因/非线性路径归因/归因路径步数/DANAA）。
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DANAA](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 归因路径步数](adversarial-examples/advanced-objective/glossary.md)
