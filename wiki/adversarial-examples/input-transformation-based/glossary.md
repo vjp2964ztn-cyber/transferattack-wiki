@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T14:28:52+08:00
+  at: 2026-12-06T19:17:17+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -45,6 +45,9 @@ related:
 | 相干透视形变 | coherent perspective deformation / 相干透视形变 | 随机角点扰动（PIA 是独立扰动四个角点；这里四角由同一组倾角/轴角/焦距导出，才叫 coherent） | [§3.4.2 式 (16)-(21)，PDF 第 8-9 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=8) |
 | 前端响应关系差距 | frontend response relation gap, Gap / 前端响应关系差距 | 前端差异（太笼统，且 Gap 是关系矩阵逐元素的平均绝对差，不是特征距离） | [§3.6 式 (34)，PDF 第 11 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=11)；值越低表示 CNN 与 ViT 前端的响应关系越一致 |
 | 变换诱导响应差异矩阵 | transformation-induced frontend response dissimilarity matrix, T-FRDM / 变换诱导响应差异矩阵 | 响应相似度矩阵（原文是差异 dissimilarity，且元素是归一化耦合响应距离，方向反了会读错） | [§3.6 式 (29)-(33)，PDF 第 10 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=10) |
+| 块打乱 | block shuffle | 块重排（重排未强调打乱后重新拼合这个动作，且易与 CWT 的块内插值混） | [Method §3.3，PDF 第 4 页](papers/block-shuffle-and-rotation/paper.pdf#page=4) |
+| 内在关系 | intrinsic relation | 语义关系（本文指物体部件间的空间关系，如马腿在身体下方，不是语义标签关系） | [Method §3.3，PDF 第 4 页](papers/block-shuffle-and-rotation/paper.pdf#page=4) |
+| 注意力热图一致性 | attention heatmap consistency | 注意力一致性（未指明是 Grad-CAM 热图这一具体量） | [Method §3.2、Fig 1–2，PDF 第 3 页](papers/block-shuffle-and-rotation/paper.pdf#page=3) |
 
 ## 方法名与缩写
 
@@ -53,7 +56,7 @@ related:
 | SID | Spatial Invariance Diversity (SID) | 不写「多位置攻击」——那只说位置，漏了多尺度与融合 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | SIA | Structure Invariant Attack (SIA) | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | SSA | 本文未展开，引 [19] 的标题为 Frequency domain model augmentation | 原文没给展开式，不要自己拼一个 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| BSR | Block Shuffle and Rotation (BSR) | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| BSR | Block Shuffle and Rotation (BSR) | 首次出现写全称；不要写成「块打乱攻击」——漏了 rotation，shuffle 是打乱重拼、rotation 是逐块旋转，两者缺一不可 | [原文](papers/block-shuffle-and-rotation/index.md)；库内 CWT、FRO 均以它为最强基线 |
 | LI-Boost | Local Invariance Boosting approach（LI-Boost） | 它不改更新规则，是插件；写「在 X 之上加 LI-Boost」，不写「局部不变性攻击」 | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | OptiEncode | OptiEncode（输入侧扰动编码策略） | Grad-CAM 共识区 ∩ Sobel 高频区增强 + 丢弃非关键 patch；机制上正交可叠加于 SE/PNA/FPR；首次出现写全称 | [Method §3.3，PDF 第 6 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=6) |
 | PIA | Perspective-Invariant Attack (PIA) | 视角不变攻击；首次出现写全称，它只是单一透视变换，不写「PIA 组合攻击」 | [Method §III-C.4，PDF 第 6 页](papers/perspective-invariant-attack/paper.pdf#page=6) |

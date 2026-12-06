@@ -120,8 +120,19 @@ def coverage_section(folder: Path, data: dict) -> str:
 
 
 def _yaml_scalar(value: str) -> str:
-    """把任意标题安全地写成 YAML 标量；含冒号的论文标题不能直接拼接。"""
-    return yaml.safe_dump(value, allow_unicode=True, default_flow_style=True).strip()
+    """把任意标题安全地写成 YAML 双引号标量。
+
+    含冒号的论文标题不能直接拼接；也不能用 safe_dump——它对长标量会折行并追加
+    `...` 文档结束标记，反而破坏 frontmatter。这里显式转义成单行双引号串。
+    """
+    escaped = (
+        value.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
+        .replace("\t", "\\t")
+    )
+    return f'"{escaped}"'
 
 
 def stub(title: str, by: str, stamp: str, review: str, coverage: str) -> str:
