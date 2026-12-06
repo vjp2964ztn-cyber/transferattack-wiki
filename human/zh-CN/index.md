@@ -20,3 +20,4 @@
 | Advanced objective | [特征重要性感知攻击（FIA）](adversarial-examples/advanced-objective/fia-feature-importance-aware-attack/index.md) |
 | Advanced objective | [多特征注意力攻击（MFAA）](adversarial-examples/advanced-objective/mfaa-multi-feature-attention-attack/index.md) |
 | Advanced objective | [基于神经元归因的可迁移攻击（NAA）](adversarial-examples/advanced-objective/naa-neuron-attribution-based-attack/index.md) |
+| Advanced objective | [像素到特征攻击：重新审视扰动空间以提升对抗迁移性（P2FA）](adversarial-examples/advanced-objective/p2fa-pixel2feature-attack/index.md) |

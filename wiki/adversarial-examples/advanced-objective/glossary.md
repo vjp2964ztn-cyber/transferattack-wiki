@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T17:05:06+08:00
+  at: 2026-12-06T17:40:54+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -57,6 +57,10 @@ related:
 | 相对激活 | relative activation (Δy_j) / 相对激活 | 绝对激活（未减去黑图基线激活） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
 | 加权归因 | weighted attribution (W^A_y) / 加权归因 | attribution sum（未含 γ 与变换函数） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
 | 归因变换函数 | attribution transformation function (f_p, f_n) / 归因变换函数 | 输入变换函数（f_p/f_n 作用于归因值，不是图像变换） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
+| 扰动空间 | perturbed space / perturbation space | 像素空间（本文特指被直接优化的对象所在空间，P2FA 把它从像素换成特征） | [Method §3.3，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
+| 特征反演 | feature inversion | 图像重建（本文用 guided feature inversion 把扰动后的特征映射回像素，不是通用重建） | [Method §3.3，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
+| 动态特征重要性 | dynamic feature importance (W_t) | 固定特征重要性（现有特征级攻击一次估计后固定，P2FA 每步重算） | [Method §3.3 式(15)，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
+| 扰动次数 | number of perturbations (T) | 迭代次数（P2FA 的 T 指特征被扰动的次数，每次含一次特征反演，不同于基线的像素迭代 T） | [Algorithm 1，PDF 第 5 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=5)；[§4.3，PDF 第 8 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -68,5 +72,6 @@ related:
 | FIA | Feature Importance-aware Attack (FIA) | 特征重要性感知攻击；首次出现写全称，不写「FIA 攻击」；SAFER 沿用其权重矩阵估法 | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
 | MFAA | Multi-Feature Attention Attack (MFAA) | 多特征注意力攻击；首次出现写全称，不写「MFAA 攻击」；MFAA+PD 指叠加 PIM+DIM，写全配置时不省略 PD | [Method §III-E，PDF 第 5 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=5) |
 | NAA | Neuron Attribution-based Attack (NAA) | 基于神经元归因的攻击；首次出现写全称，后文只写 NAA；NAA-PD 指叠加 PIM+DIM 的版本 | [Abstract，PDF 第 1 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=1) |
+| P2FA | Pixel2Feature Attack (P2FA) | 首次出现写全称，后文只写 P2FA；PIDI-P2FA 指叠加 PIM+DIM 的版本，BSR-/SIA- 指叠加 BSR/SIA；不写「P2FA 攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=1) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

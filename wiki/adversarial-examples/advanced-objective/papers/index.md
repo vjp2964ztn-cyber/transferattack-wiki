@@ -12,3 +12,4 @@
 * [Feature Importance-aware Attack](fia-feature-importance-aware-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Enhancing the Transferability of Adversarial Attacks via Multi-Feature Attention](mfaa-multi-feature-attention-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Improving Adversarial Transferability via Neuron Attribution-based Attacks](naa-neuron-attribution-based-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Pixel2Feature Attack \(P2FA\): Rethinking the Perturbed Space to Enhance Adversarial Transferability](p2fa-pixel2feature-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
