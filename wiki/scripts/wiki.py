@@ -13,7 +13,7 @@ import sys
 import tempfile
 import unicodedata
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -321,7 +321,10 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
                 raise ValueError(f"论文已登记: {path.parent.relative_to(bundle)}")
 
     log, log_text = add_log_entry(bundle, folder / "index.md", meta["title"], True, by=args.by or "workbuddy/agent")
-    with tempfile.TemporaryDirectory(prefix="wiki-pdf-") as temporary:
+    # 本地 --file 不需要中转目录：提取直接读原路径，归档时用 save 复制到论文目录。
+    # 这同时避开部分 Windows 沙箱下 TemporaryDirectory 无法清理的问题。
+    workspace = nullcontext(None) if args.file else tempfile.TemporaryDirectory(prefix="wiki-pdf-")
+    with workspace as temporary:
         original = args.file or Path(temporary) / PAPER_PDF
         if args.file:
             require_pdf(original)
