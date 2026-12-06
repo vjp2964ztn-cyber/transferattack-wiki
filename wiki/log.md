@@ -41,6 +41,15 @@
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 分块变换](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 投喂论文 [Frontend Response-Oriented Input Transformation for Transferable Adversarial Attacks](adversarial-examples/input-transformation-based/papers/frontend-response-oriented-input-transformation/index.md)
 * @workbuddy/agent 投喂论文 [Enhancing Adversarial Transferability via Component-Wise Transformation](adversarial-examples/input-transformation-based/papers/component-wise-transformation/index.md)
+* @workbuddy/agent 投喂 FIA 的中文译本与速览审读：PDF 10 页，编号章节 1–6，`paper_pdf.py` 漏识别第 4 节方法，用 `--section method=3:57` 手工标定，把第 3 页预备知识并入 related-work。译本 8 篇全部通过 translation_check；52 张抽取图里多数是公式/字符碎片，只有 method 的 5 张（图 4 聚合梯度示意）被分配，已在 assets spec 说明。审读发现几处需按本库口径标注：**目标函数两处形式不一致**——4.2 节式 (4) 写 `Σ(Δ⊙f_k(x_adv))`，5.4 消融式 (10) 写 `Σ(Δ⊙(f_k(x)−f_k(x_adv)))`，论文称 L3 等价于式 (4) 但字面上差一个 f_k(x) 项，未替作者选定，记入待核与 spec R2/R5；防御侧 +12.8% 是 FIA 与 FIA+PITIDIM 混算，单 FIA 在 Table 2 部分目标上输给 PITIDIM（Inc-v3 代理打 Ens-IncRes-v2：23.5 vs 31.4），组合收益不能归到单方法；消融 Fig. 5/6/7 只有图读数、不入文本层，spec 规定只能标「图读数」引用。均写进速览，未改原文。
+
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · FIA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 丢弃概率](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 模型特有特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 物体感知特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 特征重要性](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 聚合梯度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Feature Importance-aware Attack](adversarial-examples/advanced-objective/papers/fia-feature-importance-aware-attack/index.md)
 
 ## 2026-12-05
 

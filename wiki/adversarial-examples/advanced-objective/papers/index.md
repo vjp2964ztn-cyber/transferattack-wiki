@@ -9,3 +9,4 @@
 * [Improving the transferability of adversarial examples through black-box feature attacks](black-box-feature-attacks/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [DANAA: Towards transferable attacks with double adversarial neuron attribution](danaa-double-adversarial-neuron-attribution/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Disrupting Semantic and Abstract Features for Better Adversarial Transferability](disrupting-semantic-and-abstract-features/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Feature Importance-aware Attack](fia-feature-importance-aware-attack/index.md) - Abstract 的 PDF 定位与阅读记录。

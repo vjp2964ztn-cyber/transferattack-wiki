@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T15:23:52+08:00
+  at: 2026-12-06T15:42:14+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -43,6 +43,11 @@ related:
 | 神经元归因 | neuron attribution | 特征重要性（太宽泛，归因特指沿路径积分到单个神经元的贡献） | [Method §3.2 式(3)，PDF 第 5 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=5) |
 | 非线性路径归因 | non-linear path-based attribution | 积分梯度（Integrated Gradients 是线性路径，本文路径带 sign 与高斯噪声） | [Method §3.2，PDF 第 5 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=5) |
 | 归因路径步数 | integrated step, τ | 迭代次数 T（T 是生成对抗样本的迭代数，τ 是归因路径的积分步数，本文未报） | [Algorithm 1 第 2 步，PDF 第 6 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=6) |
+| 聚合梯度 | aggregate gradient / 聚合梯度 | 平均梯度（原文强调是对随机变换副本的梯度做聚合，不是普通平均） | [Method §4.1 式(3)，PDF 第 4 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=4) |
+| 特征重要性 | feature importance / 特征重要性 | — | [Method §4.1，PDF 第 4 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=4) |
+| 物体感知特征 | object-aware features / 物体感知特征 | 语义特征（两者相关但不等同，FIA 强调的是跨模型稳健的物体相关特征） | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
+| 模型特有特征 | model-specific features / 模型特有特征 | — | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
+| 丢弃概率 | drop probability (p_d) / 丢弃概率 | 变换概率（DIM 的变换概率是 0.7，与 FIA 的 p_d 不是同一参数） | [Experiment §5.1，PDF 第 5 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=5) |
 
 ## 方法名与缩写
 
@@ -51,5 +56,6 @@ related:
 | SAFER | Semantic and Abstract FEatures disRuption (SAFER) | 首次出现写全称，后文只写 SAFER，不写「SAFER 攻击」 | [Method §3.5，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | BFA | Black-box Feature Attack | 首次出现写全称，后文只写 BFA；不要写成「黑盒特征攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/black-box-feature-attacks/paper.pdf#page=1) |
 | DANAA | Double Adversarial Neuron Attribution | 首次出现写全称；DANAA-PD 指叠加 DIM+PIM 的版本，不写成 DANAA 组合 | [Abstract，PDF 第 1 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=1) |
+| FIA | Feature Importance-aware Attack (FIA) | 特征重要性感知攻击；首次出现写全称，不写「FIA 攻击」；SAFER 沿用其权重矩阵估法 | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
