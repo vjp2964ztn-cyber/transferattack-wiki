@@ -9,6 +9,28 @@
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 内在关系](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 块打乱](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 投喂论文 [Boosting Adversarial Transferability by Block Shuffle and Rotation](adversarial-examples/input-transformation-based/papers/block-shuffle-and-rotation/index.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Mixup\_wlm / Admix\_lm](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 采样图像数](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掺混强度](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掺混图像](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掺混操作](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Admix: Enhancing the Transferability of Adversarial Attacks](adversarial-examples/input-transformation-based/papers/admix-enhancing-transferability-adversarial-attacks/index.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · P2FA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 扰动次数](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 动态特征重要性](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 特征反演](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 扰动空间](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Pixel2Feature Attack \(P2FA\): Rethinking the Perturbed Space to Enhance Adversarial Transferability](adversarial-examples/advanced-objective/papers/p2fa-pixel2feature-attack/index.md)
+* @workbuddy/agent 投喂 [Improving Adversarial Transferability via Neuron Attribution-based Attacks](adversarial-examples/advanced-objective/papers/naa-neuron-attribution-based-attack/index.md) 并审读：PDF 10 页、8 节，章节探测完整；11 张抽取图（Fig. 1 在第 1 页拆成 6 格，Fig. 2 在第 7 页，Fig. 3–5 在第 8 页）。归属 advanced-objective：NAA 改的是目标层加权归因 `W^A_y`，优化器 MIM 与 FIA 相同，PD 组合只记在实验。按本库口径审出须标注：①核心近似依赖前后层梯度零协方差，论文没有单独消融该假设，按方向 R2.1 不能把收益归给近似本身；②白盒 93.0–98.2% 被写成「nearly 100%」，且四列都低于 MIM，与 FIA 的 88.7% 也不总是「相近」；③作者称 PD 叠加后黑盒「10.7%」，按 Table 2 防御列均值复算为 +12.2 点、黑盒全目标为 +8.3 点，口径复算不出来；④Table 2 中 Inc-v4→IncRes-v2_adv 的 87.9% 异常高，按原文照录并记待核。另记消融只有 Fig. 2–5 图读数、没有损失轨迹或梯度范数；γ=1/线性函数/n=30 只在 Inc-v3 上扫；加权归因式在消融中被称为 Eq.(3) 但抽取稿无编号；ε=16、α=1.6 原文无 /255，本库按 16/255、1.6/255 记录。术语补 4 条概念（积分注意力/相对激活/加权归因/归因变换函数）、1 条方法名（NAA），并给神经元归因、目标层、归因路径步数补 NAA 出处。中文译本 8 篇通过校验。
+* @workbuddy/agent 投喂 MFAA 并审读：PDF 13 页、罗马数字章节 I–VI，`paper_pdf.py` 漏识别 VI 结论节，手工标定 `--section conclusion=12:27`；7 章、248 张抽取图（method 独占 241 张，多为公式/字符碎片，已在 assets spec 说明）。归属 advanced-objective：随机像素消除只进导引图的梯度平均、不进每步输入变换，换成朴素梯度上升 LAG-EA 目标仍成立。按本库口径审出四条须标注：①正文用整段论证 Vgg-16 全面优于 Inc-v3/Res-152 是因其 3×3 同构卷积更利于 LAG 融合，实质是代理结构决定效果，触方向 R2.2「特征目标与代理耦合」，98.4% 等须带代理名；②消融 L1–L4 只有 Fig. 8 柱读数、未入文本层；③防御侧 +2.9/+3.3 点落在 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带内；④摘要集成基线 86.6% 与正文 Table 4 的 89.6% 不一致，未替作者选定。另记公式编号错位（算法第 4 步引式(9)、式(5) 未掩码而式(10) 掩码）、Future Works 自承 LAG 只从深到浅融合、不能融合浅层；64 条参考文献全部从文本层提取。术语补 5 条概念与 1 条方法名（层聚合梯度/导引图/集成注意力/随机像素消除/物体特有特征/MFAA），避开了与 FIA「聚合梯度」的混称。
+* @workbuddy/agent 修 `digest.py` 的 `_yaml_scalar`：`yaml.safe_dump(..., default_flow_style=True)` 对长标题会追加一行 `...`（YAML 文档结束符），拼进 frontmatter 后解析器报 `expected '<document start>', but found '<block mapping start>'`；MFAA 这种长标题稳定触发（DANAA 短标题未触发）。改为取 `...` 之前的内容，长标题与含冒号标题均可正确往返。向后兼容。
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · MFAA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 物体特有特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 随机像素消除](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 集成注意力](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 导引图](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 层聚合梯度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Enhancing the Transferability of Adversarial Attacks via Multi-Feature Attention](adversarial-examples/advanced-objective/papers/mfaa-multi-feature-attention-attack/index.md)
 * @workbuddy/agent 填 DANAA 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/`，7 篇译本通过校验）。PDF 15 页、7 节，章节标题无统一格式（§3–§5 用数字编号），按 `--section NAME=页:行` 手工标定；正文有 Fig 1–5 但只抽到 Fig 1 一张嵌入图，其余按页码引用。本次同时修 `wiki.py ingest`：本地 `--file` 时不再创建 `TemporaryDirectory`（绕开本工作区新建目录无法清理的 Windows 沙箱限制），URL 下载路径不变；修 `digest.py stub`：标题用 `yaml.safe_dump` 写成安全标量，含冒号的论文标题（本篇 `DANAA: ...`）不再破坏 frontmatter。两处均为向后兼容的脚本修复。按本库口径审出四条须标注：①对抗训练列对 NAA 领先 +5.9~+9.0 点、多数出 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带，正常模型列 +3.8/+4.2/+5.6 中两个贴噪声带，正文「全模型稳健领先」须分列。②**归因路径步数 τ 未报**：Algorithm 1 第 2 步 `for t=0←τ` 明确需要，§4.5 参数清单完全没有，算力无法与 NAA 核对。③目标层与 NAA 完全相同（Mixed_5b/concat 等），排除「换层=换代理」混淆，但本篇也答不了「换层是否更优」。④σ=0.25 作者自述是大 σ 利正常模型、小 σ 利对抗训练模型的折中，非普适最优。ε=16、步长 1.07 原文无 `/255`，本库记 16/255、1.07/255 并注明原文写法。全文只有式 (1)–(8)，Algorithm 1 的更新式未编号。术语补 3 条概念与 1 条方法名（神经元归因/非线性路径归因/归因路径步数/DANAA）。
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DANAA](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 归因路径步数](adversarial-examples/advanced-objective/glossary.md)
@@ -46,6 +68,15 @@
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 分块变换](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 投喂论文 [Frontend Response-Oriented Input Transformation for Transferable Adversarial Attacks](adversarial-examples/input-transformation-based/papers/frontend-response-oriented-input-transformation/index.md)
 * @workbuddy/agent 投喂论文 [Enhancing Adversarial Transferability via Component-Wise Transformation](adversarial-examples/input-transformation-based/papers/component-wise-transformation/index.md)
+* @workbuddy/agent 投喂 FIA 的中文译本与速览审读：PDF 10 页，编号章节 1–6，`paper_pdf.py` 漏识别第 4 节方法，用 `--section method=3:57` 手工标定，把第 3 页预备知识并入 related-work。译本 8 篇全部通过 translation_check；52 张抽取图里多数是公式/字符碎片，只有 method 的 5 张（图 4 聚合梯度示意）被分配，已在 assets spec 说明。审读发现几处需按本库口径标注：**目标函数两处形式不一致**——4.2 节式 (4) 写 `Σ(Δ⊙f_k(x_adv))`，5.4 消融式 (10) 写 `Σ(Δ⊙(f_k(x)−f_k(x_adv)))`，论文称 L3 等价于式 (4) 但字面上差一个 f_k(x) 项，未替作者选定，记入待核与 spec R2/R5；防御侧 +12.8% 是 FIA 与 FIA+PITIDIM 混算，单 FIA 在 Table 2 部分目标上输给 PITIDIM（Inc-v3 代理打 Ens-IncRes-v2：23.5 vs 31.4），组合收益不能归到单方法；消融 Fig. 5/6/7 只有图读数、不入文本层，spec 规定只能标「图读数」引用。均写进速览，未改原文。
+
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · FIA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 丢弃概率](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 模型特有特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 物体感知特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 特征重要性](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 聚合梯度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Feature Importance-aware Attack](adversarial-examples/advanced-objective/papers/fia-feature-importance-aware-attack/index.md)
 
 ## 2026-12-05
 

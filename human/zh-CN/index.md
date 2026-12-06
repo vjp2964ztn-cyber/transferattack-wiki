@@ -15,6 +15,11 @@
 | Input transformation-based | [通过分块变换提升对抗迁移性（CWT）](adversarial-examples/input-transformation-based/component-wise-transformation/index.md) |
 | Input transformation-based | [面向前端响应的输入变换：用于可迁移对抗攻击（FRO）](adversarial-examples/input-transformation-based/frontend-response-oriented-input-transformation/index.md) |
 | Input transformation-based | [通过块打乱与旋转提升对抗迁移性（BSR）](adversarial-examples/input-transformation-based/block-shuffle-and-rotation/index.md) |
+| Input transformation-based | [Admix：提升对抗攻击的迁移性（Admix）](adversarial-examples/input-transformation-based/admix-enhancing-transferability-adversarial-attacks/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |
 | Advanced objective | [通过黑盒特征攻击提升对抗样本迁移性（BFA）](adversarial-examples/advanced-objective/black-box-feature-attacks/index.md) |
 | Advanced objective | [用双重对抗神经元归因实现可迁移攻击（DANAA）](adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/index.md) |
+| Advanced objective | [特征重要性感知攻击（FIA）](adversarial-examples/advanced-objective/fia-feature-importance-aware-attack/index.md) |
+| Advanced objective | [多特征注意力攻击（MFAA）](adversarial-examples/advanced-objective/mfaa-multi-feature-attention-attack/index.md) |
+| Advanced objective | [基于神经元归因的可迁移攻击（NAA）](adversarial-examples/advanced-objective/naa-neuron-attribution-based-attack/index.md) |
+| Advanced objective | [像素到特征攻击：重新审视扰动空间以提升对抗迁移性（P2FA）](adversarial-examples/advanced-objective/p2fa-pixel2feature-attack/index.md) |

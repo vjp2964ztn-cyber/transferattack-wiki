@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "pdf_sha256": "f6441f191f4ec7516f0f1c6d69284e5f182790f92c93d5b4c64f54cdeddc5c7c",
+  "section_requests": [
+    "abstract=1",
+    "introduction=1",
+    "related-work=2",
+    "method=3",
+    "experiment=5",
+    "conclusion=8",
+    "acknowledge=8",
+    "reference=9"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        7
+      ],
+      "end": [
+        1,
+        32
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        33
+      ],
+      "end": [
+        2,
+        65
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        66
+      ],
+      "end": [
+        3,
+        50
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        51
+      ],
+      "end": [
+        5,
+        30
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        31
+      ],
+      "end": [
+        8,
+        58
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        8,
+        70
+      ],
+      "end": [
+        8,
+        77
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        59
+      ],
+      "end": [
+        8,
+        69
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        10,
+        51
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-05.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-06.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-01.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-08-image-01.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-02.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-03.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-04.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T15:23:52+08:00
+  at: 2026-12-06T17:40:54+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -34,15 +34,33 @@ related:
 | 频谱自混合 | Self-Mix | 频谱混合、频谱扰动 | [Method §3.3 式(2)，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | 混合强度 | mixing strength | 动量系数（本文 μ 同符两义，decay factor 另指 MIM 的衰减） | [Method §3.3，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | 集成次数 | ensemble number | 变换次数（本文 N 指求权重矩阵时的变换副本数） | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
-| 目标层 | target layer | 攻击层 | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5) |
+| 目标层 | target layer | 攻击层 | [Experiment §4.1，PDF 第 5 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=5)；[Experiment §4.1，PDF 第 6 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=6) |
 | 白盒特征 | white-box feature | 源模型特征（太宽泛，本文指源模型敏感的那部分） | [Method §3.1 式(1)，PDF 第 3 页](papers/black-box-feature-attacks/paper.pdf#page=3) |
 | 黑盒特征 | black-box feature | 未知模型特征（无法直接观测，本文借白盒攻击间接定义） | [Method §3.1 式(2)，PDF 第 3 页](papers/black-box-feature-attacks/paper.pdf#page=3) |
 | 拟合图像 | fitted image | 对抗样本（拟合图像是用来估计梯度的中间产物，不是最终攻击样本） | [Method §3.2 式(4)，PDF 第 3 页](papers/black-box-feature-attacks/paper.pdf#page=3) |
 | 拟合梯度 | fitted gradient | 特征梯度（拟合梯度是多个拟合程度的梯度聚合，不是单张图的） | [Method §3.3 式(7)，PDF 第 4 页](papers/black-box-feature-attacks/paper.pdf#page=4) |
 | 损失因子 | loss factor | 损失值（损失因子是逐元素量 F，损失 L 由它按正负求和得到） | [Method §3.4 式(8)，PDF 第 5 页](papers/black-box-feature-attacks/paper.pdf#page=5) |
-| 神经元归因 | neuron attribution | 特征重要性（太宽泛，归因特指沿路径积分到单个神经元的贡献） | [Method §3.2 式(3)，PDF 第 5 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=5) |
+| 神经元归因 | neuron attribution | 特征重要性（太宽泛，归因特指沿路径积分到单个神经元的贡献） | [Method §3.2 式(3)，PDF 第 5 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=5)；[Method §3，PDF 第 3–4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=3) |
 | 非线性路径归因 | non-linear path-based attribution | 积分梯度（Integrated Gradients 是线性路径，本文路径带 sign 与高斯噪声） | [Method §3.2，PDF 第 5 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=5) |
-| 归因路径步数 | integrated step, τ | 迭代次数 T（T 是生成对抗样本的迭代数，τ 是归因路径的积分步数，本文未报） | [Algorithm 1 第 2 步，PDF 第 6 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=6) |
+| 归因路径步数 | integrated step, τ / n | 迭代次数 T（T 是攻击迭代数；DANAA 记 τ，NAA 记 n） | [Algorithm 1 第 2 步，PDF 第 6 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=6)；[§4.3，PDF 第 8 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=8) |
+| 聚合梯度 | aggregate gradient / 聚合梯度 | 平均梯度（原文强调是对随机变换副本的梯度做聚合，不是普通平均） | [Method §4.1 式(3)，PDF 第 4 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=4) |
+| 特征重要性 | feature importance / 特征重要性 | — | [Method §4.1，PDF 第 4 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=4) |
+| 物体感知特征 | object-aware features / 物体感知特征 | 语义特征（两者相关但不等同，FIA 强调的是跨模型稳健的物体相关特征） | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
+| 模型特有特征 | model-specific features / 模型特有特征 | — | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
+| 丢弃概率 | drop probability (p_d) / 丢弃概率 | 变换概率（DIM 的变换概率是 0.7，与 FIA 的 p_d 不是同一参数） | [Experiment §5.1，PDF 第 5 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=5) |
+| 层聚合梯度 | layer-aggregation gradient (LAG) / 层聚合梯度 | —（与 FIA 的 aggregate gradient 不同：后者是变换副本的梯度均值，LAG 是跨层递归融合，两者不可互称） | [Method §III-B 式(5)，PDF 第 4 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=4) |
+| 导引图 | guidance map / 导引图 | 注意力图（attention map 是 Grad-CAM 式的可解释性输出，导引图是攻击的特征重要性估计，且保留梯度正负） | [Method §III-B，PDF 第 4 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=4) |
+| 集成注意力 | ensemble attention (EA) / 集成注意力 | —（作为攻击目标时写全称 EA；区别于 Grad-CAM 的可视化注意力，本文保留梯度正负号） | [Method §III-C 式(6)，PDF 第 4 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=4) |
+| 随机像素消除 | random pixel elimination / 随机像素消除 | 随机像素丢弃（FIA 中写 drop probability，本文写 pixel elimination，概率记为 p=0.2；行文按各自原文说法） | [Method §III-E 式(9)，PDF 第 5 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=5) |
+| 物体特有特征 | object-specific features / 物体特有特征 | 物体感知特征（FIA/SAFER 用 object-aware features，本文用 object-specific，含义相近，沿用各自原文说法） | [Method §III-B，PDF 第 4 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=4) |
+| 积分注意力 | Integrated Attention (IA) / 积分注意力 | Grad-CAM 注意力（IA 是路径积分梯度均值，用作攻击权重） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
+| 相对激活 | relative activation (Δy_j) / 相对激活 | 绝对激活（未减去黑图基线激活） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
+| 加权归因 | weighted attribution (W^A_y) / 加权归因 | attribution sum（未含 γ 与变换函数） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
+| 归因变换函数 | attribution transformation function (f_p, f_n) / 归因变换函数 | 输入变换函数（f_p/f_n 作用于归因值，不是图像变换） | [Method §3，PDF 第 4 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=4) |
+| 扰动空间 | perturbed space / perturbation space | 像素空间（本文特指被直接优化的对象所在空间，P2FA 把它从像素换成特征） | [Method §3.3，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
+| 特征反演 | feature inversion | 图像重建（本文用 guided feature inversion 把扰动后的特征映射回像素，不是通用重建） | [Method §3.3，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
+| 动态特征重要性 | dynamic feature importance (W_t) | 固定特征重要性（现有特征级攻击一次估计后固定，P2FA 每步重算） | [Method §3.3 式(15)，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
+| 扰动次数 | number of perturbations (T) | 迭代次数（P2FA 的 T 指特征被扰动的次数，每次含一次特征反演，不同于基线的像素迭代 T） | [Algorithm 1，PDF 第 5 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=5)；[§4.3，PDF 第 8 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -51,5 +69,9 @@ related:
 | SAFER | Semantic and Abstract FEatures disRuption (SAFER) | 首次出现写全称，后文只写 SAFER，不写「SAFER 攻击」 | [Method §3.5，PDF 第 4 页](papers/disrupting-semantic-and-abstract-features/paper.pdf#page=4) |
 | BFA | Black-box Feature Attack | 首次出现写全称，后文只写 BFA；不要写成「黑盒特征攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/black-box-feature-attacks/paper.pdf#page=1) |
 | DANAA | Double Adversarial Neuron Attribution | 首次出现写全称；DANAA-PD 指叠加 DIM+PIM 的版本，不写成 DANAA 组合 | [Abstract，PDF 第 1 页](papers/danaa-double-adversarial-neuron-attribution/paper.pdf#page=1) |
+| FIA | Feature Importance-aware Attack (FIA) | 特征重要性感知攻击；首次出现写全称，不写「FIA 攻击」；SAFER 沿用其权重矩阵估法 | [Method §4，PDF 第 3 页](papers/fia-feature-importance-aware-attack/paper.pdf#page=3) |
+| MFAA | Multi-Feature Attention Attack (MFAA) | 多特征注意力攻击；首次出现写全称，不写「MFAA 攻击」；MFAA+PD 指叠加 PIM+DIM，写全配置时不省略 PD | [Method §III-E，PDF 第 5 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=5) |
+| NAA | Neuron Attribution-based Attack (NAA) | 基于神经元归因的攻击；首次出现写全称，后文只写 NAA；NAA-PD 指叠加 PIM+DIM 的版本 | [Abstract，PDF 第 1 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=1) |
+| P2FA | Pixel2Feature Attack (P2FA) | 首次出现写全称，后文只写 P2FA；PIDI-P2FA 指叠加 PIM+DIM 的版本，BSR-/SIA- 指叠加 BSR/SIA；不写「P2FA 攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=1) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
