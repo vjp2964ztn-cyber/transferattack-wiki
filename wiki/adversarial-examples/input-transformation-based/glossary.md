@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T14:28:52+08:00
+  at: 2026-12-06T18:27:10+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -45,6 +45,10 @@ related:
 | 相干透视形变 | coherent perspective deformation / 相干透视形变 | 随机角点扰动（PIA 是独立扰动四个角点；这里四角由同一组倾角/轴角/焦距导出，才叫 coherent） | [§3.4.2 式 (16)-(21)，PDF 第 8-9 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=8) |
 | 前端响应关系差距 | frontend response relation gap, Gap / 前端响应关系差距 | 前端差异（太笼统，且 Gap 是关系矩阵逐元素的平均绝对差，不是特征距离） | [§3.6 式 (34)，PDF 第 11 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=11)；值越低表示 CNN 与 ViT 前端的响应关系越一致 |
 | 变换诱导响应差异矩阵 | transformation-induced frontend response dissimilarity matrix, T-FRDM / 变换诱导响应差异矩阵 | 响应相似度矩阵（原文是差异 dissimilarity，且元素是归一化耦合响应距离，方向反了会读错） | [§3.6 式 (29)-(33)，PDF 第 10 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=10) |
+| 掺混操作 | admix operation | 混合操作（admix 特指主从式、小比例掺入且不混标签；mixup 才是等权插值混标签） | [Method §3.2 式(2)，PDF 第 4 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
+| 掺混图像 | admixed image | 混合图像（原文 mixed image 指 mixup 的产物，admixed image 专指 admix 产物，Figure 1 两者分开标注） | [Method §3.2 式(2) 与 Figure 1，PDF 第 4 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
+| 掺混强度 | admixed strength, η | 混合系数 λ（λ 是 mixup 的等权插值系数，η 是 admix 中从图相对主图的比例，η′/γ） | [§4.6 与 Figure 3，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
+| 采样图像数 | number of sampled images, m2 | 副本数 m（m 是 SIM 的尺度副本数；m2 是 Admix 从其他类别采样的图像数，m1 才是掺混副本数） | [§3.2 式(3)、§4.6 图 2，PDF 第 4、7 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
 
 ## 方法名与缩写
 
@@ -62,10 +66,11 @@ related:
 | CWT | Component-Wise Transformation (CWT) | 分块变换攻击；首次出现写全称，不要写成「组件变换」——原文 component-wise 指图像的块，不是模型组件 | [Abstract，PDF 第 1 页](papers/component-wise-transformation/paper.pdf#page=1) |
 | US-MM | US-MM | 原文只给缩写、未给展开式；不要自己拼全称。作为基线之一与 Admix 同属 mixed image-based | [Related Work §2.1，PDF 第 2 页](papers/component-wise-transformation/paper.pdf#page=2) |
 | MaskBlock | MaskBlock | 块级掩码基线；与 CWT 同为分块类，但用遮挡而非插值，是「丢信息」那一侧的对照 | [§4.1，PDF 第 5 页](papers/component-wise-transformation/paper.pdf#page=5) |
-| Admix | Admix | 混合图像类基线；不要写成「混合攻击」——它靠混入其它图的特征扩大输入多样性 | [Related Work §2.1，PDF 第 2 页](papers/component-wise-transformation/paper.pdf#page=2) |
+| Admix | Admix | 掺混攻击；首次出现写方法来源（Wang 等，ICCV 2021），不要写成「混合攻击」或「混合图像攻击」——mixup 才是那类。Admix-TI-DIM 指叠加 TIM+DIM 的版本，写全配置时不省略 TI-DIM | [Abstract，PDF 第 1 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=1)；[Related Work §2.1，PDF 第 2 页](papers/component-wise-transformation/paper.pdf#page=2) |
 | FRO | Frontend Response-Oriented input transformation (FRO) | 首次出现写全称；不要写成「块拉伸-收缩攻击」——那是 v1 标题的方法名，v2 已加 Projection Operator 并改以前端响应框架命名 | [Abstract，PDF 第 1 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=1)；v1 标题见 P-0005 |
 | T-FRDM | transformation-induced frontend response dissimilarity matrix (T-FRDM) | 首次出现写全称；不要写成「特征相似度矩阵」 | [§3.6 式 (30)，PDF 第 10 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=10) |
 | Local Scaling Operator | Local Scaling Operator (LS) | 缩写 LS；原文是 Scaling 不是 Scale，不要写成 Local Scale Operator | [§3.4.1，PDF 第 7 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=7) |
 | Projection Operator | Projection Operator (Proj) | 缩写 Proj；与 PIA 的透视变换都是射影类，但参数化不同（共享倾角/轴角/焦距 vs 独立扰动四角），不要混写 | [§3.4.2，PDF 第 8 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=8) |
+| Mixup_wlm / Admix_lm | Mixup without label mixing / Admix with label mixing | §4.7 判别实验的两个变体：Mixup_wlm 是不混标签的 mixup，Admix_lm 是混标签的 admix；下标 wlm/lm 不能丢，否则与标准 Mixup/Admix 混淆 | [§4.7 与 Figure 4，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

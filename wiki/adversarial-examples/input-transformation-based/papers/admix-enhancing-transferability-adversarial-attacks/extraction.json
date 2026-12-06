@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "pdf_sha256": "676268ab5f56216cff313c16714aca688410fcb8baea23578a7b9591da7d08ea",
+  "section_requests": [
+    "abstract=1:7",
+    "introduction=1:37",
+    "related-work=2:25",
+    "method=3:12",
+    "experiment=4:71",
+    "conclusion=8:149",
+    "acknowledge=8:167",
+    "reference=9:1"
+  ],
+  "figure_requests": [
+    "fig1-mixup-admix=method,4,306,75,560,266",
+    "fig2-num-sampled=experiment,8,48,72,296,272",
+    "fig3-admix-strength=experiment,8,300,72,550,272",
+    "fig4-mixup-variants=experiment,8,48,268,296,446",
+    "fig5-cutmix=experiment,8,300,268,552,446"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        7
+      ],
+      "end": [
+        1,
+        36
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        37
+      ],
+      "end": [
+        2,
+        24
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        25
+      ],
+      "end": [
+        3,
+        11
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        12
+      ],
+      "end": [
+        4,
+        70
+      ]
+    },
+    "experiment": {
+      "start": [
+        4,
+        71
+      ],
+      "end": [
+        8,
+        148
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        8,
+        167
+      ],
+      "end": [
+        8,
+        170
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        149
+      ],
+      "end": [
+        8,
+        166
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        10,
+        70
+      ]
+    }
+  },
+  "assets": {
+    "fig1-mixup-admix.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        306.0,
+        75.0,
+        560.0,
+        266.0
+      ]
+    },
+    "fig2-num-sampled.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        48.0,
+        72.0,
+        296.0,
+        272.0
+      ]
+    },
+    "fig3-admix-strength.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        300.0,
+        72.0,
+        550.0,
+        272.0
+      ]
+    },
+    "fig4-mixup-variants.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        48.0,
+        268.0,
+        296.0,
+        446.0
+      ]
+    },
+    "fig5-cutmix.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        300.0,
+        268.0,
+        552.0,
+        446.0
+      ]
+    }
+  }
+}

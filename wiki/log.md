@@ -4,6 +4,12 @@
 
 ## 2026-12-06
 
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Mixup\_wlm / Admix\_lm](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 采样图像数](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掺混强度](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掺混图像](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掺混操作](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Admix: Enhancing the Transferability of Adversarial Attacks](adversarial-examples/input-transformation-based/papers/admix-enhancing-transferability-adversarial-attacks/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · P2FA](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 扰动次数](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 动态特征重要性](adversarial-examples/advanced-objective/glossary.md)
