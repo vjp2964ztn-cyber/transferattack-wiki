@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-03T21:05:17+08:00
+  at: 2026-12-07T21:36:03+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -51,6 +51,15 @@ related:
 | 对抗训练模型 | adversarially trained models | 具体使用集成对抗训练时补充训练设定 | [NI-FGSM §4.4，PDF 第 7 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=7) |
 | 在相同迭代次数下 | with the same number of iterations | 比较迭代次数时使用，只有计算预算也对齐时才可写 under the same computational budget | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
 | 用更少迭代达到相同攻击成功率 | achieve the same attack success rate with fewer iterations | 指匹配成功率后的迭代数比较 | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
+| 对抗训练 | adversarial training | 本文目标 J̃ = αJ(θ,x,y) + (1−α)J(θ, x+ε sign(∇ₓJ))，全部实验取 α=0.5；与 L1 权重衰减对照 | [FGSM §6，PDF 第 4 页](papers/explaining-and-harnessing-adversarial-examples/paper.pdf#page=4) |
+| 线性解释 | linear explanation | 用 wᵀx̃ = wᵀx + wᵀη 说明高维下微小扰动可累积成大的激活变化；不要写成“非线性假设” | [FGSM §3，PDF 第 2 页](papers/explaining-and-harnessing-adversarial-examples/paper.pdf#page=2) |
+| 模型容量 | model capacity | 讨论 RBF 与线性单元的分工时用，原文写 capacity to learn to resist adversarial examples | [FGSM §7，PDF 第 6 页](papers/explaining-and-harnessing-adversarial-examples/paper.pdf#page=6) |
+| 威胁模型 | threat model | 本文用它区分白盒与黑盒两档；白盒说的是权限，不是模型角色，别与代理模型混用 | [BIM §1，PDF 第 1 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=1) |
+| 破坏率 | destruction rate | 本文按 top-1 与 top-5 分别报告，不能笼统写误分类率 | [BIM §3.1，PDF 第 6 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=6) |
+| 裁剪 | clipping | 把每步结果投影回 ε 球，原文记作 Clip_{X,ε}；不要写成“截断” | [BIM §2.2，PDF 第 3 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=3) |
+| 最小置信类 | least-likely class | 指模型给出概率最低的类，不是真实标签的对立面；方法名写 iterative least-likely class method | [BIM §2.3，PDF 第 3 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=3) |
+| 平均情形与预筛情形 | average case / prefiltered case | 两种抽样口径；prefiltered 要求数字形态下 top-1 与 top-5 全错且置信度 ≥0.8 | [BIM §3.2，PDF 第 6 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=6) |
+| 物理世界中的对抗样本 | adversarial examples in the physical world | 指经打印、拍照、再分类后仍有效的样本；不要写成“真实场景攻击”，后者还含 query-based | [BIM §1，PDF 第 2 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=2) |
 
 ## 方法名与缩写
 
