@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-07T15:06:54+08:00
+  at: 2026-12-07T15:26:40+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -25,7 +25,7 @@ related:
 | 输入变换 | input transformation | "数据增强"（增强指训练期做法，这里是优化期做法） | — |
 | 变换分布 | transformation distribution | — | — |
 | 变换次数 | number of transformations | "采样数" | — |
-| 局部不变性 | local invariance | 平移不变性（SIA、TIM 的 translation invariance 指模型对整图平移的鲁棒；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
+| 局部不变性 | local invariance | 平移不变性（TIM 的 translation invariance 指模型对整图平移的鲁棒；SIA 的 invariant 是结构不变，指各块锚点的相对关系不被块级变换破坏，也不是平移；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | 共识区域 | consensus region / 共识区域 | 关键目标区域（笼统，未说明是跨架构共识） | [Method §3.1，PDF 第 4-5 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=4) |
 | 高频区域 | high-frequency region / 高频区域 | — | [Method §3.2，PDF 第 5 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=5) |
 | 输入侧扰动编码 | input-side perturbation encoding / 输入侧扰动编码 | — | [Method §3.3，PDF 第 6 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=6) |
@@ -61,13 +61,17 @@ related:
 | 变换算子 | input transformation operator / 变换算子 | 变换组合（op1∘op2 是函数复合，不是把两种变换并列使用） | [§3.3 式 (5)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
 | 算子采样 | operator sampling / 算子采样 | 算子搜索（这里是按阶分层随机采样，不是搜索） | [§3.3 式 (6)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
 | 扰动采样 | perturbation sampling / 扰动采样 | 噪声注入（δ 是加在输入前的有界扰动，不是噪声注入攻击） | [§3.4 式 (7)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
+| 图像结构 | structure of image / 图像结构 | 语义结构 | [Definition 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；原文把它限定为各块锚点之间的相对关系，不是任意语义关系 |
+| 锚点 | anchor point / 锚点 | 中心点 | [Definition 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；特指图像块的中心，写「中心点」会被读成图像中心 |
+| 分块数 | splitting number, s / 分块数 | 块数 | [§4.1，PDF 第 5 页](papers/structure-invariant-transformation/paper.pdf#page=5)；s 是每边的分割数，实际块数是 s×s，s=3 时是 9 块，写成「块数」会把 3 读成总块数 |
+| 变换图集合 | set of transformed images, X / 变换图集合 | 变换集 | [Algorithm 1 第 3 行，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；X 是 N 张 SIT 图的集合，用于求平均梯度，「变换集」易读成变换种类的集合 |
 
 ## 方法名与缩写
 
 | 缩写 | 全称 | 备注 | 出处 |
 |---|---|---|---|
 | SID | Spatial Invariance Diversity (SID) | 不写「多位置攻击」——那只说位置，漏了多尺度与融合 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| SIA | Structure Invariant Attack (SIA) | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| SIA | Structure Invariant Attack (SIA) | 首次出现写全称。配置必须带 s 与 N——算力是 T×N=10×20=200，与 SSA、BSR 同量级，不写 N 就会被当成 10 次反传的方法去和 DIM 比。不要写成「结构不变性攻击」——invariant 修饰的是变换对图像结构的保持，不是模型对某变换不变 | [§3.2 与 Algorithm 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；库内 SID、LI-Boost 均以它为 N=20 的基线 |
 | SSA | 本文未展开，引 [19] 的标题为 Frequency domain model augmentation | 原文没给展开式，不要自己拼一个 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | BSR | Block Shuffle and Rotation (BSR) | 首次出现写全称；不要写成「块打乱攻击」——漏了 rotation，shuffle 是打乱重拼、rotation 是逐块旋转，两者缺一不可 | [原文](papers/block-shuffle-and-rotation/index.md)；库内 CWT、FRO 均以它为最强基线 |
 | LI-Boost | Local Invariance Boosting approach（LI-Boost） | 它不改更新规则，是插件；写「在 X 之上加 LI-Boost」，不写「局部不变性攻击」 | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
@@ -88,5 +92,6 @@ related:
 | M-DI2-FGSM | Momentum Diverse Inputs Iterative Fast Gradient Sign Method (M-DI2-FGSM) | DI2-FGSM 叠加动量项；μ=0 退化为 DI2-FGSM，p=0 退化为 MI-FGSM，写全配置时不省略这两个退化条件 | [§3.3 式 (7)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
 | OPS | Operator-Perturbation-based Stochastic optimization (OPS) | 首次出现写全称。必须带配置写成 OPS(T,N_p,N_e)——算力是 T·(N_p·N_e+1)，不写配置就没法比；OPS_img / OPS_pc 分别指图像版与点云版，只差基本算子集 P_b | [§3.5 与 Algorithm 1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
 | 3DTAB | 3D Transfer Attack Benchmark (3DTAB) | 作者自建的点云迁移攻击基准；正文只说「我们构建了」，未给公开链接，引用时不要写成「已有基准」 | [§4.1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
+| SIT | Structure Invariant Transformation (SIT) | 首次出现写全称；不要写成「结构不变攻击」——SIT 是变换，SIA 是用 SIT 的攻击，两者不可互换 | [§3.2，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

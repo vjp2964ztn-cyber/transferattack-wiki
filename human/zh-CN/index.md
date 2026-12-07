@@ -18,6 +18,7 @@
 | Input transformation-based | [Admix：提升对抗攻击的迁移性（Admix）](adversarial-examples/input-transformation-based/admix-enhancing-transferability-adversarial-attacks/index.md) |
 | Input transformation-based | [用输入多样性提升对抗样本的迁移性（DIM / DI2-FGSM）](adversarial-examples/input-transformation-based/improving-transferability-of-adversarial-examples-with-input-diversity/index.md) |
 | Input transformation-based | [通过假设空间中的增广提升对抗迁移性（OPS）](adversarial-examples/input-transformation-based/augmentation-in-hypothesis-space/index.md) |
+| Input transformation-based | [结构不变变换：提升对抗迁移性（SIA / SIT）](adversarial-examples/input-transformation-based/structure-invariant-transformation/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |
 | Advanced objective | [通过黑盒特征攻击提升对抗样本迁移性（BFA）](adversarial-examples/advanced-objective/black-box-feature-attacks/index.md) |
 | Advanced objective | [用双重对抗神经元归因实现可迁移攻击（DANAA）](adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/index.md) |
