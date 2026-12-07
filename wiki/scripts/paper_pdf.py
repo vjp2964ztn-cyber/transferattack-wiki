@@ -185,7 +185,13 @@ def pdf_lines(reader: PdfReader) -> list[tuple[int, int, str]]:
     ]
 
 
-def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extraction:
+def extract_paper(path: Path, sections: list[str], figures: list[str], min_image_area: int = 0) -> Extraction:
+    """抽取章节与图表。min_image_area 大于 0 时跳过像素面积更小的嵌入图像。
+
+    少数 PDF 会把一张大位图切成上千条窄条嵌入（TIM 的图 3 被切成 2708 个
+    50×N 碎片），逐张归档只会得到一堆读不出内容的碎块。该参数按篇生效：
+    不传时为 0，行为与既有归档完全一致，历史清单不会因这次改动而失配。
+    """
     relax_stream_limits()
     try:
         with path.open("rb") as stream:
@@ -200,6 +206,8 @@ def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extrac
             for number, page in enumerate(reader.pages, 1):
                 owners = [name for name, span in spans.items() if span["start"][0] <= number <= span["end"][0]]
                 for index, image in enumerate(page.images, 1):
+                    if min_image_area and image.image.width * image.image.height < min_image_area:
+                        continue
                     name = f"page-{number:02d}-image-{index:02d}.png"
                     if name in images:
                         raise ValueError(f"图表文件名重复：{name}")
@@ -213,10 +221,12 @@ def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extrac
         "version": 1, "pdf_sha256": digest.hexdigest(), "section_requests": sections,
         "figure_requests": figures, "sections": spans, "assets": metadata,
     }
+    if min_image_area:
+        manifest["min_image_area"] = min_image_area
     return Extraction(manifest, chapters, images)
 
 
-def extraction_requests(path: Path) -> tuple[list[str], list[str]]:
+def extraction_requests(path: Path) -> tuple[list[str], list[str], int]:
     manifest = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(manifest, dict) or manifest.get("version") != 1:
         raise ValueError("提取清单的版本无效")
@@ -226,7 +236,10 @@ def extraction_requests(path: Path) -> tuple[list[str], list[str]]:
         if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
             raise ValueError(f"提取清单的 {key} 必须为字符串列表")
         result.append(values)
-    return result[0], result[1]
+    area = manifest.get("min_image_area", 0)
+    if not isinstance(area, int) or isinstance(area, bool) or area < 0:
+        raise ValueError("提取清单的 min_image_area 必须为非负整数")
+    return result[0], result[1], area
 
 
 def main() -> int:

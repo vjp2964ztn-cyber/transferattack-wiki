@@ -333,7 +333,7 @@ def ingest_paper(args, bundle, catalog, folder, meta, checks, pages):
                 download_pdf(args.url, original)
             except ValueError as exc:
                 raise ValueError("URL 返回的内容不是 PDF。请提供 PDF 直链或使用 --file。") from exc
-        extraction = extract_paper(original, args.section or [], args.figure or [])
+        extraction = extract_paper(original, args.section or [], args.figure or [], getattr(args, "min_image_area", 0) or 0)
         chapters = extraction.manifest["sections"]
         folder.mkdir()
         try:
@@ -484,8 +484,15 @@ def refresh_extraction(args, bundle: Path, catalog: dict) -> int:
     pages = {path.stem: read_document(path) for path in folder.glob("*.md") if path.stem in PAPER_SECTIONS}
     if not pages:
         raise ValueError("论文目录缺少章节页")
-    previous_sections, previous_figures = extraction_requests(manifest) if manifest.exists() else (list(pages), [])
-    extraction = extract_paper(folder / PAPER_PDF, args.section or previous_sections, args.figure or previous_figures)
+    previous_sections, previous_figures, previous_area = (
+        extraction_requests(manifest) if manifest.exists() else (list(pages), [], 0)
+    )
+    extraction = extract_paper(
+        folder / PAPER_PDF,
+        args.section or previous_sections,
+        args.figure or previous_figures,
+        getattr(args, "min_image_area", 0) or previous_area,
+    )
     if set(pages) != set(extraction.chapters):
         raise ValueError("重新提取须保留现有章节集合，请用 --section 对应现有文件")
     updates = {manifest: extraction.manifest_bytes()}
@@ -533,6 +540,9 @@ def extraction_arguments(parser):
                         help="选择章节与起始位置，可重复。投喂时省略会识别 PDF 中的标题。")
     parser.add_argument("--figure", action="append", metavar="NAME=SECTION,PAGE,L,T,R,B",
                         help="裁切完整图表，可重复。坐标为 PDF 点数，从页左上角计算。")
+    parser.add_argument("--min-image-area", type=int, default=0, metavar="N",
+                        help="跳过像素面积小于 N 的嵌入图像。用于被切成上千条窄条的大位图"
+                             "（碎片读不出内容，逐张归档只会污染 assets）。省略时为 0，行为与既有归档一致。")
 
 
 def main() -> int:
