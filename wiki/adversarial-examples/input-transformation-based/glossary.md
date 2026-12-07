@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T18:27:10+08:00
+  at: 2026-12-07T14:59:39+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -52,6 +52,10 @@ related:
 | 掺混图像 | admixed image | 混合图像（原文 mixed image 指 mixup 的产物，admixed image 专指 admix 产物，Figure 1 两者分开标注） | [Method §3.2 式(2) 与 Figure 1，PDF 第 4 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
 | 掺混强度 | admixed strength, η | 混合系数 λ（λ 是 mixup 的等权插值系数，η 是 admix 中从图相对主图的比例，η′/γ） | [§4.6 与 Figure 3，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
 | 采样图像数 | number of sampled images, m2 | 副本数 m（m 是 SIM 的尺度副本数；m2 是 Admix 从其他类别采样的图像数，m1 才是掺混副本数） | [§3.2 式(3)、§4.6 图 2，PDF 第 4、7 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
+| 输入多样性 | input diversity / 输入多样性 | 输入多样化（把方法名改成动词，与原文 DI2-FGSM 的叫法脱节） | [§3.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
+| 变换概率 | transformation probability p / 变换概率 | 变换比例（p 是「以多大概率施加变换」，不是变换幅度） | [§3.3 式 (6)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
+| 随机缩放与填充 | random resizing and padding / 随机缩放与填充 | 随机裁剪（DIM 先缩放到 [299,330) 再补零到 330，不裁掉内容，与裁剪是两回事） | [§3.3 与脚注 1，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
+| 难样本 | hard examples / 难样本 | 难例（训练侧的说法；本文的 hard example 特指变换后不再能骗过模型的样本，与对抗样本不是一回事） | [§1，PDF 第 2 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=2) |
 
 ## 方法名与缩写
 
@@ -75,5 +79,7 @@ related:
 | Local Scaling Operator | Local Scaling Operator (LS) | 缩写 LS；原文是 Scaling 不是 Scale，不要写成 Local Scale Operator | [§3.4.1，PDF 第 7 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=7) |
 | Projection Operator | Projection Operator (Proj) | 缩写 Proj；与 PIA 的透视变换都是射影类，但参数化不同（共享倾角/轴角/焦距 vs 独立扰动四角），不要混写 | [§3.4.2，PDF 第 8 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=8) |
 | Mixup_wlm / Admix_lm | Mixup without label mixing / Admix with label mixing | §4.7 判别实验的两个变体：Mixup_wlm 是不混标签的 mixup，Admix_lm 是混标签的 admix；下标 wlm/lm 不能丢，否则与标准 Mixup/Admix 混淆 | [§4.7 与 Figure 4，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
+| DI2-FGSM | Diverse Inputs Iterative Fast Gradient Sign Method (DI2-FGSM) | 本文提出的方法，是 DI 系列的源头；首次出现写全称。不要写成 DI-FGSM 之外的拼法，也不要只说「DIM」——DIM 常指整套攻击，DI2-FGSM 特指 I-FGSM 版本 | [§3.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
+| M-DI2-FGSM | Momentum Diverse Inputs Iterative Fast Gradient Sign Method (M-DI2-FGSM) | DI2-FGSM 叠加动量项；μ=0 退化为 DI2-FGSM，p=0 退化为 MI-FGSM，写全配置时不省略这两个退化条件 | [§3.3 式 (7)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

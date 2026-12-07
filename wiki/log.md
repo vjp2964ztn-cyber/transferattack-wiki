@@ -2,6 +2,17 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-07
+
+* @human:vjp2964ztn-cyber 投喂论文 [Improving Transferability of Adversarial Examples with Input Diversity](adversarial-examples/input-transformation-based/papers/improving-transferability-of-adversarial-examples-with-input-diversity/index.md)
+* @human:vjp2964ztn-cyber 填 DIM 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/improving-transferability-of-adversarial-examples-with-input-diversity/`，8 篇译本通过校验）。PDF 10 页、7 节，章节边界由 `paper_pdf.py` 自动识别（abstract 1:5、introduction 1:31、related-work 2:48、method 2:99、experiment 4:58、conclusion 8:70、reference 9:1），14 张抽取图（experiment 10 张，第 1 页 4 张未归属章节）。**DIM 是 BSR/CWT/Admix 共同引用的 DI 系列原始出处**，速览里把它与本方向后续工作按机制分开。归属 input-transformation-based：变换只作用在梯度估计点、不改更新规则与损失项，与 BSR/CWT 的区别是变换保内容（只改尺度与位置）。按本库口径审出须标注：①**预算完全对齐**——每次迭代只求一次梯度，BP≈18.75 与 I-FGSM/MI-FGSM 相同，是本方向少见的干净对照（不同于 BSR 的 BP=200 对 DIM 的 10）；②p 是手调超参，默认 0.5、NIPS 实验按图 4 改 0.4，部署时需要目标模型信息；③白盒有代价，集成设置下表 3 上半 DI2/M-DI2 的白盒成功率反而低于 I-FGSM/MI-FGSM，「白盒几乎不掉」只在单模型设置成立；④表 4 中 MI-FGSM=66.4 与 MI-FGSM*=64.2（图注称官方成绩）并存，「超 top-1 6.6 点」到底以哪一行为基准，原文没说清；⑤单次结果、未报种子数，5000 张把抽样区间压到约 ±1.4 点（比 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点更窄），但变换随机性自身的方差未量化；⑥ε=15 未写 /255，N=min(ε+4,1.25ε) 在 ε=15 时等于 18.75、非整数，取整方式未说明。术语补 4 条概念（输入多样性/变换概率/随机缩放与填充/难样本）与 2 条方法名（DI2-FGSM/M-DI2-FGSM）。
+* @human:vjp2964ztn-cyber 登记术语 [方向术语 · Input transformation-based · M-DI2-FGSM](adversarial-examples/input-transformation-based/glossary.md)
+* @human:vjp2964ztn-cyber 登记术语 [方向术语 · Input transformation-based · DI2-FGSM](adversarial-examples/input-transformation-based/glossary.md)
+* @human:vjp2964ztn-cyber 登记术语 [方向术语 · Input transformation-based · 难样本](adversarial-examples/input-transformation-based/glossary.md)
+* @human:vjp2964ztn-cyber 登记术语 [方向术语 · Input transformation-based · 随机缩放与填充](adversarial-examples/input-transformation-based/glossary.md)
+* @human:vjp2964ztn-cyber 登记术语 [方向术语 · Input transformation-based · 变换概率](adversarial-examples/input-transformation-based/glossary.md)
+* @human:vjp2964ztn-cyber 登记术语 [方向术语 · Input transformation-based · 输入多样性](adversarial-examples/input-transformation-based/glossary.md)
+
 ## 2026-12-06
 
 * @workbuddy/agent 填 BSR 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/block-shuffle-and-rotation/`，8 篇译本通过校验）。PDF 14 页、8 节，章节由 `paper_pdf.py` 全部自动识别，75 张图表归档。**BSR 是库内 CWT、FRO 两篇共同的最强基线，本篇是它的原始出处**，速览末节专门记了这三篇的关系。按本库口径审出四条须标注：①算力高于全部基线且论文未折算——§4.1 的 "For fairness" 仅指共用同一 MI-FGSM 框架，按 `BP = T×N` 算 BSR（N=20）=200、PAM≈120、SIM/Admix=50、DIM/TIM=10，「比 Admix 高 6.5 点」含约 4 倍算力差。②增益本身扎实：Inc-v3 代理对三个标准模型 +14/+13.6/+16.7 点、Res-101 代理对三个对抗训练模型 +27.5/+28.4/+23.4 点，远超 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带。③注意力热图一致性是动机不是机制：只有 Grad-CAM 定性展示（Fig 1–2），没有热图一致性与迁移率的量化对照。④NRP 防御上只 +0.4 点，正文「揭示现有防御低效」在该列不成立。另记 [P-0007](adversarial-examples/thoughts/problems/P-0007-bsr-internal-inconsistencies.md)：原文四处内部不一致（§4.1 `IncRes-v3` vs 表列 `IncRes-v2`、Table 4 图注点名 SSA 而表体无 SSA、附录 `BSR-SI-DI-TIM` vs 表 `BSR-SI-TI-DIM`、Table 2/5–7 图注说七模型而表体六列），均未改原文。术语补 3 条概念（块打乱/内在关系/注意力热图一致性），并把 BSR 方法名条目的出处从 SID 论文改指本篇原文。另修 `digest.py _yaml_scalar`：改用显式转义的双引号串，此前的 `yaml.safe_dump` 对长标题会折行并追加 `...`，导致 BSR 这种长标题直接破坏 frontmatter（DANAA 因标题短未暴露）。
