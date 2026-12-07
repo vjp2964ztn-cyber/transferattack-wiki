@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-07T14:59:39+08:00
+  at: 2026-12-07T15:06:54+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -56,6 +56,11 @@ related:
 | 变换概率 | transformation probability p / 变换概率 | 变换比例（p 是「以多大概率施加变换」，不是变换幅度） | [§3.3 式 (6)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
 | 随机缩放与填充 | random resizing and padding / 随机缩放与填充 | 随机裁剪（DIM 先缩放到 [299,330) 再补零到 330，不裁掉内容，与裁剪是两回事） | [§3.3 与脚注 1，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
 | 难样本 | hard examples / 难样本 | 难例（训练侧的说法；本文的 hard example 特指变换后不再能骗过模型的样本，与对抗样本不是一回事） | [§1，PDF 第 2 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=2) |
+| 假设空间 | hypothesis space / 假设空间 | 模型空间（H 的元素是函数 h:x→z，不是权重的空间） | [§3.2，PDF 第 3 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=3) |
+| 模型增广 | model augmentation / 模型增广 | 模型扩增（原文是采样代理的邻居，不是把模型数量扩增） | [§3.1 与 §3.3，PDF 第 3–4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=3) |
+| 变换算子 | input transformation operator / 变换算子 | 变换组合（op1∘op2 是函数复合，不是把两种变换并列使用） | [§3.3 式 (5)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
+| 算子采样 | operator sampling / 算子采样 | 算子搜索（这里是按阶分层随机采样，不是搜索） | [§3.3 式 (6)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
+| 扰动采样 | perturbation sampling / 扰动采样 | 噪声注入（δ 是加在输入前的有界扰动，不是噪声注入攻击） | [§3.4 式 (7)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
 
 ## 方法名与缩写
 
@@ -81,5 +86,7 @@ related:
 | Mixup_wlm / Admix_lm | Mixup without label mixing / Admix with label mixing | §4.7 判别实验的两个变体：Mixup_wlm 是不混标签的 mixup，Admix_lm 是混标签的 admix；下标 wlm/lm 不能丢，否则与标准 Mixup/Admix 混淆 | [§4.7 与 Figure 4，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
 | DI2-FGSM | Diverse Inputs Iterative Fast Gradient Sign Method (DI2-FGSM) | 本文提出的方法，是 DI 系列的源头；首次出现写全称。不要写成 DI-FGSM 之外的拼法，也不要只说「DIM」——DIM 常指整套攻击，DI2-FGSM 特指 I-FGSM 版本 | [§3.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
 | M-DI2-FGSM | Momentum Diverse Inputs Iterative Fast Gradient Sign Method (M-DI2-FGSM) | DI2-FGSM 叠加动量项；μ=0 退化为 DI2-FGSM，p=0 退化为 MI-FGSM，写全配置时不省略这两个退化条件 | [§3.3 式 (7)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
+| OPS | Operator-Perturbation-based Stochastic optimization (OPS) | 首次出现写全称。必须带配置写成 OPS(T,N_p,N_e)——算力是 T·(N_p·N_e+1)，不写配置就没法比；OPS_img / OPS_pc 分别指图像版与点云版，只差基本算子集 P_b | [§3.5 与 Algorithm 1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
+| 3DTAB | 3D Transfer Attack Benchmark (3DTAB) | 作者自建的点云迁移攻击基准；正文只说「我们构建了」，未给公开链接，引用时不要写成「已有基准」 | [§4.1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

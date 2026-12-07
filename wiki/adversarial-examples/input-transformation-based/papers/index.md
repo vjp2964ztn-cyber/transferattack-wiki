@@ -7,6 +7,7 @@
 ## 目录
 
 * [Admix: Enhancing the Transferability of Adversarial Attacks](admix-enhancing-transferability-adversarial-attacks/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Boosting Adversarial Transferability through Augmentation in Hypothesis Space](augmentation-in-hypothesis-space/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Boosting Adversarial Transferability by Block Shuffle and Rotation](block-shuffle-and-rotation/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Boosting the Local Invariance for Better Adversarial Transferability](boosting-the-local-invariance-for-better-adversarial-transferability/index.md) - IEEE TIFS 论文。提出 LI-Boost，在优化循环内对扰动的平移邻域取最小值，提升扰动的局部不变性以增强迁移性；作为通用插件可叠加到梯度、输入变换、模型相关、目标函数与集成五类攻击。
 * [Enhancing Adversarial Transferability via Component-Wise Transformation](component-wise-transformation/index.md) - Abstract 的 PDF 定位与阅读记录。
