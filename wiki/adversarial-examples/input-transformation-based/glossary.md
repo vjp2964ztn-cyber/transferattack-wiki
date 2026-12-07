@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-07T15:26:40+08:00
+  at: 2026-12-07T16:15:24+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -65,6 +65,12 @@ related:
 | 锚点 | anchor point / 锚点 | 中心点 | [Definition 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；特指图像块的中心，写「中心点」会被读成图像中心 |
 | 分块数 | splitting number, s / 分块数 | 块数 | [§4.1，PDF 第 5 页](papers/structure-invariant-transformation/paper.pdf#page=5)；s 是每边的分割数，实际块数是 s×s，s=3 时是 9 块，写成「块数」会把 3 读成总块数 |
 | 变换图集合 | set of transformed images, X / 变换图集合 | 变换集 | [Algorithm 1 第 3 行，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；X 是 N 张 SIT 图的集合，用于求平均梯度，「变换集」易读成变换种类的集合 |
+| 谱显著图 | spectrum saliency map, S_φ / 谱显著图 | 频域注意力图 | [式 (4)，PDF 第 6 页](papers/frequency-domain-model-augmentation/paper.pdf#page=6)；它是损失对频谱的梯度 ∂J/∂D(x)，用来区分模型，不是注意力可视化 |
+| 谱变换 | spectrum transformation, T(·) / 谱变换 | 频域扰动 | [式 (5)(6)，PDF 第 7 页](papers/frequency-domain-model-augmentation/paper.pdf#page=7)；T 是「频域加性噪声 ξ + 逐元素乘性增益 M」的复合，用来造代理邻居，不是给图像加攻击扰动 |
+| 平移不变性 | translation invariance / 平移不变性 | 平移鲁棒 | [§3.2.1，PDF 第 4 页](papers/translation-invariant-attack/paper.pdf#page=4)；指 CNN 在 k≤10 小位移内近似成立的模型性质，是 TIM 把多平移压成一次梯度的依据，不是攻击自身的性质 |
+| 平移集 | set of translated images / 平移集 | 平移副本 | [式 (7)，PDF 第 4 页](papers/translation-invariant-attack/paper.pdf#page=4)；T_ij 沿两维各移 i,j 像素、i,j∈{−k..k}，共 (2k+1)² 张；「副本」易与 SIM 的尺度副本混淆 |
+| 最大平移量 | maximal number of pixels to shift, k / 最大平移量 | 核长 | [§3.2 与 §3.2.2，PDF 第 4–5 页](papers/translation-invariant-attack/paper.pdf#page=4)；k 是单维像素位移上限，核长是 2k+1。文中核长取 15×15 即 k=7，混写会把 15 当成 k |
+| 核卷积 | convolving the gradient with a kernel / 核卷积 | 梯度平滑 | [式 (12)(13)，PDF 第 5 页](papers/translation-invariant-attack/paper.pdf#page=5)；卷积是式 (8) 近似后的实现方式，把「对 (2k+1)² 张平移图求梯度」换成「一次梯度 + 一次卷积」，不是事后平滑技巧 |
 
 ## 方法名与缩写
 
@@ -72,7 +78,7 @@ related:
 |---|---|---|---|
 | SID | Spatial Invariance Diversity (SID) | 不写「多位置攻击」——那只说位置，漏了多尺度与融合 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | SIA | Structure Invariant Attack (SIA) | 首次出现写全称。配置必须带 s 与 N——算力是 T×N=10×20=200，与 SSA、BSR 同量级，不写 N 就会被当成 10 次反传的方法去和 DIM 比。不要写成「结构不变性攻击」——invariant 修饰的是变换对图像结构的保持，不是模型对某变换不变 | [§3.2 与 Algorithm 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；库内 SID、LI-Boost 均以它为 N=20 的基线 |
-| SSA | 本文未展开，引 [19] 的标题为 Frequency domain model augmentation | 原文没给展开式，不要自己拼一个 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| SSA | Spectrum Simulation Attack (SSA) | 首次出现写全称。不要写成「频谱攻击」——spectrum simulation 指在频域模拟多样的代理模型（模型增广），不是对频谱本身做攻击。配置必须带 N：算力是 T×N=10×20=200 | [Abstract，PDF 第 1 页](papers/frequency-domain-model-augmentation/paper.pdf#page=1)；[Algorithm 1，PDF 第 8 页](papers/frequency-domain-model-augmentation/paper.pdf#page=8) |
 | BSR | Block Shuffle and Rotation (BSR) | 首次出现写全称；不要写成「块打乱攻击」——漏了 rotation，shuffle 是打乱重拼、rotation 是逐块旋转，两者缺一不可 | [原文](papers/block-shuffle-and-rotation/index.md)；库内 CWT、FRO 均以它为最强基线 |
 | LI-Boost | Local Invariance Boosting approach（LI-Boost） | 它不改更新规则，是插件；写「在 X 之上加 LI-Boost」，不写「局部不变性攻击」 | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | OptiEncode | OptiEncode（输入侧扰动编码策略） | Grad-CAM 共识区 ∩ Sobel 高频区增强 + 丢弃非关键 patch；机制上正交可叠加于 SE/PNA/FPR；首次出现写全称 | [Method §3.3，PDF 第 6 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=6) |
@@ -93,5 +99,8 @@ related:
 | OPS | Operator-Perturbation-based Stochastic optimization (OPS) | 首次出现写全称。必须带配置写成 OPS(T,N_p,N_e)——算力是 T·(N_p·N_e+1)，不写配置就没法比；OPS_img / OPS_pc 分别指图像版与点云版，只差基本算子集 P_b | [§3.5 与 Algorithm 1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
 | 3DTAB | 3D Transfer Attack Benchmark (3DTAB) | 作者自建的点云迁移攻击基准；正文只说「我们构建了」，未给公开链接，引用时不要写成「已有基准」 | [§4.1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
 | SIT | Structure Invariant Transformation (SIT) | 首次出现写全称；不要写成「结构不变攻击」——SIT 是变换，SIA 是用 SIT 的攻击，两者不可互换 | [§3.2，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4) |
+| S2I-FGSM | Spectrum Simulation Iterative Fast Gradient Sign Method (S2I-FGSM) | 首次出现写全称。配置必须带 N——算力是 T×N=10×20=200，与 VT、Admix 同量级，是 MI/DI/FI 的 20 倍；不写 N 就会被当成 10 次反传的方法去比 | [Algorithm 1，PDF 第 8 页](papers/frequency-domain-model-augmentation/paper.pdf#page=8) |
+| TI-FGSM | Translation-Invariant Fast Gradient Sign Method (TI-FGSM) | 首次出现写全称；它是把 TIM 挂到 FGSM 上的结果，不是另一个独立方法。写「TI-FGSM」而不是「TIM-FGSM」 | [§3.2.3，PDF 第 5 页](papers/translation-invariant-attack/paper.pdf#page=5) |
+| TI-DIM | Translation-Invariant Diverse Inputs Method (TI-DIM) | 本篇最强配置（TIM + DIM）。引用「82%」时必须写「四模型等权集成」，单代理最高只有 66.2；TI-DIM 的算力与 DIM 相同（BP=10），不需要折算 | [表 4–5，PDF 第 8 页](papers/translation-invariant-attack/paper.pdf#page=8) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

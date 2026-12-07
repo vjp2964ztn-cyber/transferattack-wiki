@@ -11,9 +11,11 @@
 * [Boosting Adversarial Transferability by Block Shuffle and Rotation](block-shuffle-and-rotation/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Boosting the Local Invariance for Better Adversarial Transferability](boosting-the-local-invariance-for-better-adversarial-transferability/index.md) - IEEE TIFS 论文。提出 LI-Boost，在优化循环内对扰动的平移邻域取最小值，提升扰动的局部不变性以增强迁移性；作为通用插件可叠加到梯度、输入变换、模型相关、目标函数与集成五类攻击。
 * [Enhancing Adversarial Transferability via Component-Wise Transformation](component-wise-transformation/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Frequency Domain Model Augmentation for Adversarial Attack](frequency-domain-model-augmentation/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Frontend Response-Oriented Input Transformation for Transferable Adversarial Attacks](frontend-response-oriented-input-transformation/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Improving Transferability of Adversarial Examples with Input Diversity](improving-transferability-of-adversarial-examples-with-input-diversity/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Leveraging Spatial Invariance to Boost Adversarial Transferability](leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) - ICCV 2025 论文。提出 SID（Spatial Invariance Diversity），在优化循环内做多尺度下采样、随机位置扰动与局部空间-频谱融合，比较其对输入变换类攻击迁移性的提升。
 * [基于 ViT 的高迁移性黑盒对抗样本生成](optiencode-vit-blackbox-transfer/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Perspective-Invariant Attack with Enhanced Transferability of Adversarial Examples](perspective-invariant-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Structure Invariant Transformation for better Adversarial Transferability](structure-invariant-transformation/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Evading Defenses to Transferable Adversarial Examples by Translation-Invariant Attacks](translation-invariant-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
