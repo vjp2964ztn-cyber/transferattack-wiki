@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "pdf_sha256": "7f6c0a50475149e11e3b7efc9c0a00383652b7cae62f80facd8ae2684ef251e7",
+  "section_requests": [
+    "abstract=1:7",
+    "introduction=1:19",
+    "related-work=1:40",
+    "method=2:19",
+    "experiment=3:32",
+    "conclusion=7:51",
+    "acknowledge=9:29",
+    "reference=9:35",
+    "appendix=10:32"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        7
+      ],
+      "end": [
+        1,
+        18
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        19
+      ],
+      "end": [
+        1,
+        39
+      ]
+    },
+    "related-work": {
+      "start": [
+        1,
+        40
+      ],
+      "end": [
+        2,
+        18
+      ]
+    },
+    "method": {
+      "start": [
+        2,
+        19
+      ],
+      "end": [
+        3,
+        31
+      ]
+    },
+    "experiment": {
+      "start": [
+        3,
+        32
+      ],
+      "end": [
+        7,
+        50
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        9,
+        29
+      ],
+      "end": [
+        9,
+        34
+      ]
+    },
+    "conclusion": {
+      "start": [
+        7,
+        51
+      ],
+      "end": [
+        9,
+        28
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        35
+      ],
+      "end": [
+        10,
+        31
+      ]
+    },
+    "appendix": {
+      "start": [
+        10,
+        32
+      ],
+      "end": [
+        11,
+        41
+      ]
+    }
+  },
+  "assets": {
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-02.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-03.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-04-image-02.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-04-image-03.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-04-image-04.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-02.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-08-image-01.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": "conclusion"
+    },
+    "page-11-image-01.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "appendix"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 ---
 type: Gradient-based
 title: Abstract
-description: Abstract 的 PDF 定位与阅读记录。
+description: ESWA 2024 论文。用 P=5 步、步长放大 S=10 的预收敛动量作为正式攻击的初始动量（GI），只改动量历史状态；表 8 在基线同样跑满 P+T 步后仍领先 13.2 点。
 status: draft
 coverage: partial
 tags:

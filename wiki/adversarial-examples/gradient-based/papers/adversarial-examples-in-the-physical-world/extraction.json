@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "pdf_sha256": "0d473a870b4b5e2db806cdf17034ce8b9847de9932bdd89cea96249a0ff2ffbc",
+  "section_requests": [
+    "abstract=1:11",
+    "introduction=1:29",
+    "method=3:34",
+    "experiment=6:1",
+    "conclusion=10:5",
+    "reference=10:18"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        11
+      ],
+      "end": [
+        1,
+        28
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        29
+      ],
+      "end": [
+        3,
+        33
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        34
+      ],
+      "end": [
+        5,
+        72
+      ]
+    },
+    "experiment": {
+      "start": [
+        6,
+        1
+      ],
+      "end": [
+        10,
+        4
+      ]
+    },
+    "conclusion": {
+      "start": [
+        10,
+        5
+      ],
+      "end": [
+        10,
+        17
+      ]
+    },
+    "reference": {
+      "start": [
+        10,
+        18
+      ],
+      "end": [
+        12,
+        1
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-02.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-03.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-01.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-12-image-02.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-12-image-03.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-12-image-04.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-13-image-01.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-02.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-03.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-04.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-05.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-06.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-07.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-08.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-09.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-10.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-11.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-12.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-13.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-14.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-15.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-13-image-16.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

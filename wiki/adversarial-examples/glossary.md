@@ -52,8 +52,8 @@ related:
 
 | 缩写 | 全称 | 备注 | 出处 |
 |---|---|---|---|
-| FGSM | Fast Gradient Sign Method | 单步，一次反传 | — |
-| I-FGSM / BIM | Iterative FGSM / Basic Iterative Method | 同一方法的两个名字，按所引论文用哪个写哪个 | — |
+| FGSM | Fast Gradient Sign Method | 单步，一次反传 | [原文](gradient-based/papers/explaining-and-harnessing-adversarial-examples/index.md) |
+| I-FGSM / BIM | Iterative FGSM / Basic Iterative Method | 同一方法的两个名字，按所引论文用哪个写哪个；BIM 论文里写 basic iterative method，每步 α=1 | [原文](gradient-based/papers/adversarial-examples-in-the-physical-world/index.md) |
 | MI-FGSM | Momentum Iterative FGSM | 不写 MIM | [原文](gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md) |
 | TIM | Translation-Invariant Method | 指方法；模型性质写 translation invariance | — |
 | DIM | Diverse Input Method | — | — |

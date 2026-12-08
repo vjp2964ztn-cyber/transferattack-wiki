@@ -12,8 +12,13 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pypdfium2 as pdfium
-from pypdf import PdfReader, get_configuration, overwrite_configuration
+from pypdf import PdfReader
 from pypdf.errors import PyPdfError
+
+try:  # pypdf >= 7 提供运行时配置对象
+    from pypdf import get_configuration, overwrite_configuration
+except ImportError:  # pypdf 5.x/6.x 把限流写成 filters 模块常量
+    get_configuration = overwrite_configuration = None  # type: ignore[assignment]
 
 from wiki_format import PAPER_SECTIONS, PDF_EXTRACTION as MANIFEST, SLUG, markdown_label
 
@@ -26,14 +31,37 @@ STREAM_LIMIT = 400_000_000
 
 
 def relax_stream_limits():
-    overwrite_configuration(
-        replace(
-            get_configuration(),
-            zlib_maximum_output_length=STREAM_LIMIT,
-            image_maximum_buffer_size=STREAM_LIMIT,
-            maximum_declared_stream_length=STREAM_LIMIT,
+    """把单条流的解压上限放宽到 STREAM_LIMIT，兼容 pypdf 5/6 与 7+。
+
+    pypdf 7 用配置对象（get_configuration/overwrite_configuration）；5.x、6.x
+    把上限写成 pypdf.filters 的模块级常量，解压时读的是全局，所以直接改常量即可。
+    """
+    if get_configuration is not None and overwrite_configuration is not None:
+        overwrite_configuration(
+            replace(
+                get_configuration(),
+                zlib_maximum_output_length=STREAM_LIMIT,
+                image_maximum_buffer_size=STREAM_LIMIT,
+                maximum_declared_stream_length=STREAM_LIMIT,
+            )
         )
-    )
+        return
+    from pypdf import filters as _filters
+
+    for _name in (
+        "ZLIB_MAX_OUTPUT_LENGTH",
+        "MAX_ARRAY_BASED_STREAM_OUTPUT_LENGTH",
+        "JBIG2_MAX_OUTPUT_LENGTH",
+        "LZW_MAX_OUTPUT_LENGTH",
+        "RUN_LENGTH_MAX_OUTPUT_LENGTH",
+        "ZLIB_MAX_RECOVERY_INPUT_LENGTH",
+        "FLATE_MAX_ROW_LENGTH",
+        "FLATE_MAX_BUFFER_SIZE",
+    ):
+        if hasattr(_filters, _name):
+            setattr(_filters, _name, STREAM_LIMIT)
+
+
 ALIASES = {
     "abstract": r"abstract|summary",
     "introduction": r"introduction",
