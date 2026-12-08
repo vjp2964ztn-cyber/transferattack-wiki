@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-03T21:05:17+08:00
+  at: 2026-12-08T22:07:14+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -51,6 +51,11 @@ related:
 | 对抗训练模型 | adversarially trained models | 具体使用集成对抗训练时补充训练设定 | [NI-FGSM §4.4，PDF 第 7 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=7) |
 | 在相同迭代次数下 | with the same number of iterations | 比较迭代次数时使用，只有计算预算也对齐时才可写 under the same computational budget | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
 | 用更少迭代达到相同攻击成功率 | achieve the same attack success rate with fewer iterations | 指匹配成功率后的迭代数比较 | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
+| 梯度一致性 | gradient consistency | — | [GI §3.1，PDF 第 3 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=3) · [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| 梯度消除 | gradient elimination | 梯度消失 | [GI §3.1，PDF 第 3 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=3) · [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| 预收敛 | pre-convergence | 预训练 | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) · [GI §4.1，PDF 第 5 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=5) |
+| 全局搜索因子 | global search factor | — | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) · [GI §4.1，PDF 第 5 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=5) |
+| 动量初始化 | momentum initialization | — | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
 
 ## 方法名与缩写
 
@@ -60,5 +65,8 @@ related:
 | SIM | Scale-Invariant Attack Method (SIM) | 指具体方法；模型性质写 scale invariance | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | SI-NI-FGSM | Scale-Invariant Nesterov Iterative Fast Gradient Sign Method (SI-NI-FGSM) | 指 NI-FGSM 与 SIM 的组合 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | SI-NI-TI-DIM | SI-NI-TI-DIM | 全文统一按 §3.4 与表 1–3 的写法；§4.1 另作 SI-NI-TIM-DIM，是同一方法的两种写法，不是两个方法 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
+| GI | Global Momentum Initialization | 指本文提出的全局动量初始化策略；与具体攻击组合时写 GI-MI-FGSM / GI-CT-FGSM。本地文件名 GMI 不是论文术语。 | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| CT | Composite Transformation | 指 DIM、TIM、SIM 三者的组合（Lin et al., 2020）；原文未展开缩写全称，按组合含义写。 | [GI §2.2，PDF 第 2 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=2) |
+| VT | Variance Tuning Method (VT) | 原文 §2.1 小标题拼作 Varience Tuning Method，属拼写错误；正文统一写 VT。VT 有额外时间与空间开销。 | [GI §2.1，PDF 第 2 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=2) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
