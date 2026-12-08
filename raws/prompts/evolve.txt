@@ -1,0 +1,24 @@
+WikiSkill evolution loop for this repository (Algorithm 1).
+
+Workspace
+- raws/traces/          immutable execution traces
+- wiki/agent/           persistent evolution wiki, never rolled back
+- skills/active/        active skill set, independent git repo, reversible
+- raws/tasks/           frozen train/val task sets
+
+Loop
+1. Baseline: evaluate skills/active/ (empty at S0) on the validation split. Store R_best.
+2. For k = 1..K:
+   a. Run training tasks with the current active skills only. Inference agents must NOT read wiki/agent/. Record full traces under raws/traces/iter-kk/.
+   b. Wiki Maintainer (raws/prompts/maintainer.txt) distills sampled traces into wiki/agent/.
+   c. Skill Proposer (raws/prompts/proposer.txt) emits one atomic proposal.
+   d. Apply the proposal, evaluate on the validation split.
+   e. Accept only if R_val > R_best; otherwise git-reset skills/active/ and keep the wiki.
+   f. Programmatically append the proposal, full content, score and verdict to wiki/agent/skill-impact.md.
+
+Hard rules
+- Strict improvement only. A neutral proposal is rejected.
+- Roll back skills only. wiki/agent/ and raws/traces/ are never rolled back.
+- Every rollout gets a fresh worktree/snapshot. Stale deliverables from a previous iteration would fake a validation score.
+- Stage skills per phase: inference sees only skills/active/; maintainer and proposer receive their prompts from raws/prompts/. Build skills in skills/ are never auto-loaded during inference.
+- Stop early if R_best reaches 1.0.

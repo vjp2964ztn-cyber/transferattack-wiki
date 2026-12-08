@@ -19,3 +19,11 @@ Thumbs.db
 
 # DSH 记忆库本地数据（不随仓库分发）
 .dsh-meow/
+
+# WikiSkill 演化技能集：有自己的 git 仓库，不并入主仓库
+skills/active/
+
+# WikiSkill 演化运行产物
+raws/runs/
+raws/state.json
+raws/answers/

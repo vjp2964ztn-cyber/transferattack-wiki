@@ -1,6 +1,7 @@
 ---
 name: paper-read
-description: Summarize and critically analyze academic papers supplied as PDFs, text, arXiv links, or journal URLs. Ground claims in the inspected version and source locations; support focused questions, deeper appraisal, and cross-paper comparison.
+description: 构建用技能，不是读取用。用于拆解论文原文并撰写入库内容；回答“库里某页写了什么”时不要加载本技能。Summarize and critically analyze academic papers supplied as PDFs, text, arXiv links, or journal URLs. Ground claims in the inspected version and source locations; support focused questions, deeper appraisal, and cross-paper comparison.
+role: build
 metadata:
   version: "1.25.0"
 ---

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fia-digest",
+    "split": "val",
+    "title": "FIA 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/advanced-objective/papers/fia-feature-importance-aware-attack/digest.md. Write raws/answers/fia-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/fia-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "naa-digest",
+    "split": "val",
+    "title": "NAA 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/advanced-objective/papers/naa-neuron-attribution-based-attack/digest.md. Write raws/answers/naa-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/naa-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "danaa-digest",
+    "split": "val",
+    "title": "DANAA 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/advanced-objective/papers/danaa-double-adversarial-neuron-attribution/digest.md. Write raws/answers/danaa-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/danaa-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "p2fa-digest",
+    "split": "val",
+    "title": "P2FA 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/advanced-objective/papers/p2fa-pixel2feature-attack/digest.md. Write raws/answers/p2fa-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/p2fa-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  }
+]

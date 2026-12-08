@@ -238,8 +238,19 @@ def group_labels(catalog: dict) -> dict[Path, IndexLabel]:
     return groups
 
 
+EVOLUTION_DIR = "agent"
+
+
+def bundle_markdown(bundle: Path) -> list[Path]:
+    """OKF bundle pages. `wiki/agent/` holds WikiSkill evolution state and is not a bundle."""
+    return sorted(
+        path for path in bundle.rglob("*.md")
+        if not path.is_relative_to(bundle / EVOLUTION_DIR)
+    )
+
+
 def documents(bundle: Path) -> dict[Path, Document]:
-    return {p: read_document(p) for p in sorted(bundle.rglob("*.md"))}
+    return {p: read_document(p) for p in bundle_markdown(bundle)}
 
 
 def markdown_label(text: str) -> str:

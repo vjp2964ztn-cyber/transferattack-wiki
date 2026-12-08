@@ -1,0 +1,58 @@
+[
+  {
+    "id": "mifgsm-digest",
+    "split": "train",
+    "title": "MI-FGSM 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/digest.md. Write raws/answers/mifgsm-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/mifgsm-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "fgsm-digest",
+    "split": "train",
+    "title": "FGSM 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/gradient-based/papers/explaining-and-harnessing-adversarial-examples/digest.md. Write raws/answers/fgsm-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/fgsm-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "ni-fgsm-digest",
+    "split": "train",
+    "title": "NI-FGSM 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/digest.md. Write raws/answers/ni-fgsm-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/ni-fgsm-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "physical-digest",
+    "split": "train",
+    "title": "物理世界对抗样本速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/gradient-based/papers/adversarial-examples-in-the-physical-world/digest.md. Write raws/answers/physical-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/physical-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "admix-digest",
+    "split": "train",
+    "title": "Admix 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/input-transformation-based/papers/admix-enhancing-transferability-adversarial-attacks/digest.md. Write raws/answers/admix-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/admix-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "sim-digest",
+    "split": "train",
+    "title": "SI 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/input-transformation-based/papers/augmentation-in-hypothesis-space/digest.md. Write raws/answers/sim-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/sim-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "blockshuffle-digest",
+    "split": "train",
+    "title": "BlockShuffle 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/input-transformation-based/papers/block-shuffle-and-rotation/digest.md. Write raws/answers/blockshuffle-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/blockshuffle-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  },
+  {
+    "id": "linbp-digest",
+    "split": "train",
+    "title": "LI-Boost 速览一句话主张",
+    "prompt": "Read wiki/adversarial-examples/input-transformation-based/papers/boosting-the-local-invariance-for-better-adversarial-transferability/digest.md. Write raws/answers/linbp-digest.md containing the one-sentence claim from the 一句话 section, with its condition and magnitude.",
+    "grader": {"type": "commands", "commands": ["python -c \"from pathlib import Path; p=Path('raws/answers/linbp-digest.md'); assert p.exists() and len(p.read_text(encoding='utf-8').strip())>20\""]}
+  }
+]
