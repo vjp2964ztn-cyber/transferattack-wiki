@@ -2,6 +2,23 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-09
+
+* @workbuddy/agent 补完 [LPAA 投喂](adversarial-examples/gradient-based/papers/improving-adversarial-transferability-with-local-perturbation-augmentation/index.md) 的速览、本篇 spec、图表归属与中文译本（8 篇译本通过 `translation_check.py`）。PDF 11 页、8 节、15 图：章节锚点全部自动识别；图 2、图 3 是矢量图，按 PDF 坐标裁切为 `figure2=method,4,68,72,540,176` 与 `figure3=method,5,58,72,295,192`，图 3 的初版下沿被切掉，改 `extraction.json` 后重抽修正；第 1 页 12 张小位图是图 1 拼版碎片，第 8 页位图是图 4 热力图，二者在 manifest 中 `section: null`。归属 gradient-based：掩码子空间改变的是梯度求值点 `x+δ⊙M_i·β`，拿掉掩码后梯度回到 `x+δ`，符合方向 R4 判据；DIM/TIM/SIM/Admix 只作组合项。按本库口径审出六处须标注：①**表 1 的 Avg. 混入白盒列**——RN-50 LPAA 十一格均值 79.96 才约等于表中 80.0，十格黑盒重算 78.47，PGN 75.0，差 3.5 点；RNX-50 的 86.5 与 ViT-B 的 91.5 同样含白盒。②**算力未对齐**——LPA 每步 N=20 个子空间、T=10 即 200 次梯度计算，再加两段 PI，基线多数只跑 T=10；论文只给 MuMoDIG 加了 NT=20，全文没有梯度调用数或墙钟时间，领先幅度不能归因为更新规则。③**附录缺失**——正文五处指向 Appendix A / C.1 / C.2 / C.3 / D / D.1，11 页 PDF 里没有附录，平坦局部最优论证与 ViT 消融无法核对。④**算法 1 第 11 行在 t=1 把 δ_{t−1} 置零**，与 §3.3「δ₀ 作为首步方向先验」冲突，而表 5 显示初始化确实有效，推断为记号或排印问题。⑤**表 5 勾选符号在文本层丢失**，按正文叙述还原组合对应关系并加译注。⑥**所有结果为单次、无种子数无方差**，表 2 防御实验未报 clean accuracy；图 4 位图字体编码使格子数值不可读，只保留定性结论。术语补 7 条概念（局部扰动增强/掩码子空间/聚合梯度/增强系数/扰动初始化/邻域采样/投影上界因子）与 5 条缩写（LPAA/LPA/PI/GMIPI/LPAPI）。
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · LPAPI](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · GMIPI](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · PI](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · LPA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · LPAA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 投影上界因子](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 邻域采样](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 扰动初始化](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 增强系数](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 聚合梯度](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 掩码子空间](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 局部扰动增强](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Improving Adversarial Transferability with Local Perturbation Augmentation](adversarial-examples/gradient-based/papers/improving-adversarial-transferability-with-local-perturbation-augmentation/index.md)
+
 ## 2026-12-08
 
 * @human:vjp2964ztn-cyber 填 GI 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/gradient-based/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/`，8 篇译本通过校验）。PDF 10 页、8 节，Elsevier 期刊版式（`A B S T R A C T` 带空格），abstract 按 `1:18` 手工标定，其余七节由 `paper_pdf.py` 全部自动识别（introduction 1:32、related-work 2:70、method 3:72、experiment 5:71、acknowledge 10:2、conclusion 9:29、reference 10:8），9 张抽取图（只有第 4 页的图 4 归 method，第 1 页 3 张、第 2 页 2 张、第 3 页 2 张、第 9 页 1 张未归属章节）。**版本为期刊正式版**：*Expert Systems With Applications* 255 (2024) 124757，DOI 10.1016/j.eswa.2024.124757，2024-07-14 在线。方法缩写是 **GI** 而非本地文件名 GMI，术语表按 GI 收。归属 gradient-based：GI 只改动量历史状态（预收敛 P=5 步、步长放大 S=10 倍后把 $g_P$ 赋给正式攻击的 $g_0$），损失、投影与 sign 更新都没动，符合方向 R4 判据。按本库口径审出十条须标注：①**预算部分对齐，但表 8 是真正干净的对照**——GI 比基线多 P=5 步（BP 10→15），表 1–6 的差值都带这个限定；作者让 MI-CT-FGSM 也跑 P+T=15 步（前 5 步大步长）后基线只有 68.1%、GI 81.3%，差 13.2 点，排除了「只是多跑几步」这一平凡归因，引用时应优先引表 8 而不是表 1–2 的大数字。②**理论推导偷换了量**——式 (6) 从 $\alpha\cdot\mathrm{sign}(g_1)\cdot g_1$ 跳到 $\mathrm{sign}(g_1)\cdot\mathrm{sign}(g_1)$ 时丢了 $\alpha$ 并把 $g_1$ 换成符号向量，而图 4 纵轴明确是余弦相似度，二者不是一回事；「图 4 上升」不能写成「式 (6) 从理论上保证」。③**图 4 是关键证据但数值只在图里**，「第 1/3 轮比第 10/8 轮低近 0.3、GI 后小于 0.1」是作者据图读数；且 (a) 量程 −0.05~0.15、(b) 量程 0~1.0，不能跨图比较。④**P=5、S=10 在被测模型上扫出**（§4.7 图 5，六个黑盒模型、无误差条），随后 §4.2–4.6 用同一批模型报成绩。⑤**95.4% 是四模型集成 + 九个防御的均值**（表 6 GI-VNI-CT-FGSM），摘要未标设定；同表 RS 列只有 87.2。⑥**对抗训练模型上有负增益**——表 1 Inc-v3 代理打 Inc-v3ens3：MI 14.5→14.3、NI 13.7→13.4；打 Inc-v3ens4 的 NI 13.9→12.0；作者承认提升不显著，但解释不了这几格下降。⑦**跨架构增益分层**（表 4）：非对抗架构 +6.5 点出噪声带，Resnet-101ᵃᵈᵛ +2.9、Swin-bᵃᵈᵛ +1.2 落在噪声里，作者结论的局限段也承认未解决跨结构问题。⑧**视频实验预算口径未交代**：§4.6 设 T=1 却没说 P 是否仍为 5，若仍为 5 则 GI 每样本 6 次反传对 FGSM 的 1 次。⑨**α=1 偏离本库标准的 ε/T=1.6**，原文称沿用通行设置但未解释；ε=16 也未写 /255。⑩**单次运行无种子数**，表 3 的 SSA 档 +3.3 点与表 4 对抗训练列 +1.2 点都在 1000 张单次 ASR 的 ±3 点噪声带内；防御侧未报 clean accuracy。术语补 5 条概念（梯度一致性/梯度消除/预收敛/全局搜索因子/动量初始化）与 3 条缩写（GI/CT/VT），并把 VT 的原文拼写错误 `Varience Tuning Method` 记进备注。

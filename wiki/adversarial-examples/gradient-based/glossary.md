@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-08T22:07:14+08:00
+  at: 2026-12-09T21:25:31+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -65,6 +65,13 @@ related:
 | 最小置信类 | least-likely class | 指模型给出概率最低的类，不是真实标签的对立面；方法名写 iterative least-likely class method | [BIM §2.3，PDF 第 3 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=3) |
 | 平均情形与预筛情形 | average case / prefiltered case | 两种抽样口径；prefiltered 要求数字形态下 top-1 与 top-5 全错且置信度 ≥0.8 | [BIM §3.2，PDF 第 6 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=6) |
 | 物理世界中的对抗样本 | adversarial examples in the physical world | 指经打印、拍照、再分类后仍有效的样本；不要写成“真实场景攻击”，后者还含 query-based | [BIM §1，PDF 第 2 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=2) |
+| 局部扰动增强 | local perturbation augmentation | 局部扰动放大 | [LPAA §3.2，PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) |
+| 掩码子空间 | masked subspace | 随机遮蔽区域 | [LPAA 式（3），PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) |
+| 聚合梯度 | aggregated gradient | 累计梯度 | [LPAA 式（4），PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) |
+| 增强系数 | augmentation coefficient | — | [LPAA 式（5），PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) · β=35 是扫出的取值 |
+| 扰动初始化 | perturbation initialization | 预训练 | [LPAA §3.3，PDF 第 4 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=4)；与 GI 的动量初始化不同 |
+| 邻域采样 | neighborhood sampling | 邻域搜索 | [LPAA §3.4，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| 投影上界因子 | upper bound factor of the projection range | 裁剪系数 | [LPAA 式（7），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5)；原文记作 η |
 
 ## 方法名与缩写
 
@@ -77,5 +84,10 @@ related:
 | GI | Global Momentum Initialization | 指本文提出的全局动量初始化策略；与具体攻击组合时写 GI-MI-FGSM / GI-CT-FGSM。本地文件名 GMI 不是论文术语。 | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
 | CT | Composite Transformation | 指 DIM、TIM、SIM 三者的组合（Lin et al., 2020）；原文未展开缩写全称，按组合含义写。 | [GI §2.2，PDF 第 2 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=2) |
 | VT | Variance Tuning Method (VT) | 原文 §2.1 小标题拼作 Varience Tuning Method，属拼写错误；正文统一写 VT。VT 有额外时间与空间开销。 | [GI §2.1，PDF 第 2 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=2) |
+| LPAA | Local Perturbation Augmentation Attack | 指完整攻击框架，含 LPA 与 PI；本地文件名 LPAA 与论文术语一致。 | [LPAA §3.3，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| LPA | Local Perturbation Augmentation | 只指掩码子空间采样机制，不等于 LPAA。 | [LPAA §3.2，PDF 第 4 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=4) |
+| PI | Perturbation Initialization | 指 GMIPI 与 LPAPI 的组合；单独出现时注意区分。 | [LPAA §3.3，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| GMIPI | GMI-based perturbation initialization | 把 GMI 动量方向投影成初始扰动，不是初始化动量。 | [LPAA 式（7），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| LPAPI | LPA-based perturbation initialization | 用 LPA 处理 x+δ_M 得到初始扰动。 | [LPAA 式（8），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
