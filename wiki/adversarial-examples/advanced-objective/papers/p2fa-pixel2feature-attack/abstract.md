@@ -1,9 +1,9 @@
 ---
 type: Advanced objective
 title: Abstract
-description: Abstract 的 PDF 定位与阅读记录。
+description: ICML 2025。指出既有特征级攻击的多次像素扰动等价于沿特征重要性方向的一次特征扰动，遂把优化变量搬到第 k 层特征图（T=3、λ=10⁵、BFA 重要性），再反演回像素。常规训练黑盒均值 94.0%（BFA 91.6），防御 62.6%（+7.0），ViT 74.9%（+15.7）。
 status: draft
-coverage: partial
+coverage: full
 tags:
 - paper
 paper_title: 'Pixel2Feature Attack (P2FA): Rethinking the Perturbed Space to Enhance Adversarial Transferability'

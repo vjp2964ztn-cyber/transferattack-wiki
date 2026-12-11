@@ -2,6 +2,13 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-11
+
+* @workbuddy/agent 用户投喂 P2FA 的 PDF（桌面下载件 `pdf_download_C3165D1A…pdf`），**查重命中、未重复归档**：MD5 `851a3f86…` 与库内 [P2FA](adversarial-examples/advanced-objective/papers/p2fa-pixel2feature-attack/index.md) 的 `paper.pdf` 逐字节相同，英文归档与中文译本都已在 `origin/main`（提交 `ff2ad2d`）。按用户选择**只升级速览、不重抽取**：`coverage` 从 `partial` 补到 `full`，`abstract.md` 的 `description` 从占位的「Abstract 的 PDF 定位与阅读记录」改为实质摘要（此前索引里这篇的条目就是这个占位文案，已一并修掉）。核心表格都是位图，用 `pypdfium2` 分段高倍渲染后逐格读：Table 2/3 在第 7–8 页、Table 4 在第 9 页、Fig 3–5 在第 14–15 页、附录 Table 6/7 在第 17–18 页。**整页 2.6 倍渲染对 Table 4 不够**，Res-152 段读串了两行，改 5 倍分段裁切后才发现，读数以分段结果为准。
+* @workbuddy/agent [P2FA 速览](adversarial-examples/advanced-objective/papers/p2fa-pixel2feature-attack/digest.md) 补入 Table 2/3/4 的逐格数值与五项审读：①**「2.1%」是含白盒口径**——按 Average 列四源再平均是 94.8 vs 92.8（+2.1），去掉白盒对角线只算黑盒是 94.0 vs 91.6（+2.4），作者报的 2.1 含对角线。②**28 个非对角格 P2FA 全部高于 BFA**，无一反转，比均值差更有说服力。③**ViT 增益（+15.7）是防御模型（+7.0）的两倍多**，逐列看 PiT-S +13.1、DeiT-B +16.2、CaiT-S +17.2、Swin-B +16.3，论文只给定性说法无机制分析；Res-152 源 → PiT-S 的 92.4% 是全表最高格，比同源打 Adv-Inc-v3 高 20.8 点，但只在 Res-152 源出现。④**叠加 PIDI 后差距从 2.4 扩到 4.1 点**，说明与输入变换是叠加增益。⑤**Fig 4 的 T=3 峰值之后是单调下降而非平台**，说明特征空间多次扰动会自我抵消，论文未解释；**Fig 5 里 BFA 的重要性最高而 BFA 又是最强基线**，P2FA 有一部分领先来自「选了最好的 W」，论文没做「所有方法用同一 W」的对照。
+* @workbuddy/agent 复核附录 Table 6/7（BSR/SIA 组合）后记下两个反直觉结果：**①BSR 组合整体明显弱于 SIA**——同样 N=20 的算力，Inc-v3 源在防御+ViT 上 BSR-BFA 只有 41.8、SIA-BFA 有 57.3，差 15.5 点，与「BSR 是本方向强基线」的普遍印象相反（BSR 原论文的强是在常规训练目标上）。**②P2FA 的领先幅度完全取决于配哪个变换**——SIA 组合 +3.0~+4.5、BSR 组合 +5.7~+8.2、PIDI +3.3~+5.5、防御+ViT 上 +15~+26，典型天花板效应，单独报一个百分数没有意义。这两条也写进「局限」。
+* @workbuddy/agent 升级后 `digest.py check` 通过，`wiki.py index` 刷新 2 个索引，`okf` / `links` / `spec` / `translation` 四层各 0 错。未改动 PDF、章节原文块、图表与中文译本。
+
 ## 2026-12-10
 
 * @workbuddy/agent 用户投喂 `MI-FGSM.pdf` 与 `NIFGSM.pdf`，**查重命中、未重复归档**：两份 PDF 的 MD5（`ac69d5b9…`、`3242cc2c…`）与库内 [MI-FGSM](adversarial-examples/gradient-based/papers/boosting-adversarial-attacks-with-momentum/index.md)、[NI-FGSM](adversarial-examples/gradient-based/papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/index.md) 的 `paper.pdf` 逐字节相同，章节、图表与中文译本均已存在且通过 `digest` / `translation` 校验，`schema` 层这两篇本来就没有错误。按用户选择**只做升级、不重抽取**：把两篇速览从 `coverage: partial` 补到 `full`，并同步 `abstract.md` 的 `description` 与 `coverage`。做法是用 `pypdfium2` 按页渲染后逐格读表（MI-FGSM 表 1/2/3 在第 5/7/8 页，NI-FGSM 表 1/2/3 在第 8 页、表 4 在第 9 页），因为这两篇的核心表格都是位图、文本层拿不到数值。
