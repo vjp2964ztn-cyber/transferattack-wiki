@@ -9,6 +9,7 @@
 * [Admix: Enhancing the Transferability of Adversarial Attacks](admix-enhancing-transferability-adversarial-attacks/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Boosting Adversarial Transferability through Augmentation in Hypothesis Space](augmentation-in-hypothesis-space/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Boosting Adversarial Transferability by Block Shuffle and Rotation](block-shuffle-and-rotation/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Boosting Adversarial Transferability Against Defenses via Multi-Scale Transformation](boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/index.md) - LNCS 版式，2025 年投稿/预印本（无会议名与 DOI）。SGP 用 5×5 高斯核 + 三种奇行奇列采样构造 3m−2 个多尺度样本（m=3 时 7 个），每步对全部样本求梯度取平均。Inc-v3 单代理下七防御均值 32.8%，比 DIM 高 19.8 点但算力是 7 倍；唯一算力更省还赢的是 SSA（+3.7）。
 * [Boosting the Local Invariance for Better Adversarial Transferability](boosting-the-local-invariance-for-better-adversarial-transferability/index.md) - IEEE TIFS 论文。提出 LI-Boost，在优化循环内对扰动的平移邻域取最小值，提升扰动的局部不变性以增强迁移性；作为通用插件可叠加到梯度、输入变换、模型相关、目标函数与集成五类攻击。
 * [Enhancing Adversarial Transferability via Component-Wise Transformation](component-wise-transformation/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Frequency Domain Model Augmentation for Adversarial Attack](frequency-domain-model-augmentation/index.md) - Abstract 的 PDF 定位与阅读记录。

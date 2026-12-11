@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-07T16:15:24+08:00
+  at: 2026-12-11T15:02:54+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -71,6 +71,14 @@ related:
 | 平移集 | set of translated images / 平移集 | 平移副本 | [式 (7)，PDF 第 4 页](papers/translation-invariant-attack/paper.pdf#page=4)；T_ij 沿两维各移 i,j 像素、i,j∈{−k..k}，共 (2k+1)² 张；「副本」易与 SIM 的尺度副本混淆 |
 | 最大平移量 | maximal number of pixels to shift, k / 最大平移量 | 核长 | [§3.2 与 §3.2.2，PDF 第 4–5 页](papers/translation-invariant-attack/paper.pdf#page=4)；k 是单维像素位移上限，核长是 2k+1。文中核长取 15×15 即 k=7，混写会把 15 当成 k |
 | 核卷积 | convolving the gradient with a kernel / 核卷积 | 梯度平滑 | [式 (12)(13)，PDF 第 5 页](papers/translation-invariant-attack/paper.pdf#page=5)；卷积是式 (8) 近似后的实现方式，把「对 (2k+1)² 张平移图求梯度」换成「一次梯度 + 一次卷积」，不是事后平滑技巧 |
+| 分段高斯金字塔 | segmented Gaussian pyramid (SGP) | 分块高斯金字塔 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；segmented 指每层产出三种分辨率，不是把图像分块 |
+| 金字塔层数 | number of pyramid layers (m) | 尺度数 | [§3.2，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；m=3 时共 3m−2=7 个样本 |
+| 多尺度样本 | multi-scale examples | 多尺度图像 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；含原图与 3(m−1) 个增强样本 |
+| 行列采样 | row&column sampling | 降采样 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；只采奇数行与奇数列，边长各减半 |
+| 单行采样 | row-only sampling | 纵向缩放 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；高度减半、宽度不变，会改变长宽比 |
+| 单列采样 | column-only sampling | 横向缩放 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；宽度减半、高度不变，会改变长宽比 |
+| 复合梯度 | composite gradient | 平均梯度 | [§3.3 式 (4)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；3m−2 个样本梯度的算术平均 |
+| 高斯金字塔 | Gaussian pyramid | 高斯降采样 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；传统金字塔每层一张，本篇每层三张 |
 
 ## 方法名与缩写
 
@@ -102,5 +110,7 @@ related:
 | S2I-FGSM | Spectrum Simulation Iterative Fast Gradient Sign Method (S2I-FGSM) | 首次出现写全称。配置必须带 N——算力是 T×N=10×20=200，与 VT、Admix 同量级，是 MI/DI/FI 的 20 倍；不写 N 就会被当成 10 次反传的方法去比 | [Algorithm 1，PDF 第 8 页](papers/frequency-domain-model-augmentation/paper.pdf#page=8) |
 | TI-FGSM | Translation-Invariant Fast Gradient Sign Method (TI-FGSM) | 首次出现写全称；它是把 TIM 挂到 FGSM 上的结果，不是另一个独立方法。写「TI-FGSM」而不是「TIM-FGSM」 | [§3.2.3，PDF 第 5 页](papers/translation-invariant-attack/paper.pdf#page=5) |
 | TI-DIM | Translation-Invariant Diverse Inputs Method (TI-DIM) | 本篇最强配置（TIM + DIM）。引用「82%」时必须写「四模型等权集成」，单代理最高只有 66.2；TI-DIM 的算力与 DIM 相同（BP=10），不需要折算 | [表 4–5，PDF 第 8 页](papers/translation-invariant-attack/paper.pdf#page=8) |
+| SGP | Segmented Gaussian Pyramid | 论文 §4.1、§4.2 有三处误写成 SPG，同一方法；本库统一写 SGP。 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5) |
+| STDM | SI-TI-DM | 库里已有条目，此处补本篇出处；表 2 的组合基线。 | [§4.1，PDF 第 7 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=7) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

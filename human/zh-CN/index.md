@@ -25,6 +25,7 @@
 | Input transformation-based | [结构不变变换：提升对抗迁移性（SIA / SIT）](adversarial-examples/input-transformation-based/structure-invariant-transformation/index.md) |
 | Input transformation-based | [频域模型增广用于对抗攻击（SSA / S2I-FGSM）](adversarial-examples/input-transformation-based/frequency-domain-model-augmentation/index.md) |
 | Input transformation-based | [平移不变攻击：规避防御、生成可迁移的对抗样本（TIM / TI-DIM）](adversarial-examples/input-transformation-based/translation-invariant-attack/index.md) |
+| Input transformation-based | [通过多尺度变换提升对抗样本对防御模型的迁移性（SGP）](adversarial-examples/input-transformation-based/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |
 | Advanced objective | [通过黑盒特征攻击提升对抗样本迁移性（BFA）](adversarial-examples/advanced-objective/black-box-feature-attacks/index.md) |
 | Advanced objective | [用双重对抗神经元归因实现可迁移攻击（DANAA）](adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/index.md) |
