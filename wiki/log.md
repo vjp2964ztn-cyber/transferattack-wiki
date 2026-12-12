@@ -4,6 +4,26 @@
 
 ## 2026-12-12
 
+* @workbuddy/agent 补齐 [FPA 归档](adversarial-examples/gradient-based/papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/index.md) 的剩余步骤：`assets/spec.md` 从 TODO 骨架换成实质条款（9 个位图的归属、Fig 2 两幅共用同一输入网格、Fig 3 按 `03/04/05`、`06/07/08` 两行展开且每行都是 `Original → FP-R → FP-N`）；中文译本 7 章写完（`human/zh-CN/adversarial-examples/gradient-based/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/`）并加入中文总目录，`translation_check.py` 通过；`abstract.md` 的占位 `description` 换成实质摘要后 `wiki.py index` 刷新 2 个索引。
+* @workbuddy/agent **Average 列复算定案**：Table 1 的 10 行**全部**对不上 14 列均值（偏差 −1.10 到 +3.99），Table 2 的 9 行有 4 行不符（+1.35/+2.85/+2.18/+4.39），合计 14/19。关键在**错误的传播路径**：表 2 里对不上的三行基线是从表 1 原样照抄的，偏差一起抄了过来；表 2 中 `+FPA-R` / `+FPA-N` 的行除 `Admix+FPA-N` 外都算对了。因此不是「作者不会算平均」，更像表 1 的 Average 用了另一组模型列表，之后被表 2 继承。
+* @workbuddy/agent **「FPA-R 也超过所有 SOTA」结论翻转**：正文依据 37.70 对 LinBP 37.53；按 14 列实算 FPA-R 为 33.71、LinBP 为 34.05，次序相反。FPA-N 的领先仍成立但幅度是 +10.01 而非 +8.06；表 2 的「+20.04%」实算为 21.39（47.87 − 26.48）。
+* @workbuddy/agent **摘要的 +14.48% 张冠李戴**：14.48 恰等于 Mixer-B 的 30.16 − 15.68（DIM），不属 Res-MLP；Res-MLP 上 FPA-N 为 31.43，对 LinBP 是 16.58、对 SGM 是 15.95。同一段里「相对第二好的方法」也不是同一个基线：Swin-B 用 LinBP（11.23），Mixer-B 用 DIM（15.68），PNASNet 的 7.68 用 LinBP（32.06）而非该列最强的 DIM（35.46，此时只有 +4.28）。贡献列表的「异质 8–26、同质 2–30 个百分点」两种口径都落不进。
+* @workbuddy/agent **`p` 有两处互斥读法，据此修正了三处旧稿**：§3.1 写「with a probability p and a channel ratio γ」像逐像素概率，§4.3 明写「p controls the likelihood that a feature map undergoes the FP operation」是逐特征图的伯努利门；按 §4.1 的「6% of channels = γ·p」判断后者才对，`π` 作用时是整幅置换。原先我把 `p` 读成「每个通道里换多少像素」，并据此在 `assets/spec.md` 里写「Fig 2/3 画的是 p=1 的极端情形、与默认 p=0.2 不相容」——这是错的，整幅重排本就是常态。已改 `assets/spec.md` R2 第 3/5 条、`glossary.md` 的「通道比例」条目，并在论文层 `spec.md` R3 新增第 4 条记下这两处读法。
+* @workbuddy/agent 另记两条图表约束：Fig 1 的六个柱值与 Table 1 的 DenseNet121 / Mixer-B / ViT-B 逐位相同，是表 1 的柱状复刻而非独立动机实验；Fig 3 取自 ResNet-50 **第二个**卷积层前，而 FPA-R 的默认位置是**第五个**卷积块后，看图不能推断 FPA-R 的实际作用层。全文没有防御实验（`defense` 只在结论一句与 TIM 标题里出现），GPU 型号在 §4.1（V100）与 §4.4（RTX 3080）两处矛盾。
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 零 FLOP](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 虚拟层](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 隐式集成](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 感受野](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 异质迁移性](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 长程依赖](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 通道比例](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 置换矩阵](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 特征置换](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · FP](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · FPA-N](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · FPA-R](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · FPA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Enabling Heterogeneous Adversarial Transferability via Feature Permutation Attacks](adversarial-examples/gradient-based/papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/index.md)
 * @workbuddy/agent 用户投喂 `Luo 等 - 2025 - Disrupting Semantic and Abstract Features for Better Adversarial Transferability.pdf`，**查重命中、未重复归档**：MD5 `ac9d077a…` 与库内 [SAFER](adversarial-examples/advanced-objective/papers/disrupting-semantic-and-abstract-features/index.md) 的 `paper.pdf` 逐字节相同，英文归档（49 个文件）与中文译本（9 篇）都已在 `origin/main`。按用户选择**只升级速览、不重抽取**：`coverage` 从 `partial` 补到 `full`。这篇与前几篇不同，**表格全在文本层**（Table 1–8 都可直接取），所以本轮做的是逐格复算而不是渲染读表；只有 Fig. 3/4 的柱状图无法取数。补记出处：ACM MM '25（2025-10-27~31，Dublin），PDF 内无 DOI 与卷号页码。
 * @workbuddy/agent [SAFER 速览](adversarial-examples/advanced-objective/papers/disrupting-semantic-and-abstract-features/digest.md) 结掉五条待核，核心是**平均口径定案**：论文正文所有「average margin」都是**含白箱那一格的 8 列平均**，Table 1 的 3.1 复算为 3.08，只算 7 个黑箱才是 3.4——原速览把这 0.3 的差记成「作者算错」，实际是口径不同。同一口径下 Table 4 的 3.2/2.5/3.4、Table 6 的 2.5/3.5/3.7、Table 7 的 2.6/2.8 全部复现（误差 <0.05）。
 * @workbuddy/agent 记下两条新发现的不一致：**①Table 8 的「best baseline」实为 RPA**——正文称 4.7/3.5/3.1 是超过最佳基线的幅度，这三个数恰好等于对 RPA 的 8 列平均差（4.69/3.53/3.12），但 EMI 与 GMI 两个分块上 NAA 都比 RPA 高（69.76 对 68.49、68.91 对 67.48），实际对最强基线只有 3.4/2.1/3.2。Table 7 的同类声称没这个问题：VGG-16 源的 3.3 确实对 RPA，因为该源上 RPA（77.83）高于 NAA（76.20）。**②Table 5 的消融百分比复现不出**——穷举 8 列全部 255 个非空子集，没有一组能让 BlockMix 落在 16.3、Self-Mix 落在 32.6；8 列是 18.35/29.07，7 黑箱 21.51/33.80，4 常规 CNN 26.70/36.98，3 集成 14.60/29.57。结合该表 MIM 基线比 Table 1 低 0.4–0.7，判断是更早一次重跑留下的数。

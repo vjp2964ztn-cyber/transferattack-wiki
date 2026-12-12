@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-09T21:25:31+08:00
+  at: 2026-12-12T21:41:29+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -72,6 +72,15 @@ related:
 | 扰动初始化 | perturbation initialization | 预训练 | [LPAA §3.3，PDF 第 4 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=4)；与 GI 的动量初始化不同 |
 | 邻域采样 | neighborhood sampling | 邻域搜索 | [LPAA §3.4，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
 | 投影上界因子 | upper bound factor of the projection range | 裁剪系数 | [LPAA 式（7），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5)；原文记作 η |
+| 特征置换 | feature permutation | 特征混洗（channel shuffle 是跨通道重排，本文只在选中的通道内重排空间位置） | [FPA §3.1 式（4），PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| 置换矩阵 | permutation matrix | 随机打乱（π 是每步每样本重抽的矩阵，写“打乱”会丢掉可微与可复现这两层） | [FPA 式（5），PDF 第 4 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=4) |
+| 通道比例 | channel ratio | 置换比例（γ 与 p 都在选通道：γ 定比例、p 是每张特征图过不过门的概率，平均置换通道比例是 γ·p；不要把 p 读成「通道内换多少像素」，π 作用时是整幅置换） | [FPA §3.1 与 §4.1，PDF 第 4、7 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=7) |
+| 长程依赖 | long-range dependency | 全局特征（依赖是架构性质，全局特征是它对特征表示的影响） | [FPA §1，PDF 第 2 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=2) |
+| 异质迁移性 | heterogeneous transferability | 跨架构迁移（可作解释，但标题与实验口径统一用异质/同质） | [FPA 标题与 §4.1，PDF 第 1、6 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=6) |
+| 感受野 | receptive field | 视野（早期层神经元能取到的输入范围，写“扩大感受野”而不是“看到更多图”） | [FPA §3.2(a)，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
+| 隐式集成 | implicit ensemble effect | 模型集成（本文只有一个代理模型，是把它在每步实例化成不同卷积核） | [FPA §3.2(c)，PDF 第 6 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=6) |
+| 虚拟层 | virtual layer | 插件层（zero FLOP and zero parameters 是它的定义特征，写“插件”会丢掉这两个前提） | [FPA §3.1，PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| 零 FLOP | zero FLOP | 零开销（层本身不耗 FLOP，但每次迭代仍要做完整前向与反传，Table 3 的 4.2/4.3 分钟即此） | [FPA §3.1 与表 3，PDF 第 3、8 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -89,5 +98,9 @@ related:
 | PI | Perturbation Initialization | 指 GMIPI 与 LPAPI 的组合；单独出现时注意区分。 | [LPAA §3.3，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
 | GMIPI | GMI-based perturbation initialization | 把 GMI 动量方向投影成初始扰动，不是初始化动量。 | [LPAA 式（7），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
 | LPAPI | LPA-based perturbation initialization | 用 LPA 处理 x+δ_M 得到初始扰动。 | [LPAA 式（8），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| FPA | Feature Permutation Attack (FPA) | 标题与摘要用复数 Attacks，§3.1 定义处写单数 Attack；正文统一写 FPA，展开时按定义处的单数。 | [FPA §3.1，PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| FPA-R | FPA with Random Permutation | γ=0.3、p=0.2、插在第 5 个卷积块后；引用任何 FPA-R 结果都要带这三个设定，否则数值无意义。 | [FPA §3.1，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
+| FPA-N | FPA with Neighborhood Permutation | γ=0.6、p=0.5、插在第 2 个卷积块后；与 FPA-R 的超参和位置都不同，两者不可互换。 | [FPA §3.1，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
+| FP | Feature Permutation | 既指置换操作 P(·)，也指承载它的虚拟层；写“FP 操作”指前者，写“FP 层”指后者，不要混用。 | [FPA §3.1 式（4）（5），PDF 第 3–4 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
