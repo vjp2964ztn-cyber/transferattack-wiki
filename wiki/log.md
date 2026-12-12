@@ -2,6 +2,14 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-12
+
+* @workbuddy/agent 用户投喂 `Luo 等 - 2025 - Disrupting Semantic and Abstract Features for Better Adversarial Transferability.pdf`，**查重命中、未重复归档**：MD5 `ac9d077a…` 与库内 [SAFER](adversarial-examples/advanced-objective/papers/disrupting-semantic-and-abstract-features/index.md) 的 `paper.pdf` 逐字节相同，英文归档（49 个文件）与中文译本（9 篇）都已在 `origin/main`。按用户选择**只升级速览、不重抽取**：`coverage` 从 `partial` 补到 `full`。这篇与前几篇不同，**表格全在文本层**（Table 1–8 都可直接取），所以本轮做的是逐格复算而不是渲染读表；只有 Fig. 3/4 的柱状图无法取数。补记出处：ACM MM '25（2025-10-27~31，Dublin），PDF 内无 DOI 与卷号页码。
+* @workbuddy/agent [SAFER 速览](adversarial-examples/advanced-objective/papers/disrupting-semantic-and-abstract-features/digest.md) 结掉五条待核，核心是**平均口径定案**：论文正文所有「average margin」都是**含白箱那一格的 8 列平均**，Table 1 的 3.1 复算为 3.08，只算 7 个黑箱才是 3.4——原速览把这 0.3 的差记成「作者算错」，实际是口径不同。同一口径下 Table 4 的 3.2/2.5/3.4、Table 6 的 2.5/3.5/3.7、Table 7 的 2.6/2.8 全部复现（误差 <0.05）。
+* @workbuddy/agent 记下两条新发现的不一致：**①Table 8 的「best baseline」实为 RPA**——正文称 4.7/3.5/3.1 是超过最佳基线的幅度，这三个数恰好等于对 RPA 的 8 列平均差（4.69/3.53/3.12），但 EMI 与 GMI 两个分块上 NAA 都比 RPA 高（69.76 对 68.49、68.91 对 67.48），实际对最强基线只有 3.4/2.1/3.2。Table 7 的同类声称没这个问题：VGG-16 源的 3.3 确实对 RPA，因为该源上 RPA（77.83）高于 NAA（76.20）。**②Table 5 的消融百分比复现不出**——穷举 8 列全部 255 个非空子集，没有一组能让 BlockMix 落在 16.3、Self-Mix 落在 32.6；8 列是 18.35/29.07，7 黑箱 21.51/33.80，4 常规 CNN 26.70/36.98，3 集成 14.60/29.57。结合该表 MIM 基线比 Table 1 低 0.4–0.7，判断是更早一次重跑留下的数。
+* @workbuddy/agent 另修两处旧问题：`abstract.md` 的 `description` 原是占位文案「Abstract 的 PDF 定位与阅读记录」（整个 advanced-objective 方向 6 篇都是这样，索引条目也跟着是这句话），已换成实质摘要并 `coverage` 改 `full`；`log.md` 里 2026-12-11 那条标题带了「（P2FA 升级）」后缀，触发 okf 层「日期标题应为 YYYY-MM-DD」，已去掉后缀。`spec.md` 的 R5.2 与 R2 同步更新为定案结论。
+* @workbuddy/agent 校验：`digest.py check` 通过，`wiki.py index` 刷新 2 个索引，`okf` / `links` / `spec` / `translation` 四层各 0 错。未改动 PDF、章节原文块、图表与中文译本。
+
 ## 2026-12-11
 
 * @workbuddy/agent 投喂论文 [Boosting Adversarial Transferability Against Defenses via Multi-Scale Transformation](adversarial-examples/input-transformation-based/papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/index.md)（SGP，Guo 等，汕头大学，2025）。MD5 `d3adb90c…` 查重无重复。PDF 12 页、8 节、3 图：章节由 `paper_pdf.py` 只自动认出 abstract（1:6）与 reference（11:18），其余六节因 LNCS 版式的标题写法手工标定（introduction 1:21、related-work 3:4、method 4:2、experiment 7:23、conclusion 11:2、acknowledge 11:12）。**版本信息缺失**：LNCS 双栏、页眉带作者缩写，但 PDF 内无会议名、无 DOI、无卷号页码，按 2025 年投稿/预印本处理，正式出处待补。三张图全是内嵌位图（图 1 流程图 834×569 在第 3 页、图 2 七联 Grad-CAM 963×312 在第 4 页、图 3 层数消融 573×438 在第 10 页），`figure_requests` 为空；图 1 与图 2 的 `section` 为 null，因为提取器按「图在节标题之前」判定，实际归属在译本里用显式嵌入表达。归属 input-transformation-based：变换只作用在梯度估计点，更新仍是 MI-FGSM 的 sign + 固定步长，`m=1` 直接退化为 MI-FGSM。
@@ -19,8 +27,6 @@
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 金字塔层数](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 分段高斯金字塔](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 投喂论文 [Boosting Adversarial Transferability Against Defenses via Multi-Scale Transformation](adversarial-examples/input-transformation-based/papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/index.md)
-
-## 2026-12-11（P2FA 升级）
 
 * @workbuddy/agent 用户投喂 P2FA 的 PDF（桌面下载件 `pdf_download_C3165D1A…pdf`），**查重命中、未重复归档**：MD5 `851a3f86…` 与库内 [P2FA](adversarial-examples/advanced-objective/papers/p2fa-pixel2feature-attack/index.md) 的 `paper.pdf` 逐字节相同，英文归档与中文译本都已在 `origin/main`（提交 `ff2ad2d`）。按用户选择**只升级速览、不重抽取**：`coverage` 从 `partial` 补到 `full`，`abstract.md` 的 `description` 从占位的「Abstract 的 PDF 定位与阅读记录」改为实质摘要（此前索引里这篇的条目就是这个占位文案，已一并修掉）。核心表格都是位图，用 `pypdfium2` 分段高倍渲染后逐格读：Table 2/3 在第 7–8 页、Table 4 在第 9 页、Fig 3–5 在第 14–15 页、附录 Table 6/7 在第 17–18 页。**整页 2.6 倍渲染对 Table 4 不够**，Res-152 段读串了两行，改 5 倍分段裁切后才发现，读数以分段结果为准。
 * @workbuddy/agent [P2FA 速览](adversarial-examples/advanced-objective/papers/p2fa-pixel2feature-attack/digest.md) 补入 Table 2/3/4 的逐格数值与五项审读：①**「2.1%」是含白盒口径**——按 Average 列四源再平均是 94.8 vs 92.8（+2.1），去掉白盒对角线只算黑盒是 94.0 vs 91.6（+2.4），作者报的 2.1 含对角线。②**28 个非对角格 P2FA 全部高于 BFA**，无一反转，比均值差更有说服力。③**ViT 增益（+15.7）是防御模型（+7.0）的两倍多**，逐列看 PiT-S +13.1、DeiT-B +16.2、CaiT-S +17.2、Swin-B +16.3，论文只给定性说法无机制分析；Res-152 源 → PiT-S 的 92.4% 是全表最高格，比同源打 Adv-Inc-v3 高 20.8 点，但只在 Res-152 源出现。④**叠加 PIDI 后差距从 2.4 扩到 4.1 点**，说明与输入变换是叠加增益。⑤**Fig 4 的 T=3 峰值之后是单调下降而非平台**，说明特征空间多次扰动会自我抵消，论文未解释；**Fig 5 里 BFA 的重要性最高而 BFA 又是最强基线**，P2FA 有一部分领先来自「选了最好的 W」，论文没做「所有方法用同一 W」的对照。

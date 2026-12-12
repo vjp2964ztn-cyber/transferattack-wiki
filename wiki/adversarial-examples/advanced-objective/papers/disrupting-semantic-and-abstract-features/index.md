@@ -2,7 +2,7 @@
 
 > 本层规则：[spec.md](spec.md)；未写明的条款继承上层。
 
-Abstract 的 PDF 定位与阅读记录。
+摘要提出 SAFER：用 BlockMix 破坏语义特征、用频谱 Self-Mix 破坏抽象特征，据 30 个变换副本估 FIA 式权重矩阵；声称在 CNN、ViT、八种防御与集成设定上全面超过 FIA/RPA/NAA。
 
 论文类型为 `Advanced objective`。章节条目标明 PDF 起始页，图表附件可单独查看。
 

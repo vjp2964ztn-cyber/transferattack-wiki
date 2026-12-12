@@ -1,9 +1,9 @@
 ---
 type: Advanced objective
 title: Abstract
-description: Abstract 的 PDF 定位与阅读记录。
+description: 摘要提出 SAFER：用 BlockMix 破坏语义特征、用频谱 Self-Mix 破坏抽象特征，据 30 个变换副本估 FIA 式权重矩阵；声称在 CNN、ViT、八种防御与集成设定上全面超过 FIA/RPA/NAA。
 status: draft
-coverage: partial
+coverage: full
 tags:
 - paper
 paper_title: Disrupting Semantic and Abstract Features for Better Adversarial Transferability
