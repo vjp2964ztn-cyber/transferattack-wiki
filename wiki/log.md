@@ -11,6 +11,9 @@
 * @workbuddy/agent 另两表核对一致：表 4 的 12 个标量（6 方法 × Gap/Corr）与正文全部吻合，FRO 的 Gap 0.0550 最低、比 SID 的 0.1020 低 46.1%，Corr 0.9173 排第 3；表 2 的 54 格与「9 列中 8 列最优」一致，标题的「eight image classifiers」与表体 9 列冲突，正文「eight of the nine」才是对的。
 * @workbuddy/agent 速览 `coverage` 由 `partial` 升为 `full`，`description` 换成实质摘要（三处表格转录问题的入口）；论文层 `spec.md` 的 R2.6 改写成已结案的表述，新增 R2.7（CWT/SID 跨表冲突）与 R3 引用陷阱 5 条；[P-0006](adversarial-examples/thoughts/problems/P-0006-fro-table-text-mismatch.md) 补字体层证据与到 P-0008 的交叉引用。
 * @workbuddy/agent 中译本补 4 条译注（表 1 图注处的 CWT/SID 冲突、§4.3 的「31」、§4.3 的「Swin 0.8%」、表 2 标题的「八个」），表值与正文一律照原文保留，不改写原文。
+* @workbuddy/agent 用户投喂 `Liu 等 - 2025 - Enhancing Adversarial Transferability via Component-Wise Transformation.pdf`（桌面导出件），**查重命中、未重复归档**：MD5 `2ba77c7be94ccf9e195a722518024fd2` 与库内 [CWT](adversarial-examples/input-transformation-based/papers/component-wise-transformation/index.md) 的 `paper.pdf` 逐字节相同（同为 15 页）。CWT 速览早已是 `coverage: full`，本次只结掉昨日 FRO 升级留下的跨篇待核。
+* @workbuddy/agent **CWT 速览的「FRO 跨篇尚未核对」结案**（原待核第 3 条）：改为 `[已结]` 并指向 [P-0008](adversarial-examples/thoughts/problems/P-0008-fro-cwt-sid-row-conflict.md)——FRO 表 1/表 3 的 CWT 行在 10 个共有列上 8 列不同，且表 3 的 SID 行逐格等于表 1 的 CWT 行；SIA/DeCoWA/OPS/FRO 四行逐格相同排除「不同实验」解释。「FRO 比 CWT 高 3.83」只对应 FRO 表 1 口径，换表 3 为 +4.82。另拆出一条仍待核：N（20 对 21）与受害模型集（8 对 11/12）仍不对等。
+* @workbuddy/agent CWT 论文层 `spec.md` 新增 R2.6：FRO 声称「超过 CWT」的幅度不算对 CWT 的有效外部验证，跨篇引用须写明取自哪张表、不得当作同设定复现；[P-0004](adversarial-examples/thoughts/problems/P-0004-cwt-table-conflicts.md) 与 P-0008 互相加 `related`。中译本未动（原文数值照旧，本次增量全在英文层的引用规则）。
 
 ## 2026-12-12
 

@@ -28,6 +28,7 @@ related:
 - /adversarial-examples/input-transformation-based/papers/component-wise-transformation/method.md
 - /adversarial-examples/input-transformation-based/papers/component-wise-transformation/appendix.md
 - /adversarial-examples/thoughts/problems/P-0003-ni-fgsm-paper-parameters.md
+- /adversarial-examples/thoughts/problems/P-0008-fro-cwt-sid-row-conflict.md
 ---
 
 # P-0004 CWT 的符号 N 兼指块数与变换副本数，表 4 图注与表 A2 的 US-MM 行也互相矛盾
