@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Appendix
-description: Appendix 的 PDF 定位与阅读记录。
+description: 附录含实现细节（数据与基线版本、层选择）、全量结果（表 3 的 N 扫描、表 4 的 CNN–ViT 前端响应关系、表 5 的效率）；表 3 的 SID 行与表 1 的 CWT 行逐格相同，两表对 CWT 的描述互斥。
 status: draft
 coverage: partial
 tags:

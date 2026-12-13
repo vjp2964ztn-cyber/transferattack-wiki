@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Conclusion
-description: Conclusion 的 PDF 定位与阅读记录。
+description: 结论重述「从前端响应与隐式集成的角度重看输入变换」，并称对抗训练、重建式预处理、净化与随机化防御下均有稳定提升；没有独立的局限节，未写适用边界与失败情形。
 status: draft
 coverage: partial
 tags:

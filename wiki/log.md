@@ -2,6 +2,16 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-13
+
+* @workbuddy/agent 用户投喂 `Liu 等 - 2026 - Enhancing Adversarial Transferability through Block Stretch and Shrink.pdf`（桌面导出件），**查重命中、未重复归档**：MD5 `0492f6e51fb3bb82773949e58575bf4f` 与库内 [FRO](adversarial-examples/input-transformation-based/papers/frontend-response-oriented-input-transformation/index.md) 的 `paper.pdf` 逐字节相同（同为 25 页）。文件名用的是 v1 标题，正文第 1 页仍是 v2 标题，见 [P-0005](adversarial-examples/thoughts/problems/P-0005-fro-two-titles.md)。按用户选择升级速览到 full。
+* @workbuddy/agent **「31 个最优格」结案，改用字体层判定**。原先靠渲染页目视数出 38 格；本次用 `visitor_text` 取 `/BaseFont`（`CMBX10` 为粗体、`CMR10` 为常规体），再按「每行必须 11 个数」的约束解析每格加粗，得到表 1 的加粗与「块内逐列最大」在 **55/55 列**上完全吻合（含平局全部加粗）。FRO 占 **38 格**：独占 37，另 1 格与 SID 并列于 ViT 代理块 Inc-v4（同为 86.3）。正文的 31 差 7 格，只算独占得 37、只算 6 个 CNN 列得 20、只算 5 个 Transformer 列得 18，任何口径都还原不出。
+* @workbuddy/agent **新问题 [P-0008](adversarial-examples/thoughts/problems/P-0008-fro-cwt-sid-row-conflict.md)：表 1 与表 3 对 CWT、SID 两行互斥**。同为 ResNet-18 代理、N=21，SIA / DeCoWA / OPS / FRO 四行在 10 个共有列上逐格相同（证明同源同一次运行），但 CWT 行 8/10 不同、SID 行 9/10 不同，且**表 3 的 SID 行逐格等于表 1 的 CWT 行**。旁证同向：表 3 的加粗有 3/72 与列最大不符，3 处全落在 CWT 上（N=10 的 VGG-16 与 Inc-v3、N=26 的 VGG-16），都是「印出来的 CWT 值 ≥ FRO 却标了 FRO」。后果：「FRO 比 CWT 高 3.83 点」须限定为「比表 1 中名为 CWT 的那一行」；换表 3 的 CWT 行，9 个共有黑箱列上差 4.82 点（FRO 87.46 对 CWT 82.63），方向不变、幅度变；SID 在两表间差 8.49 点（74.76 对 83.24）。
+* @workbuddy/agent **表 3 的 432 格全表核对**（36 行 × 12 列，逐行解析无歧义）。FRO 的 11 个黑箱列均值随 N 单调升：85.25 / 88.16 / 89.00 / 89.68 / 90.71 / 92.67，11 列里 10 列严格单调，只有 Inc-v3 在 N=21 回落 0.4（96.7→96.3→97.0）。表 3 的列集与表 1 不同（多 RN-101、VGG-16，少 DN-121），两表均值分母不同，不可互比。
+* @workbuddy/agent 另两表核对一致：表 4 的 12 个标量（6 方法 × Gap/Corr）与正文全部吻合，FRO 的 Gap 0.0550 最低、比 SID 的 0.1020 低 46.1%，Corr 0.9173 排第 3；表 2 的 54 格与「9 列中 8 列最优」一致，标题的「eight image classifiers」与表体 9 列冲突，正文「eight of the nine」才是对的。
+* @workbuddy/agent 速览 `coverage` 由 `partial` 升为 `full`，`description` 换成实质摘要（三处表格转录问题的入口）；论文层 `spec.md` 的 R2.6 改写成已结案的表述，新增 R2.7（CWT/SID 跨表冲突）与 R3 引用陷阱 5 条；[P-0006](adversarial-examples/thoughts/problems/P-0006-fro-table-text-mismatch.md) 补字体层证据与到 P-0008 的交叉引用。
+* @workbuddy/agent 中译本补 4 条译注（表 1 图注处的 CWT/SID 冲突、§4.3 的「31」、§4.3 的「Swin 0.8%」、表 2 标题的「八个」），表值与正文一律照原文保留，不改写原文。
+
 ## 2026-12-12
 
 * @workbuddy/agent 补齐 [FPA 归档](adversarial-examples/gradient-based/papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/index.md) 的剩余步骤：`assets/spec.md` 从 TODO 骨架换成实质条款（9 个位图的归属、Fig 2 两幅共用同一输入网格、Fig 3 按 `03/04/05`、`06/07/08` 两行展开且每行都是 `Original → FP-R → FP-N`）；中文译本 7 章写完（`human/zh-CN/adversarial-examples/gradient-based/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/`）并加入中文总目录，`translation_check.py` 通过；`abstract.md` 的占位 `description` 换成实质摘要后 `wiki.py index` 刷新 2 个索引。

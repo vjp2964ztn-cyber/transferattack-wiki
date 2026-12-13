@@ -28,11 +28,15 @@
 
 FRO 在不同源模型下实现了稳定的迁移性。在分块比较中，FRO 获得 31 个最佳黑盒结果，多于 SID、OPS、CWT、SIA 和 DeCoWA。这表明 FRO 并非针对某一特定代理架构量身定制，而是在白盒源模型改变时仍然有效。
 
+> **译注（「31」与表格加粗不符）**：表 1 的粗体在 55 个「块内逐列最大」格上与逐列复算完全吻合，其中归 FRO 的是 **38 格**（独占 37，另 1 格与 SID 并列于 ViT 代理块的 Inception-v4 列，同为 86.3）。正文的 31 与表格自身编码的 38 不符，差的 7 格用任何口径都还原不出（只算独占 37、只算 CNN 列 20、只算 Transformer 列 18）。引用时用 38/51，不要引 31。详见 [P-0006](../../../../../wiki/adversarial-examples/thoughts/problems/P-0006-fro-table-text-mismatch.md) 与速览的结果表。
+
 结果还表明，使用更深或更复杂的源模型并不总能带来更好的迁移性。例如，以 ResNet-18 作为源模型时，FRO 在若干目标模型上取得的结果高于以 ResNet-101 作为源模型，这些目标模型包括 ResNet-50、ResNeXt-50、DenseNet-121、Inception-v3、Inception-v4、Visformer 和 Swin。这与我们的动机一致：在基于输入变换的攻击中，迁移性不仅取决于源模型的能力，还取决于源前端是否保留了有助于梯度聚合的、由变换诱导的响应差异。
 
 我们还报告了每个目标模型的全局黑盒最佳结果。该指标在不同源模型设定中选取最高的黑盒成功率，同时排除白盒情形，反映出攻击者在多个代理模型之间进行选择这一实际场景。在此标准下，FRO 在 11 个目标模型中的 6 个上取得最佳结果，包括 ResNet-50、ResNeXt-50、DenseNet-121、Inception-v3、Inception-v4 和 Visformer。
 
 即使 FRO 在某个目标列中并非最佳，它与最佳结果的差距通常也很小。例如，ResNet-18 上的最佳结果为 99.0%，而 FRO 达到 98.8%。在 PiT 和 Swin 上，FRO 分别仅比最佳结果低 0.4% 和 0.8%。总体而言，这些结果表明 FRO 对源模型选择具有鲁棒性，并在分块最佳结果、全局黑盒最佳结果和平均黑盒成功率之间取得了最佳的整体平衡。
+
+> **译注（Swin 的 0.8%）**：按表 1 逐列复算，PiT 上全局黑盒最优是 CWT 的 89.7%、FRO 最高 89.3%，差 0.4，对得上；Swin 上全局最优是 SIA 的 90.2%、FRO 最高 90.0%，差 **0.2**，不是 0.8；若改按块内（ViT 代理）算则是 1.0。两种读法都不是 0.8。
 
 ## 4.4 防御实验
 
@@ -57,6 +61,8 @@ FRO 在九种防御设定中的八种上取得最佳攻击成功率，展示出�
 ---
 
 **表 1.** 在五种源模型设定下，不同攻击方法在六个 CNN 和五个基于 ViT 的模型上的攻击成功率（%）。对于每个源模型分块，每个目标模型列中的最佳结果以粗体标出。$*$ 表示白盒攻击结果，即源模型与目标模型相同。$\dagger$ 表示跨所有源模型分块、每个目标模型列中的最佳黑盒结果，不包括白盒结果。（表头英文原文保留：**Attack / ResNet-18 ⇒ / Inception-v3 ⇒ / ViT ⇒ / ResNet-101 ⇒ / DenseNet-121 ⇒；ResNet-18、ResNet-50、ResNext-50、DenseNet-121、Inception-v3、Inception-v4、ViT、PiT、Visformer、Swin、CaiT**）
+
+> **译注（CWT 与 SID 两行）**：本表 ResNet-18 块的 CWT 行与表 3（附录，PDF 第 22 页）N=21 组的 SID 行在 10 个共有列上逐格相同；而两表对 CWT 的描述互斥（8/10 列不同）。同表其余四行（SIA、DeCoWA、OPS、FRO）在 10/10 列上与表 3 完全一致，所以两表确为同一次运行。译文照原文保留表值，但引用 CWT 或 SID 的数值时必须写明取自哪张表。详见 [P-0008](../../../../../wiki/adversarial-examples/thoughts/problems/P-0008-fro-cwt-sid-row-conflict.md)。
 
 | 攻击 | ResNet-18 | ResNet-50 | ResNext-50 | DenseNet-121 | Inception-v3 | Inception-v4 | ViT | PiT | Visformer | Swin | CaiT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -99,6 +105,8 @@ FRO 在九种防御设定中的八种上取得最佳攻击成功率，展示出�
 ---
 
 **表 2.** 使用 Inception-v3 作为白盒模型并将数量规模设为 21 时，不同攻击方法在八个采用不同防御的图像分类器上的攻击成功率（%）。最佳结果以粗体标出。（表头英文原文保留：**Attack / Inception-v3 ⇒；Inception-v3 (ens3)、Inception-v3 (ens4)、Inception-ResNet-v2 (ens2)、RS、HGD、NRP (→ResNet18)、NRP (→ViT)、AT、DiffPure**）
+
+> **译注（表 2 标题的「八个」）**：表体是 **9 列**受防御设定，正文 §4.4 也写「九种中的八种」。标题的「八个」与表体不符，以表体 9 列为准。标题另把 $N$ 说成「number scale（数量规模）」，正文一律叫「number of transformed views（变换视图数）」，译文照原文保留标题措辞。
 
 | 攻击 | Inception-v3 (ens3) | Inception-v3 (ens4) | Inception-ResNet-v2 (ens2) | RS | HGD | NRP (→ResNet18) | NRP (→ViT) | AT | DiffPure |
 |---|---|---|---|---|---|---|---|---|---|

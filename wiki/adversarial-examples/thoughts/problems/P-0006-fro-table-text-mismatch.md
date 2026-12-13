@@ -23,6 +23,7 @@ sources:
 related:
 - /adversarial-examples/input-transformation-based/papers/frontend-response-oriented-input-transformation/experiment.md
 - /adversarial-examples/input-transformation-based/papers/frontend-response-oriented-input-transformation/method.md
+- /adversarial-examples/thoughts/problems/P-0008-fro-cwt-sid-row-conflict.md
 ---
 
 # P-0006 FRO 正文的三处数字与表格不符
@@ -32,6 +33,8 @@ related:
 三处可以逐格核对的不一致，都在同一篇论文内：
 
 **一、「31 个最佳格」与表格加粗不符**。§4.3 写「FRO obtains 31 best black-box results, more than SID, OPS, CWT, SIA, and DeCoWA」。[^sec43] 按 PDF 第 15 页表 1 的加粗格逐块数：ResNet-18 块 9 格、Inception-v3 块 10 格、ViT 块 2 格、ResNet-101 块 8 格、DenseNet-121 块 9 格，合计 **38** 格（黑盒格总数 51）。差 7 格。[^t1]
+
+这一条已经从「渲染页目视」升级为**字体层判定**：用 `visitor_text` 逐段取 `/BaseFont`，`CMBX10` 为粗体、`CMR10` 为常规体，再按「每行必须 11 个数」的约束解析出每格的加粗标记。结果：表 1 的加粗与「块内逐列最大」在 **55/55 列**上完全吻合（含平局全部加粗），FRO 占 38 格，其中独占 37、另 1 格与 SID 并列于 ViT 代理块 Inc-v4（同为 86.3）。差的 7 格还原不出任何口径：只算独占得 37、只算 6 个 CNN 列得 20、只算 5 个 Transformer 列得 18。所以「31」是错的，「38/51」才是表格自身编码的数。
 
 **二、「Swin 只低 0.8%」与表算不符**。§4.3 写「On PiT and Swin, FRO is only 0.4% and 0.8% lower than the best results, respectively」。[^sec43] 按表 1 的 †（跨源块全局黑盒最优）列：PiT 最优 89.7（CWT，ViT 代理），FRO 最优 89.3，差 0.4，对得上；Swin 最优 90.2（SIA，ViT 代理），FRO 最优 90.0，差 **0.2**，不是 0.8。[^t1]
 
@@ -48,6 +51,9 @@ related:
 - PDF 第 15 页表 1 全表（5 块 × 6 方法 × 11 列，加粗与 ∗/† 标注）。[^t1]
 - PDF 第 13 页 §4.3 第 4 段与第 6 段。[^sec43]
 - PDF 第 16 页表 2 标题与表体。[^t2]
+- 加粗判定用 `pypdf` 的 `visitor_text` 取 `/BaseFont`：粗体为 `CMBX10`（表 1）与 `CMBX7`/`CMMIB7`（表 3），常规体为 `CMR10`/`CMR7`；小数点的 `CMMI10` 与粗体数字属于同一个数，解析时按「数字内可跨字体边界」处理。
+
+另有一处**表格之间**的冲突（不是正文与表格），单独记在 [P-0008](P-0008-fro-cwt-sid-row-conflict.md)：表 1 的 CWT 行与表 3 的 SID 行逐格相同，两表对 CWT、SID 的描述互斥。
 
 ## 一处无法从 PDF 判定的缺失（不构成矛盾，但同样影响引用）
 
