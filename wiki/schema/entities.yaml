@@ -148,7 +148,11 @@ allOf:
         - contains:
             const: 怎么验证
         - contains:
+            const: 成本全景
+        - contains:
             const: 判定标准
+        - contains:
+            const: 影响
         - contains:
             const: 状态
 - if:
