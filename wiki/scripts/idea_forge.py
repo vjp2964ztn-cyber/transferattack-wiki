@@ -53,8 +53,23 @@ COMPOUND = {"ε / 步数 / 步长": ("ε", "步数 T", "步长 α", "衰减 μ")
 SPLIT_VALUE = re.compile(r"[、，,]\s*")
 # 候选的影响栏要能指到具体做法，不是「有意义」「值得研究」。
 IMPACT_ACTIONS = re.compile(r"改|不再|应当|应该|必须|会变|需重写|失效|不再成立|降到|升到")
-# 指到具体对象：库内链接、论文路径、或一个方法缩写（两个以上连续大写字母）。
-IMPACT_POINT = re.compile(r"\]\(|papers/|[A-Z]{2,}")
+# 指到具体对象：库内链接、论文路径。
+IMPACT_LOCATOR = re.compile(r"\]\(|papers/")
+# 方法缩写：两个以上连续大写字母。但 BP、ASR、GPU 这类是计量与硬件词——
+# 写「BP 会降到 5」并没有指向任何人的做法，按方法名算会让影响栏白白过关。
+NOT_METHODS = frozenset(
+    {"BP", "ASR", "GPU", "CPU", "TPU", "FLOP", "FLOPS", "FPS", "OOM", "RAM", "VRAM"}
+)
+ACRONYM = re.compile(r"(?<![A-Za-z0-9])[A-Z][A-Z0-9]{1,}(?![A-Za-z0-9])")
+# 成本表的内部算术：1 个标准实验 = 10⁴ BP；同一页各阶段 BP / 图数 应相同（那就是 T × N）。
+STANDARD_BP = 10_000
+COST_STANDARD_TOLERANCE = 0.02
+COST_RATIO_TOLERANCE = 0.01
+_SUPERSCRIPT = {
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+    "⁻": "-", "⁺": "+",
+}
 
 
 def paragraphs(text: str) -> list[str]:
@@ -143,12 +158,13 @@ def hypothesis_errors(page: Document, relative: Path) -> tuple[list[str], list[s
         missing = [name for name, pattern in COST_ITEMS.items() if not pattern.search(cost)]
         if missing:
             errors.append(f"「成本全景」缺 {'/'.join(missing)}")
+        errors.extend(cost_arithmetic_issues(cost))
 
     impact = section(body, "影响")
     if impact is None:
         errors.append("缺少「影响」章节：说不出会改谁的什么做法，就是复述已知结论")
     else:
-        if not IMPACT_POINT.search(impact):
+        if not impact_points(impact):
             errors.append(
                 "「影响」段没有指向任何具体方法或库内页面：点名一个方法缩写、一条链接，"
                 "否则读者无法核对谁的做法会变"
@@ -235,6 +251,113 @@ def run_check(bundle: Path) -> int:
         print(f"WARN  {DEAD_ENDS.name}: {message}")
     print(f"\n创意层检查：{total} 个错误 · {warned} 个提醒（提醒不算通过，逐条看）")
     return 1 if total else 0
+
+
+def impact_points(text: str) -> list[str]:
+    """「影响」段指向的具体对象：库内链接、论文路径、方法缩写。
+
+    `[A-Z]{2,}` 会连 BP、ASR 一起命中，所以缩写要过一遍名单。
+    """
+    found = IMPACT_LOCATOR.findall(text)
+    found.extend(token for token in ACRONYM.findall(text) if token not in NOT_METHODS)
+    return found
+
+
+def _expand_superscripts(text: str) -> str:
+    """把 10⁵ / 10⁻³ 展开成 10^5 / 10^-3。
+
+    不展开的话 NFKC 会把上标压成普通数字，2.4×10⁵ 会变成 2.4×105。
+    """
+
+    def repl(match: re.Match[str]) -> str:
+        return "^" + "".join(_SUPERSCRIPT[ch] for ch in match.group(0))
+
+    return re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+", repl, text)
+
+
+def parse_scalar(text: str) -> float | None:
+    """取单元格里的一个数：2.4×10⁵ / 10⁴ / 1.2e6 / 120。取不到返回 None。"""
+    value = _expand_superscripts(text).replace(" ", "").replace("×", "x").replace("*", "x")
+    match = re.search(r"(\d+(?:\.\d+)?)x10\^(-?\d+)", value)
+    if match:
+        return float(match.group(1)) * 10 ** int(match.group(2))
+    match = re.search(r"(?<![\d.])10\^(-?\d+)", value)
+    if match:
+        return 10 ** int(match.group(1))
+    match = re.search(r"(\d+(?:\.\d+)?)[eE]([+-]?\d+)", value)
+    if match:
+        return float(match.group(1)) * 10 ** int(match.group(2))
+    match = re.search(r"(\d+(?:\.\d+)?)", value)
+    return float(match.group(1)) if match else None
+
+
+def parse_product(text: str) -> float | None:
+    """图数列：`4 × 200` 算乘积，`1000` 就是它本身。"""
+    value = _expand_superscripts(text).replace(" ", "").replace("×", "x")
+    parts = re.findall(r"\d+(?:\.\d+)?", value)
+    if not parts:
+        return None
+    total = 1.0
+    for part in parts:
+        total *= float(part)
+    return total
+
+
+def cost_table(cost: str) -> list[dict[str, str]]:
+    """把「成本全景」里的表格解析成行。没有表格就返回空。"""
+    lines = [line.strip() for line in cost.splitlines() if line.strip().startswith("|")]
+    if len(lines) < 2:
+        return []
+    header = [cell.strip() for cell in lines[0].strip("|").split("|")]
+    rows: list[dict[str, str]] = []
+    for line in lines[1:]:
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) != len(header):
+            continue
+        if all(set(cell) <= set("-: ") for cell in cells):
+            continue
+        rows.append(dict(zip(header, cells)))
+    return rows
+
+
+def cost_arithmetic_issues(cost: str) -> list[str]:
+    """成本表内部的算术：折合标准实验 = BP / 10⁴，同一页各阶段 BP / 图数 应相同。
+
+    解析不出数就跳过——四件套只要求写得出来，格式自由不算错，算错才算。
+    """
+    issues: list[str] = []
+    rows = cost_table(cost)
+    if not rows:
+        return issues
+
+    def cell(row: dict[str, str], *keys: str) -> str:
+        for key in keys:
+            for name, value in row.items():
+                if key in name:
+                    return value
+        return ""
+
+    ratios: list[float] = []
+    for row in rows:
+        bp = parse_scalar(cell(row, "BP"))
+        images = parse_product(cell(row, "图数"))
+        standard = parse_scalar(cell(row, "折合"))
+        if bp and standard:
+            expect = bp / STANDARD_BP
+            if abs(expect - standard) > max(1.0, expect * COST_STANDARD_TOLERANCE):
+                issues.append(
+                    f"「成本全景」折合标准实验 {standard:g} 与 BP/10⁴ = {expect:g} 不符"
+                )
+        if bp and images:
+            ratios.append(bp / images)
+    if len(ratios) > 1:
+        low, high = min(ratios), max(ratios)
+        if high - low > max(1.0, high * COST_RATIO_TOLERANCE):
+            issues.append(
+                f"「成本全景」各阶段 BP/图数 不一致（{low:g} 与 {high:g}）："
+                "同一页换了设定要在表里说明"
+            )
+    return issues
 
 
 def settings_table(body: str) -> dict[str, str]:
