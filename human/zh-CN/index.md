@@ -35,3 +35,4 @@
 | Advanced objective | [基于神经元归因的可迁移攻击（NAA）](adversarial-examples/advanced-objective/naa-neuron-attribution-based-attack/index.md) |
 | Advanced objective | [像素到特征攻击：重新审视扰动空间以提升对抗迁移性（P2FA）](adversarial-examples/advanced-objective/p2fa-pixel2feature-attack/index.md) |
 | Advanced objective | [用预训练模型学习面向多图任务的通用对抗扰动（LAMP）](adversarial-examples/advanced-objective/lamp-universal-adversarial-perturbations-multi-image/index.md) |
+| Advanced objective | [通过语义增强的动态对比交互实现高迁移性视觉-语言攻击（SADCA）](adversarial-examples/advanced-objective/sadca-semantic-augmented-dynamic-contrastive-attack/index.md) |

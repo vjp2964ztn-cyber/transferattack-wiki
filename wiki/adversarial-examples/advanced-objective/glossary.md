@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-15T19:48:30+08:00
+  at: 2026-12-15T20:21:07+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -69,6 +69,13 @@ related:
 | 位置无关攻击 | position-invariant attack | 顺序无关攻击 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=5) |
 | 扰动个数 | number of perturbations | 迭代次数 (T) | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=6)，原文符号记作两个竖线夹 delta，主实验取 2 |
 | 污染指数 | contamination index (CI) | — | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=9) |
+| 视觉-语言预训练模型 | vision-language pre-training (VLP) model | 多模态大模型（LVLM 指后文的生成式大模型，两者不混用） | [Abstract，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
+| 跨模态对齐 | cross-modal alignment | 模态对齐（泛指，未说明是哪两个模态） | [§2.1，PDF 第 2 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=2) |
+| 对比交互 | contrastive interaction (CI) | 对比学习（泛称；本篇 CI 是 SADCA 的模块名） | [§3.2、Fig. 4，PDF 第 4 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=4) |
+| 动态交互 | dynamic interaction (DI) | 动态对比交互（DI 与 CI 在 Fig. 4 消融里可分别开关，不合并） | [§3.2、Fig. 4，PDF 第 4 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=4) |
+| 语义增强模块 | semantic augmentation module (SA) | 语义增强（泛称；本篇 SA 含图像局部增强与文本混合增强两半） | [§3.2、Fig. 5，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
+| 语义中心 | semantic center | 聚类中心（原文指与配对文本对齐的语义表示中心，非聚类） | [§3.2，PDF 第 3–4 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=3) |
+| 语义一致性 | semantic consistency | 语义相似度（原文语义一致性指图文匹配关系，不是单一相似度数值） | [Abstract，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
 
 ## 方法名与缩写
 
@@ -86,5 +93,15 @@ related:
 | UAP-VLP | Universal Adversarial Perturbations for Vision-Language Pre-trained Models (UAP-VLP) | 对照方法 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
 | Doubly-UAP | Doubly-Universal Adversarial Perturbations (Doubly-UAP) | 对照方法 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
 | Jailbreak-MLLM | Jailbreak-MLLM | 对照方法，出自 Schaeffer et al. 2025，原文未给缩写展开 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
+| SADCA | Semantic-Augmented Dynamic Contrastive Attack (SADCA) | 首次出现写全称，后文只写 SADCA；不写「SADCA 攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
+| SGA | Set-level Guidance Attack (SGA) | 对照方法，出自 Lu et al. 2023；原文未展开缩写，按引文标题写全称 | [§1，PDF 第 2 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=2) |
+| SA-AET | Semantic-Aligned Adversarial Evolution Triangle (SA-AET) | 对照方法，出自 Jia et al. 2025；原文未展开缩写，按引文标题写全称；SGA(LI)+SIA / SA-AET(LI)+SIA 中的 LI、SIA 保留原写法 | [§1，PDF 第 2 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=2) |
+| DRA | DRA | 对照方法，出自 Gao et al. 2024；原文未给缩写展开，分别写作 DRA，不补全称 | [§1，PDF 第 2 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=2) |
+| VLP | vision-language pre-training (VLP) | 模型写 VLP model，不写「多模态大模型」 | [Abstract，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
+| LVLM | large vision-language model (LVLM) | 后文的生成式大模型，与 VLP 区分 | [§4.2，PDF 第 7 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=7) |
+| ITR | image-text retrieval (ITR) | 与 TR、IR 子任务并提时保留原缩写 | [§4.1，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
+| TR | text retrieval (TR) | Table 1 起与 IR 成对报告（TR R@1 / IR R@1） | [§4.1，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
+| IR | image retrieval (IR) | Table 1 起与 TR 成对报告 | [§4.1，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
+| LI | large number of iterations (LI) | Fig. 1 图注给出；SGA(LI)、SA-AET(LI) 中保留括号写法 | [§1 Fig. 1 图注，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
