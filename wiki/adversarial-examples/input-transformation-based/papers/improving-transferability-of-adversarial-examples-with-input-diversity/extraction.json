@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "pdf_sha256": "9062fb35d0afb05ac292a5be825545d483a79837d4dfadc9c5fba7e0cc925a94",
+  "section_requests": [],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        5
+      ],
+      "end": [
+        1,
+        30
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        31
+      ],
+      "end": [
+        2,
+        47
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        48
+      ],
+      "end": [
+        2,
+        98
+      ]
+    },
+    "method": {
+      "start": [
+        2,
+        99
+      ],
+      "end": [
+        4,
+        57
+      ]
+    },
+    "experiment": {
+      "start": [
+        4,
+        58
+      ],
+      "end": [
+        8,
+        69
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        70
+      ],
+      "end": [
+        8,
+        92
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        10,
+        30
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-05-image-01.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-02.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-03.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-04.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-05.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-06.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-07.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-08.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-09.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-10.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 ---
 type: Spec
 title: component-wise-transformation · 本层规则
-description: CWT 论文的章节页与速览在本库里怎样算证据、怎样只算说法；重点是均值领先的噪声带、算力只在 BSR 一档对齐、以及缺无变换对照。
+description: CWT 论文的章节页与速览在本库里怎样算证据、怎样只算说法；重点是均值领先的噪声带、算力只在 BSR 一档对齐、缺无变换对照，以及 CWT 数值跨篇引用时须先定版本。
 status: draft
 extends: ../spec.md
 generated:
@@ -27,6 +27,7 @@ review_after: 2027-06-01
 3. **对 DIM、SIM、Admix、US-MM、MaskBlock 的 +17 点以上差距不算同预算比较**。这五个基线不设 N（按本库口径 N=1，BP=10），CWT 是 N=20（BP=200），差 20 倍梯度查询。按方向 R2.1 属算力不对等，只能作参考；§4.2 的"outperforms other baseline methods by at least 17.4%"正是这一档的差距，不得与对 BSR 的 +3.4 点并列读。
 4. **图 4、图 5 的曲线值不算表值**。五个超参消融与 pre-interpolation 对照的数值不在 PDF 文本层，只有图；引用只能写"图读数"或定性趋势，不能写成精确百分点。消融还全部在 RN-101 单一代理上做，"n=2 / smax=1.3 / k=2 最优"只在这一个代理上成立。
 5. **表 A1 的五个对抗训练模型不算干净的防御证据**。作者自己写这些模型 clean 精度不到 100%（错分率均 <5%），按领域 R2.1 未报 clean accuracy 时 ASR 变化不能单独归给攻击方法。
+6. **FRO 声称"超过 CWT"的幅度不算对 CWT 的有效外部验证**。FRO 把 CWT 列为基线，但它自己的表 1 与表 3 给出两组互斥的 CWT 行（10 个共有列里 8 列不同，且表 3 的 SID 行逐格等于表 1 的 CWT 行），见 [P-0008](../../../thoughts/problems/P-0008-fro-cwt-sid-row-conflict.md)；本篇自身的表格冲突见 [P-0004](../../../thoughts/problems/P-0004-cwt-table-conflicts.md)。两处叠加后，"FRO 比 CWT 高多少"没有唯一答案：按 FRO 表 1 算 +3.83，按表 3 算 +4.82。引用时必须写明取自哪张表，且 N（本篇 20 对 FRO 21）与受害模型集（8 对 11/12）也不对等，不得当作同设定复现。
 
 ## R5 禁止
 

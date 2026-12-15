@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Introduction
-description: Introduction 的 PDF 定位与阅读记录。
+description: 引言指出既有解释都停在图像级多样性或较高层响应，忽略了「变换与模型前端（早期特征编码）的交互」；据此提出把变换看作模型前置算子、把多视图视为对同一代理的隐式集成。
 status: draft
 coverage: partial
 tags:

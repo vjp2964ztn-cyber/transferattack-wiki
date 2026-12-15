@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Abstract
-description: Abstract 的 PDF 定位与阅读记录。
+description: 摘要提出 FRO：把输入变换视为代理模型前的预处理算子，用分块拉伸-收缩与全局相干透视形变两个算子构造「隐式集成」的前端响应，声称在 CNN 与 ViT 上同时提升黑盒迁移性，并把既有解释归为图像多样性、语义保持、注意力方差与假设空间增广四类。
 status: draft
 coverage: partial
 tags:

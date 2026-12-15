@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "pdf_sha256": "3dcf8a3e15c6441966d1088000c011e586e19667ff6527089b206a5599171784",
+  "section_requests": [
+    "abstract=1:6",
+    "introduction=1:21",
+    "related-work=3:4",
+    "method=4:2",
+    "experiment=7:23",
+    "conclusion=11:2",
+    "acknowledge=11:12",
+    "reference=11:18"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        6
+      ],
+      "end": [
+        1,
+        20
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        21
+      ],
+      "end": [
+        3,
+        3
+      ]
+    },
+    "related-work": {
+      "start": [
+        3,
+        4
+      ],
+      "end": [
+        4,
+        1
+      ]
+    },
+    "method": {
+      "start": [
+        4,
+        2
+      ],
+      "end": [
+        7,
+        22
+      ]
+    },
+    "experiment": {
+      "start": [
+        7,
+        23
+      ],
+      "end": [
+        11,
+        1
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        11,
+        12
+      ],
+      "end": [
+        11,
+        17
+      ]
+    },
+    "conclusion": {
+      "start": [
+        11,
+        2
+      ],
+      "end": [
+        11,
+        11
+      ]
+    },
+    "reference": {
+      "start": [
+        11,
+        18
+      ],
+      "end": [
+        12,
+        41
+      ]
+    }
+  },
+  "assets": {
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-10-image-01.png": {
+      "page": 10,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  }
+}

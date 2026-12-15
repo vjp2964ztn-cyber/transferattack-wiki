@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T18:27:10+08:00
+  at: 2026-12-11T15:02:54+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -25,7 +25,7 @@ related:
 | 输入变换 | input transformation | "数据增强"（增强指训练期做法，这里是优化期做法） | — |
 | 变换分布 | transformation distribution | — | — |
 | 变换次数 | number of transformations | "采样数" | — |
-| 局部不变性 | local invariance | 平移不变性（SIA、TIM 的 translation invariance 指模型对整图平移的鲁棒；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
+| 局部不变性 | local invariance | 平移不变性（TIM 的 translation invariance 指模型对整图平移的鲁棒；SIA 的 invariant 是结构不变，指各块锚点的相对关系不被块级变换破坏，也不是平移；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | 共识区域 | consensus region / 共识区域 | 关键目标区域（笼统，未说明是跨架构共识） | [Method §3.1，PDF 第 4-5 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=4) |
 | 高频区域 | high-frequency region / 高频区域 | — | [Method §3.2，PDF 第 5 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=5) |
 | 输入侧扰动编码 | input-side perturbation encoding / 输入侧扰动编码 | — | [Method §3.3，PDF 第 6 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=6) |
@@ -52,14 +52,41 @@ related:
 | 掺混图像 | admixed image | 混合图像（原文 mixed image 指 mixup 的产物，admixed image 专指 admix 产物，Figure 1 两者分开标注） | [Method §3.2 式(2) 与 Figure 1，PDF 第 4 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
 | 掺混强度 | admixed strength, η | 混合系数 λ（λ 是 mixup 的等权插值系数，η 是 admix 中从图相对主图的比例，η′/γ） | [§4.6 与 Figure 3，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
 | 采样图像数 | number of sampled images, m2 | 副本数 m（m 是 SIM 的尺度副本数；m2 是 Admix 从其他类别采样的图像数，m1 才是掺混副本数） | [§3.2 式(3)、§4.6 图 2，PDF 第 4、7 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=4) |
+| 输入多样性 | input diversity / 输入多样性 | 输入多样化（把方法名改成动词，与原文 DI2-FGSM 的叫法脱节） | [§3.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
+| 变换概率 | transformation probability p / 变换概率 | 变换比例（p 是「以多大概率施加变换」，不是变换幅度） | [§3.3 式 (6)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
+| 随机缩放与填充 | random resizing and padding / 随机缩放与填充 | 随机裁剪（DIM 先缩放到 [299,330) 再补零到 330，不裁掉内容，与裁剪是两回事） | [§3.3 与脚注 1，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
+| 难样本 | hard examples / 难样本 | 难例（训练侧的说法；本文的 hard example 特指变换后不再能骗过模型的样本，与对抗样本不是一回事） | [§1，PDF 第 2 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=2) |
+| 假设空间 | hypothesis space / 假设空间 | 模型空间（H 的元素是函数 h:x→z，不是权重的空间） | [§3.2，PDF 第 3 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=3) |
+| 模型增广 | model augmentation / 模型增广 | 模型扩增（原文是采样代理的邻居，不是把模型数量扩增） | [§3.1 与 §3.3，PDF 第 3–4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=3) |
+| 变换算子 | input transformation operator / 变换算子 | 变换组合（op1∘op2 是函数复合，不是把两种变换并列使用） | [§3.3 式 (5)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
+| 算子采样 | operator sampling / 算子采样 | 算子搜索（这里是按阶分层随机采样，不是搜索） | [§3.3 式 (6)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
+| 扰动采样 | perturbation sampling / 扰动采样 | 噪声注入（δ 是加在输入前的有界扰动，不是噪声注入攻击） | [§3.4 式 (7)，PDF 第 4 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=4) |
+| 图像结构 | structure of image / 图像结构 | 语义结构 | [Definition 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；原文把它限定为各块锚点之间的相对关系，不是任意语义关系 |
+| 锚点 | anchor point / 锚点 | 中心点 | [Definition 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；特指图像块的中心，写「中心点」会被读成图像中心 |
+| 分块数 | splitting number, s / 分块数 | 块数 | [§4.1，PDF 第 5 页](papers/structure-invariant-transformation/paper.pdf#page=5)；s 是每边的分割数，实际块数是 s×s，s=3 时是 9 块，写成「块数」会把 3 读成总块数 |
+| 变换图集合 | set of transformed images, X / 变换图集合 | 变换集 | [Algorithm 1 第 3 行，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；X 是 N 张 SIT 图的集合，用于求平均梯度，「变换集」易读成变换种类的集合 |
+| 谱显著图 | spectrum saliency map, S_φ / 谱显著图 | 频域注意力图 | [式 (4)，PDF 第 6 页](papers/frequency-domain-model-augmentation/paper.pdf#page=6)；它是损失对频谱的梯度 ∂J/∂D(x)，用来区分模型，不是注意力可视化 |
+| 谱变换 | spectrum transformation, T(·) / 谱变换 | 频域扰动 | [式 (5)(6)，PDF 第 7 页](papers/frequency-domain-model-augmentation/paper.pdf#page=7)；T 是「频域加性噪声 ξ + 逐元素乘性增益 M」的复合，用来造代理邻居，不是给图像加攻击扰动 |
+| 平移不变性 | translation invariance / 平移不变性 | 平移鲁棒 | [§3.2.1，PDF 第 4 页](papers/translation-invariant-attack/paper.pdf#page=4)；指 CNN 在 k≤10 小位移内近似成立的模型性质，是 TIM 把多平移压成一次梯度的依据，不是攻击自身的性质 |
+| 平移集 | set of translated images / 平移集 | 平移副本 | [式 (7)，PDF 第 4 页](papers/translation-invariant-attack/paper.pdf#page=4)；T_ij 沿两维各移 i,j 像素、i,j∈{−k..k}，共 (2k+1)² 张；「副本」易与 SIM 的尺度副本混淆 |
+| 最大平移量 | maximal number of pixels to shift, k / 最大平移量 | 核长 | [§3.2 与 §3.2.2，PDF 第 4–5 页](papers/translation-invariant-attack/paper.pdf#page=4)；k 是单维像素位移上限，核长是 2k+1。文中核长取 15×15 即 k=7，混写会把 15 当成 k |
+| 核卷积 | convolving the gradient with a kernel / 核卷积 | 梯度平滑 | [式 (12)(13)，PDF 第 5 页](papers/translation-invariant-attack/paper.pdf#page=5)；卷积是式 (8) 近似后的实现方式，把「对 (2k+1)² 张平移图求梯度」换成「一次梯度 + 一次卷积」，不是事后平滑技巧 |
+| 分段高斯金字塔 | segmented Gaussian pyramid (SGP) | 分块高斯金字塔 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；segmented 指每层产出三种分辨率，不是把图像分块 |
+| 金字塔层数 | number of pyramid layers (m) | 尺度数 | [§3.2，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；m=3 时共 3m−2=7 个样本 |
+| 多尺度样本 | multi-scale examples | 多尺度图像 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；含原图与 3(m−1) 个增强样本 |
+| 行列采样 | row&column sampling | 降采样 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；只采奇数行与奇数列，边长各减半 |
+| 单行采样 | row-only sampling | 纵向缩放 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；高度减半、宽度不变，会改变长宽比 |
+| 单列采样 | column-only sampling | 横向缩放 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；宽度减半、高度不变，会改变长宽比 |
+| 复合梯度 | composite gradient | 平均梯度 | [§3.3 式 (4)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；3m−2 个样本梯度的算术平均 |
+| 高斯金字塔 | Gaussian pyramid | 高斯降采样 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；传统金字塔每层一张，本篇每层三张 |
 
 ## 方法名与缩写
 
 | 缩写 | 全称 | 备注 | 出处 |
 |---|---|---|---|
 | SID | Spatial Invariance Diversity (SID) | 不写「多位置攻击」——那只说位置，漏了多尺度与融合 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| SIA | Structure Invariant Attack (SIA) | — | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
-| SSA | 本文未展开，引 [19] 的标题为 Frequency domain model augmentation | 原文没给展开式，不要自己拼一个 | [原文](papers/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
+| SIA | Structure Invariant Attack (SIA) | 首次出现写全称。配置必须带 s 与 N——算力是 T×N=10×20=200，与 SSA、BSR 同量级，不写 N 就会被当成 10 次反传的方法去和 DIM 比。不要写成「结构不变性攻击」——invariant 修饰的是变换对图像结构的保持，不是模型对某变换不变 | [§3.2 与 Algorithm 1，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4)；库内 SID、LI-Boost 均以它为 N=20 的基线 |
+| SSA | Spectrum Simulation Attack (SSA) | 首次出现写全称。不要写成「频谱攻击」——spectrum simulation 指在频域模拟多样的代理模型（模型增广），不是对频谱本身做攻击。配置必须带 N：算力是 T×N=10×20=200 | [Abstract，PDF 第 1 页](papers/frequency-domain-model-augmentation/paper.pdf#page=1)；[Algorithm 1，PDF 第 8 页](papers/frequency-domain-model-augmentation/paper.pdf#page=8) |
 | BSR | Block Shuffle and Rotation (BSR) | 首次出现写全称；不要写成「块打乱攻击」——漏了 rotation，shuffle 是打乱重拼、rotation 是逐块旋转，两者缺一不可 | [原文](papers/block-shuffle-and-rotation/index.md)；库内 CWT、FRO 均以它为最强基线 |
 | LI-Boost | Local Invariance Boosting approach（LI-Boost） | 它不改更新规则，是插件；写「在 X 之上加 LI-Boost」，不写「局部不变性攻击」 | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | OptiEncode | OptiEncode（输入侧扰动编码策略） | Grad-CAM 共识区 ∩ Sobel 高频区增强 + 丢弃非关键 patch；机制上正交可叠加于 SE/PNA/FPR；首次出现写全称 | [Method §3.3，PDF 第 6 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=6) |
@@ -75,5 +102,15 @@ related:
 | Local Scaling Operator | Local Scaling Operator (LS) | 缩写 LS；原文是 Scaling 不是 Scale，不要写成 Local Scale Operator | [§3.4.1，PDF 第 7 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=7) |
 | Projection Operator | Projection Operator (Proj) | 缩写 Proj；与 PIA 的透视变换都是射影类，但参数化不同（共享倾角/轴角/焦距 vs 独立扰动四角），不要混写 | [§3.4.2，PDF 第 8 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=8) |
 | Mixup_wlm / Admix_lm | Mixup without label mixing / Admix with label mixing | §4.7 判别实验的两个变体：Mixup_wlm 是不混标签的 mixup，Admix_lm 是混标签的 admix；下标 wlm/lm 不能丢，否则与标准 Mixup/Admix 混淆 | [§4.7 与 Figure 4，PDF 第 7-8 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=7) |
+| DI2-FGSM | Diverse Inputs Iterative Fast Gradient Sign Method (DI2-FGSM) | 本文提出的方法，是 DI 系列的源头；首次出现写全称。不要写成 DI-FGSM 之外的拼法，也不要只说「DIM」——DIM 常指整套攻击，DI2-FGSM 特指 I-FGSM 版本 | [§3.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=3) |
+| M-DI2-FGSM | Momentum Diverse Inputs Iterative Fast Gradient Sign Method (M-DI2-FGSM) | DI2-FGSM 叠加动量项；μ=0 退化为 DI2-FGSM，p=0 退化为 MI-FGSM，写全配置时不省略这两个退化条件 | [§3.3 式 (7)，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-input-diversity/paper.pdf#page=4) |
+| OPS | Operator-Perturbation-based Stochastic optimization (OPS) | 首次出现写全称。必须带配置写成 OPS(T,N_p,N_e)——算力是 T·(N_p·N_e+1)，不写配置就没法比；OPS_img / OPS_pc 分别指图像版与点云版，只差基本算子集 P_b | [§3.5 与 Algorithm 1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
+| 3DTAB | 3D Transfer Attack Benchmark (3DTAB) | 作者自建的点云迁移攻击基准；正文只说「我们构建了」，未给公开链接，引用时不要写成「已有基准」 | [§4.1，PDF 第 5 页](papers/augmentation-in-hypothesis-space/paper.pdf#page=5) |
+| SIT | Structure Invariant Transformation (SIT) | 首次出现写全称；不要写成「结构不变攻击」——SIT 是变换，SIA 是用 SIT 的攻击，两者不可互换 | [§3.2，PDF 第 4 页](papers/structure-invariant-transformation/paper.pdf#page=4) |
+| S2I-FGSM | Spectrum Simulation Iterative Fast Gradient Sign Method (S2I-FGSM) | 首次出现写全称。配置必须带 N——算力是 T×N=10×20=200，与 VT、Admix 同量级，是 MI/DI/FI 的 20 倍；不写 N 就会被当成 10 次反传的方法去比 | [Algorithm 1，PDF 第 8 页](papers/frequency-domain-model-augmentation/paper.pdf#page=8) |
+| TI-FGSM | Translation-Invariant Fast Gradient Sign Method (TI-FGSM) | 首次出现写全称；它是把 TIM 挂到 FGSM 上的结果，不是另一个独立方法。写「TI-FGSM」而不是「TIM-FGSM」 | [§3.2.3，PDF 第 5 页](papers/translation-invariant-attack/paper.pdf#page=5) |
+| TI-DIM | Translation-Invariant Diverse Inputs Method (TI-DIM) | 本篇最强配置（TIM + DIM）。引用「82%」时必须写「四模型等权集成」，单代理最高只有 66.2；TI-DIM 的算力与 DIM 相同（BP=10），不需要折算 | [表 4–5，PDF 第 8 页](papers/translation-invariant-attack/paper.pdf#page=8) |
+| SGP | Segmented Gaussian Pyramid | 论文 §4.1、§4.2 有三处误写成 SPG，同一方法；本库统一写 SGP。 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5) |
+| STDM | SI-TI-DM | 库里已有条目，此处补本篇出处；表 2 的组合基线。 | [§4.1，PDF 第 7 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=7) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

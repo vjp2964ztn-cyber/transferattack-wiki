@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Method
-description: Method 的 PDF 定位与阅读记录。
+description: 方法给出两个算子（Local Scaling 的分块拉伸-收缩、Projection 的全局相干透视形变）与 MI-FGSM 上的多视图梯度聚合，另给出前端响应关系的 T-FRDM 诊断指标（Gap / Corr）与「统一 N」的公平性论证；更新规则本身未改，改动全部在梯度估计点。
 status: draft
 coverage: partial
 tags:

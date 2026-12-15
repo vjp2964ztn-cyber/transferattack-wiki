@@ -181,3 +181,7 @@ python wiki/scripts/translation_check.py # 同上第五层，单独查某篇或�
 - 有文件、证据和实际影响的问题写到对应领域的 `thoughts/problems/`。对已被推翻的结论先记录证据，在 `related` 回链原页并降为 `draft`。关闭问题时写清验证如何完成。`Finding` 需要来源与人的核验。
 
 目录、页面格式与校验规则见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+
+## WikiSkill 演化工作区
+
+`raws/` 与 `wiki/agent/` 是 agent 技能演化区，不属于 OKF bundle；`wiki/scripts/` 已跳过 `wiki/agent/**`，它不参与五层校验，也不要当领域知识引用。查库使用 `skills/wiki-read`（`role: read`），`paper-read` / `idea-forge` / `anti-defensive-writing` 已标为 `role: build`，仅用于构建，不得替代读取。运行与门控规则见 [raws/README.md](raws/README.md)。

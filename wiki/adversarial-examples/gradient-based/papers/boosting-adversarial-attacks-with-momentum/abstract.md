@@ -1,9 +1,9 @@
 ---
 type: Gradient-based
 title: Abstract
-description: 作者在迭代式对抗样本方法中引入动量，并用单模型与集成评估研究其对跨模型迁移的影响。
+description: CVPR 2018。给迭代攻击加动量项与 L1 归一化梯度，在 ε=16/255、T=10 下把四个代理模型的黑盒成功率均值抬到 I-FGSM 的 2.15–2.36 倍，白盒仍近 100%；集成后打 Inc-v3_ens4 达 40.3%。是全库「MI-FGSM 设定」的出处。
 status: draft
-coverage: partial
+coverage: full
 tags:
 - paper
 paper_title: Boosting Adversarial Attacks with Momentum

@@ -18,7 +18,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 from PIL import Image
 
-from wiki_format import BUNDLE, RESERVED, SCHEMA, SLUG, Document, direction_types, expected_indexes
+from wiki_format import BUNDLE, RESERVED, SCHEMA, SLUG, Document, bundle_markdown, direction_types, expected_indexes
 from wiki_format import group_labels, load_config, read_document
 from wiki_format import PAPER_PDF, PAPER_SECTIONS, paper_origin, paper_scope, paper_template_sections, require_pdf
 from wiki_format import HUMAN_TRANSLATIONS, PAPER_ASSETS, PDF_EXTRACTION, translation_dir
@@ -645,7 +645,7 @@ def run(bundle: Path, layers: set[str]) -> tuple[list[dict], int]:
         label = resolved.relative_to(base).as_posix() if resolved.is_relative_to(base) else resolved.as_posix()
         failures.append({"layer": layer, "page": label, "message": message})
 
-    for path in sorted(bundle.rglob("*.md")):
+    for path in bundle_markdown(bundle):
         try:
             if not path.resolve().is_relative_to(bundle):
                 raise ValueError("文档路径越出 bundle")

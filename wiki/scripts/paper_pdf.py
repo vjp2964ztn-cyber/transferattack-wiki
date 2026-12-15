@@ -12,8 +12,13 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pypdfium2 as pdfium
-from pypdf import PdfReader, get_configuration, overwrite_configuration
+from pypdf import PdfReader
 from pypdf.errors import PyPdfError
+
+try:  # pypdf >= 7 提供运行时配置对象
+    from pypdf import get_configuration, overwrite_configuration
+except ImportError:  # pypdf 5.x/6.x 把限流写成 filters 模块常量
+    get_configuration = overwrite_configuration = None  # type: ignore[assignment]
 
 from wiki_format import PAPER_SECTIONS, PDF_EXTRACTION as MANIFEST, SLUG, markdown_label
 
@@ -26,14 +31,37 @@ STREAM_LIMIT = 400_000_000
 
 
 def relax_stream_limits():
-    overwrite_configuration(
-        replace(
-            get_configuration(),
-            zlib_maximum_output_length=STREAM_LIMIT,
-            image_maximum_buffer_size=STREAM_LIMIT,
-            maximum_declared_stream_length=STREAM_LIMIT,
+    """把单条流的解压上限放宽到 STREAM_LIMIT，兼容 pypdf 5/6 与 7+。
+
+    pypdf 7 用配置对象（get_configuration/overwrite_configuration）；5.x、6.x
+    把上限写成 pypdf.filters 的模块级常量，解压时读的是全局，所以直接改常量即可。
+    """
+    if get_configuration is not None and overwrite_configuration is not None:
+        overwrite_configuration(
+            replace(
+                get_configuration(),
+                zlib_maximum_output_length=STREAM_LIMIT,
+                image_maximum_buffer_size=STREAM_LIMIT,
+                maximum_declared_stream_length=STREAM_LIMIT,
+            )
         )
-    )
+        return
+    from pypdf import filters as _filters
+
+    for _name in (
+        "ZLIB_MAX_OUTPUT_LENGTH",
+        "MAX_ARRAY_BASED_STREAM_OUTPUT_LENGTH",
+        "JBIG2_MAX_OUTPUT_LENGTH",
+        "LZW_MAX_OUTPUT_LENGTH",
+        "RUN_LENGTH_MAX_OUTPUT_LENGTH",
+        "ZLIB_MAX_RECOVERY_INPUT_LENGTH",
+        "FLATE_MAX_ROW_LENGTH",
+        "FLATE_MAX_BUFFER_SIZE",
+    ):
+        if hasattr(_filters, _name):
+            setattr(_filters, _name, STREAM_LIMIT)
+
+
 ALIASES = {
     "abstract": r"abstract|summary",
     "introduction": r"introduction",
@@ -185,7 +213,13 @@ def pdf_lines(reader: PdfReader) -> list[tuple[int, int, str]]:
     ]
 
 
-def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extraction:
+def extract_paper(path: Path, sections: list[str], figures: list[str], min_image_area: int = 0) -> Extraction:
+    """抽取章节与图表。min_image_area 大于 0 时跳过像素面积更小的嵌入图像。
+
+    少数 PDF 会把一张大位图切成上千条窄条嵌入（TIM 的图 3 被切成 2708 个
+    50×N 碎片），逐张归档只会得到一堆读不出内容的碎块。该参数按篇生效：
+    不传时为 0，行为与既有归档完全一致，历史清单不会因这次改动而失配。
+    """
     relax_stream_limits()
     try:
         with path.open("rb") as stream:
@@ -200,6 +234,8 @@ def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extrac
             for number, page in enumerate(reader.pages, 1):
                 owners = [name for name, span in spans.items() if span["start"][0] <= number <= span["end"][0]]
                 for index, image in enumerate(page.images, 1):
+                    if min_image_area and image.image.width * image.image.height < min_image_area:
+                        continue
                     name = f"page-{number:02d}-image-{index:02d}.png"
                     if name in images:
                         raise ValueError(f"图表文件名重复：{name}")
@@ -213,10 +249,12 @@ def extract_paper(path: Path, sections: list[str], figures: list[str]) -> Extrac
         "version": 1, "pdf_sha256": digest.hexdigest(), "section_requests": sections,
         "figure_requests": figures, "sections": spans, "assets": metadata,
     }
+    if min_image_area:
+        manifest["min_image_area"] = min_image_area
     return Extraction(manifest, chapters, images)
 
 
-def extraction_requests(path: Path) -> tuple[list[str], list[str]]:
+def extraction_requests(path: Path) -> tuple[list[str], list[str], int]:
     manifest = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(manifest, dict) or manifest.get("version") != 1:
         raise ValueError("提取清单的版本无效")
@@ -226,7 +264,10 @@ def extraction_requests(path: Path) -> tuple[list[str], list[str]]:
         if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
             raise ValueError(f"提取清单的 {key} 必须为字符串列表")
         result.append(values)
-    return result[0], result[1]
+    area = manifest.get("min_image_area", 0)
+    if not isinstance(area, int) or isinstance(area, bool) or area < 0:
+        raise ValueError("提取清单的 min_image_area 必须为非负整数")
+    return result[0], result[1], area
 
 
 def main() -> int:

@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Related Work
-description: Related Work 的 PDF 定位与阅读记录。
+description: 相关工作分三块：迁移攻击的四类既有路线（梯度、输入变换、高级目标、生成与模型相关）、对抗防御（AT、特征压缩、HGD、NRP、DiffPure 等），以及模型集成与「隐式集成」的关系，用来说明本文视角的位置。
 status: draft
 coverage: partial
 tags:

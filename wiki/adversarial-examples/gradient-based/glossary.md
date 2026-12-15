@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-03T21:05:17+08:00
+  at: 2026-12-12T21:41:29+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -51,6 +51,36 @@ related:
 | 对抗训练模型 | adversarially trained models | 具体使用集成对抗训练时补充训练设定 | [NI-FGSM §4.4，PDF 第 7 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=7) |
 | 在相同迭代次数下 | with the same number of iterations | 比较迭代次数时使用，只有计算预算也对齐时才可写 under the same computational budget | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
 | 用更少迭代达到相同攻击成功率 | achieve the same attack success rate with fewer iterations | 指匹配成功率后的迭代数比较 | [NI-FGSM §4.6，PDF 第 9 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=9) |
+| 梯度一致性 | gradient consistency | — | [GI §3.1，PDF 第 3 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=3) · [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| 梯度消除 | gradient elimination | 梯度消失 | [GI §3.1，PDF 第 3 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=3) · [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| 预收敛 | pre-convergence | 预训练 | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) · [GI §4.1，PDF 第 5 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=5) |
+| 全局搜索因子 | global search factor | — | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) · [GI §4.1，PDF 第 5 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=5) |
+| 动量初始化 | momentum initialization | — | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| 对抗训练 | adversarial training | 本文目标 J̃ = αJ(θ,x,y) + (1−α)J(θ, x+ε sign(∇ₓJ))，全部实验取 α=0.5；与 L1 权重衰减对照 | [FGSM §6，PDF 第 4 页](papers/explaining-and-harnessing-adversarial-examples/paper.pdf#page=4) |
+| 线性解释 | linear explanation | 用 wᵀx̃ = wᵀx + wᵀη 说明高维下微小扰动可累积成大的激活变化；不要写成“非线性假设” | [FGSM §3，PDF 第 2 页](papers/explaining-and-harnessing-adversarial-examples/paper.pdf#page=2) |
+| 模型容量 | model capacity | 讨论 RBF 与线性单元的分工时用，原文写 capacity to learn to resist adversarial examples | [FGSM §7，PDF 第 6 页](papers/explaining-and-harnessing-adversarial-examples/paper.pdf#page=6) |
+| 威胁模型 | threat model | 本文用它区分白盒与黑盒两档；白盒说的是权限，不是模型角色，别与代理模型混用 | [BIM §1，PDF 第 1 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=1) |
+| 破坏率 | destruction rate | 本文按 top-1 与 top-5 分别报告，不能笼统写误分类率 | [BIM §3.1，PDF 第 6 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=6) |
+| 裁剪 | clipping | 把每步结果投影回 ε 球，原文记作 Clip_{X,ε}；不要写成“截断” | [BIM §2.2，PDF 第 3 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=3) |
+| 最小置信类 | least-likely class | 指模型给出概率最低的类，不是真实标签的对立面；方法名写 iterative least-likely class method | [BIM §2.3，PDF 第 3 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=3) |
+| 平均情形与预筛情形 | average case / prefiltered case | 两种抽样口径；prefiltered 要求数字形态下 top-1 与 top-5 全错且置信度 ≥0.8 | [BIM §3.2，PDF 第 6 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=6) |
+| 物理世界中的对抗样本 | adversarial examples in the physical world | 指经打印、拍照、再分类后仍有效的样本；不要写成“真实场景攻击”，后者还含 query-based | [BIM §1，PDF 第 2 页](papers/adversarial-examples-in-the-physical-world/paper.pdf#page=2) |
+| 局部扰动增强 | local perturbation augmentation | 局部扰动放大 | [LPAA §3.2，PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) |
+| 掩码子空间 | masked subspace | 随机遮蔽区域 | [LPAA 式（3），PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) |
+| 聚合梯度 | aggregated gradient | 累计梯度 | [LPAA 式（4），PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) |
+| 增强系数 | augmentation coefficient | — | [LPAA 式（5），PDF 第 3 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=3) · β=35 是扫出的取值 |
+| 扰动初始化 | perturbation initialization | 预训练 | [LPAA §3.3，PDF 第 4 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=4)；与 GI 的动量初始化不同 |
+| 邻域采样 | neighborhood sampling | 邻域搜索 | [LPAA §3.4，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| 投影上界因子 | upper bound factor of the projection range | 裁剪系数 | [LPAA 式（7），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5)；原文记作 η |
+| 特征置换 | feature permutation | 特征混洗（channel shuffle 是跨通道重排，本文只在选中的通道内重排空间位置） | [FPA §3.1 式（4），PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| 置换矩阵 | permutation matrix | 随机打乱（π 是每步每样本重抽的矩阵，写“打乱”会丢掉可微与可复现这两层） | [FPA 式（5），PDF 第 4 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=4) |
+| 通道比例 | channel ratio | 置换比例（γ 与 p 都在选通道：γ 定比例、p 是每张特征图过不过门的概率，平均置换通道比例是 γ·p；不要把 p 读成「通道内换多少像素」，π 作用时是整幅置换） | [FPA §3.1 与 §4.1，PDF 第 4、7 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=7) |
+| 长程依赖 | long-range dependency | 全局特征（依赖是架构性质，全局特征是它对特征表示的影响） | [FPA §1，PDF 第 2 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=2) |
+| 异质迁移性 | heterogeneous transferability | 跨架构迁移（可作解释，但标题与实验口径统一用异质/同质） | [FPA 标题与 §4.1，PDF 第 1、6 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=6) |
+| 感受野 | receptive field | 视野（早期层神经元能取到的输入范围，写“扩大感受野”而不是“看到更多图”） | [FPA §3.2(a)，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
+| 隐式集成 | implicit ensemble effect | 模型集成（本文只有一个代理模型，是把它在每步实例化成不同卷积核） | [FPA §3.2(c)，PDF 第 6 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=6) |
+| 虚拟层 | virtual layer | 插件层（zero FLOP and zero parameters 是它的定义特征，写“插件”会丢掉这两个前提） | [FPA §3.1，PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| 零 FLOP | zero FLOP | 零开销（层本身不耗 FLOP，但每次迭代仍要做完整前向与反传，Table 3 的 4.2/4.3 分钟即此） | [FPA §3.1 与表 3，PDF 第 3、8 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -60,5 +90,17 @@ related:
 | SIM | Scale-Invariant Attack Method (SIM) | 指具体方法；模型性质写 scale invariance | [NI-FGSM §3.3，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | SI-NI-FGSM | Scale-Invariant Nesterov Iterative Fast Gradient Sign Method (SI-NI-FGSM) | 指 NI-FGSM 与 SIM 的组合 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
 | SI-NI-TI-DIM | SI-NI-TI-DIM | 全文统一按 §3.4 与表 1–3 的写法；§4.1 另作 SI-NI-TIM-DIM，是同一方法的两种写法，不是两个方法 | [NI-FGSM §3.4，PDF 第 5 页](papers/nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/paper.pdf#page=5) |
+| GI | Global Momentum Initialization | 指本文提出的全局动量初始化策略；与具体攻击组合时写 GI-MI-FGSM / GI-CT-FGSM。本地文件名 GMI 不是论文术语。 | [GI §3.2，PDF 第 4 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4) |
+| CT | Composite Transformation | 指 DIM、TIM、SIM 三者的组合（Lin et al., 2020）；原文未展开缩写全称，按组合含义写。 | [GI §2.2，PDF 第 2 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=2) |
+| VT | Variance Tuning Method (VT) | 原文 §2.1 小标题拼作 Varience Tuning Method，属拼写错误；正文统一写 VT。VT 有额外时间与空间开销。 | [GI §2.1，PDF 第 2 页](papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=2) |
+| LPAA | Local Perturbation Augmentation Attack | 指完整攻击框架，含 LPA 与 PI；本地文件名 LPAA 与论文术语一致。 | [LPAA §3.3，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| LPA | Local Perturbation Augmentation | 只指掩码子空间采样机制，不等于 LPAA。 | [LPAA §3.2，PDF 第 4 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=4) |
+| PI | Perturbation Initialization | 指 GMIPI 与 LPAPI 的组合；单独出现时注意区分。 | [LPAA §3.3，PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| GMIPI | GMI-based perturbation initialization | 把 GMI 动量方向投影成初始扰动，不是初始化动量。 | [LPAA 式（7），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| LPAPI | LPA-based perturbation initialization | 用 LPA 处理 x+δ_M 得到初始扰动。 | [LPAA 式（8），PDF 第 5 页](papers/improving-adversarial-transferability-with-local-perturbation-augmentation/paper.pdf#page=5) |
+| FPA | Feature Permutation Attack (FPA) | 标题与摘要用复数 Attacks，§3.1 定义处写单数 Attack；正文统一写 FPA，展开时按定义处的单数。 | [FPA §3.1，PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| FPA-R | FPA with Random Permutation | γ=0.3、p=0.2、插在第 5 个卷积块后；引用任何 FPA-R 结果都要带这三个设定，否则数值无意义。 | [FPA §3.1，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
+| FPA-N | FPA with Neighborhood Permutation | γ=0.6、p=0.5、插在第 2 个卷积块后；与 FPA-R 的超参和位置都不同，两者不可互换。 | [FPA §3.1，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
+| FP | Feature Permutation | 既指置换操作 P(·)，也指承载它的虚拟层；写“FP 操作”指前者，写“FP 层”指后者，不要混用。 | [FPA §3.1 式（4）（5），PDF 第 3–4 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

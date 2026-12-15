@@ -1,7 +1,7 @@
 ---
 type: Input transformation-based
 title: Experiment
-description: Experiment 的 PDF 定位与阅读记录。
+description: 实验在五个源块 × 11 个受害模型上比较 5 个变换基线（N=21），另报 9 列防御、N 扫描与参数消融；正文的「31 个最优格」实为 38、「Swin 只低 0.8%」实为 0.2，表 2 标题的「eight」与表体 9 列冲突。
 status: draft
 coverage: partial
 tags:
