@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-06T17:40:54+08:00
+  at: 2026-12-15T19:48:30+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -61,6 +61,14 @@ related:
 | 特征反演 | feature inversion | 图像重建（本文用 guided feature inversion 把扰动后的特征映射回像素，不是通用重建） | [Method §3.3，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
 | 动态特征重要性 | dynamic feature importance (W_t) | 固定特征重要性（现有特征级攻击一次估计后固定，P2FA 每步重算） | [Method §3.3 式(15)，PDF 第 6 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=6) |
 | 扰动次数 | number of perturbations (T) | 迭代次数（P2FA 的 T 指特征被扰动的次数，每次含一次特征反演，不同于基线的像素迭代 T） | [Algorithm 1，PDF 第 5 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=5)；[§4.3，PDF 第 8 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=8) |
+| 通用对抗扰动 | universal adversarial perturbation (UAP) | 通用对抗样本 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=3) |
+| 多图大模型 | multi-image MLLM | 多模态大模型 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=1) |
+| 传染损失 | adversarial contagious loss (L_ctg) | 传播损失 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=5) |
+| 索引注意力抑制损失 | index-attention suppression loss (L_ias) | 位置损失 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=5) |
+| 图像索引词元 | image index token | 位置标记 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=5) |
+| 位置无关攻击 | position-invariant attack | 顺序无关攻击 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=5) |
+| 扰动个数 | number of perturbations | 迭代次数 (T) | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=6)，原文符号记作两个竖线夹 delta，主实验取 2 |
+| 污染指数 | contamination index (CI) | — | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=9) |
 
 ## 方法名与缩写
 
@@ -73,5 +81,10 @@ related:
 | MFAA | Multi-Feature Attention Attack (MFAA) | 多特征注意力攻击；首次出现写全称，不写「MFAA 攻击」；MFAA+PD 指叠加 PIM+DIM，写全配置时不省略 PD | [Method §III-E，PDF 第 5 页](papers/mfaa-multi-feature-attention-attack/paper.pdf#page=5) |
 | NAA | Neuron Attribution-based Attack (NAA) | 基于神经元归因的攻击；首次出现写全称，后文只写 NAA；NAA-PD 指叠加 PIM+DIM 的版本 | [Abstract，PDF 第 1 页](papers/naa-neuron-attribution-based-attack/paper.pdf#page=1) |
 | P2FA | Pixel2Feature Attack (P2FA) | 首次出现写全称，后文只写 P2FA；PIDI-P2FA 指叠加 PIM+DIM 的版本，BSR-/SIA- 指叠加 BSR/SIA；不写「P2FA 攻击」当作通用名词 | [Abstract，PDF 第 1 页](papers/p2fa-pixel2feature-attack/paper.pdf#page=1) |
+| LAMP | Learning Universal Adversarial Perturbations for Multi-Image Tasks via Pre-trained Models (LAMP) | 首次出现写全称，后文只写 LAMP；不写「LAMP 攻击」当作通用名词 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=1) |
+| CPGC-UAP | CPGC-UAP | 对照方法，出自 Fang et al. 2025，缩写展开原文未给 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
+| UAP-VLP | Universal Adversarial Perturbations for Vision-Language Pre-trained Models (UAP-VLP) | 对照方法 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
+| Doubly-UAP | Doubly-Universal Adversarial Perturbations (Doubly-UAP) | 对照方法 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
+| Jailbreak-MLLM | Jailbreak-MLLM | 对照方法，出自 Schaeffer et al. 2025，原文未给缩写展开 | [原文](papers/lamp-universal-adversarial-perturbations-multi-image/paper.pdf#page=2) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "pdf_sha256": "99c0ca6728e722527a2594c7dac726a21d5f923b7defd3731d8ef26b18cb7a1a",
+  "section_requests": [
+    "abstract=1:6",
+    "introduction=1:27",
+    "related-work=2:83",
+    "method=3:15",
+    "experiment=5:90",
+    "conclusion=7:109",
+    "acknowledge=8:1",
+    "appendix=8:9",
+    "reference=10:50"
+  ],
+  "figure_requests": [
+    "fig1-overview=introduction,1,318,212,552,514",
+    "fig2-methodology=method,4,82,57,552,321",
+    "fig3-hyperparameters=experiment,7,52,52,560,190",
+    "fig4-attention-maps=experiment,7,326,290,562,482",
+    "fig5-contagious-attention=appendix,9,64,52,550,202",
+    "fig6-asr-epoch=appendix,9,80,232,298,398",
+    "fig7-position-original=reference,12,50,50,562,460",
+    "fig8-position-flipped=reference,13,50,50,562,460"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        6
+      ],
+      "end": [
+        1,
+        26
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        27
+      ],
+      "end": [
+        2,
+        82
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        83
+      ],
+      "end": [
+        3,
+        14
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        15
+      ],
+      "end": [
+        5,
+        89
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        90
+      ],
+      "end": [
+        7,
+        108
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        8,
+        1
+      ],
+      "end": [
+        8,
+        8
+      ]
+    },
+    "conclusion": {
+      "start": [
+        7,
+        109
+      ],
+      "end": [
+        7,
+        122
+      ]
+    },
+    "reference": {
+      "start": [
+        10,
+        50
+      ],
+      "end": [
+        16,
+        2
+      ]
+    },
+    "appendix": {
+      "start": [
+        8,
+        9
+      ],
+      "end": [
+        10,
+        49
+      ]
+    }
+  },
+  "assets": {
+    "fig1-overview.png": {
+      "page": 1,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        318.0,
+        212.0,
+        552.0,
+        514.0
+      ]
+    },
+    "fig2-methodology.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        82.0,
+        57.0,
+        552.0,
+        321.0
+      ]
+    },
+    "fig3-hyperparameters.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        52.0,
+        52.0,
+        560.0,
+        190.0
+      ]
+    },
+    "fig4-attention-maps.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        326.0,
+        290.0,
+        562.0,
+        482.0
+      ]
+    },
+    "fig5-contagious-attention.png": {
+      "page": 9,
+      "kind": "crop",
+      "section": "appendix",
+      "box": [
+        64.0,
+        52.0,
+        550.0,
+        202.0
+      ]
+    },
+    "fig6-asr-epoch.png": {
+      "page": 9,
+      "kind": "crop",
+      "section": "appendix",
+      "box": [
+        80.0,
+        232.0,
+        298.0,
+        398.0
+      ]
+    },
+    "fig7-position-original.png": {
+      "page": 12,
+      "kind": "crop",
+      "section": "reference",
+      "box": [
+        50.0,
+        50.0,
+        562.0,
+        460.0
+      ]
+    },
+    "fig8-position-flipped.png": {
+      "page": 13,
+      "kind": "crop",
+      "section": "reference",
+      "box": [
+        50.0,
+        50.0,
+        562.0,
+        460.0
+      ]
+    },
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-05.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-06.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-07.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-08.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-09.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-10.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-11.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-12.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-13.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-14.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-15.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-16.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-17.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-18.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-19.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-02.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-03.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-04.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-05.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-06.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-07.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-07-image-01.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-02.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-03.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-04.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-05.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-06.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-07.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-12-image-01.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-12-image-02.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-13-image-01.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-13-image-02.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": "reference"
+    }
+  }
+}

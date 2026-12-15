@@ -2,6 +2,23 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-15
+
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · Jailbreak-MLLM](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · Doubly-UAP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · UAP-VLP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · CPGC-UAP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · LAMP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 污染指数](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 扰动个数](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 位置无关攻击](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 图像索引词元](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 索引注意力抑制损失](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 传染损失](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 多图大模型](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 通用对抗扰动](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [LAMP: Learning Universal Adversarial Perturbations for Multi-Image Tasks via Pre-trained Models](adversarial-examples/advanced-objective/papers/lamp-universal-adversarial-perturbations-multi-image/index.md)
+
 ## 2026-12-06
 
 * @workbuddy/agent 填 BSR 速览、补本篇 spec 与中文译本（`human/zh-CN/adversarial-examples/input-transformation-based/block-shuffle-and-rotation/`，8 篇译本通过校验）。PDF 14 页、8 节，章节由 `paper_pdf.py` 全部自动识别，75 张图表归档。**BSR 是库内 CWT、FRO 两篇共同的最强基线，本篇是它的原始出处**，速览末节专门记了这三篇的关系。按本库口径审出四条须标注：①算力高于全部基线且论文未折算——§4.1 的 "For fairness" 仅指共用同一 MI-FGSM 框架，按 `BP = T×N` 算 BSR（N=20）=200、PAM≈120、SIM/Admix=50、DIM/TIM=10，「比 Admix 高 6.5 点」含约 4 倍算力差。②增益本身扎实：Inc-v3 代理对三个标准模型 +14/+13.6/+16.7 点、Res-101 代理对三个对抗训练模型 +27.5/+28.4/+23.4 点，远超 [sample-size-noise](adversarial-examples/thoughts/notes/sample-size-noise.md) 的 ±3 点噪声带。③注意力热图一致性是动机不是机制：只有 Grad-CAM 定性展示（Fig 1–2），没有热图一致性与迁移率的量化对照。④NRP 防御上只 +0.4 点，正文「揭示现有防御低效」在该列不成立。另记 [P-0007](adversarial-examples/thoughts/problems/P-0007-bsr-internal-inconsistencies.md)：原文四处内部不一致（§4.1 `IncRes-v3` vs 表列 `IncRes-v2`、Table 4 图注点名 SSA 而表体无 SSA、附录 `BSR-SI-DI-TIM` vs 表 `BSR-SI-TI-DIM`、Table 2/5–7 图注说七模型而表体六列），均未改原文。术语补 3 条概念（块打乱/内在关系/注意力热图一致性），并把 BSR 方法名条目的出处从 SID 论文改指本篇原文。另修 `digest.py _yaml_scalar`：改用显式转义的双引号串，此前的 `yaml.safe_dump` 对长标题会折行并追加 `...`，导致 BSR 这种长标题直接破坏 frontmatter（DANAA 因标题短未暴露）。
