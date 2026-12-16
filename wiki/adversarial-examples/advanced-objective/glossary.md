@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-16T09:43:34+08:00
+  at: 2026-12-16T10:26:34+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -87,6 +87,14 @@ related:
 | 体积匹配 | volume matching | 等体积攻击 | [§5.1，PDF 第 7 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
 | 过完备变换 | overcomplete transform | 冗余变换 | [§1，PDF 第 2 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=2) |
 | 帧 | frame | 框架；基 | [§3 Def. 1–3，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
+| 可变形对抗补丁 | deformable adversarial patch | 非刚性补丁；形变补丁 | [§3，PDF 第 5 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=5) |
+| 通用对抗补丁 | universal adversarial patch | 通用补丁 | [§1，PDF 第 2 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=2) |
+| 向心 Catmull-Rom 样条 | centripetal Catmull-Rom spline | Catmull-Rom 曲线 | [§3.2，PDF 第 6–7 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
+| 径向参数化 | radial parameterization | 径向编码 | [§3.2，PDF 第 6 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
+| 面积归一化 | area normalization | 等面积攻击 | [§3.2 式 (7)，PDF 第 7 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=7) |
+| 进化形状搜索 | evolutionary shape search | 形状梯度优化 | [§3.2，PDF 第 7–8 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=7) |
+| 补丁纹理优化 | patch texture optimization | 纹理增强 | [§3.3，PDF 第 8 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=8) |
+| 形状表示 | shape representation | 直接掩码优化 | [§3.2，PDF 第 6 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
 
 ## 方法名与缩写
 
@@ -118,5 +126,7 @@ related:
 | DGF-PGD | DGF-PGD | 原文只在 Algorithm 1 命名，未给全称展开，照写 DGF-PGD，不自造全称 | [Algorithm 1，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
 | F-PGD | Fourier Projected Gradient Descent (F-PGD) | 原文写 Fourier PGD (F-PGD)；首次出现给全称，后文只写 F-PGD | [§5.1，PDF 第 7 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
 | SF | spatial-frequency (SF) | 作定语写 SF transforms、SF patterns，不写「空间频域」 | [§1，PDF 第 2 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=2) |
+| SmuDPatch | Smooth and Deformable Patch (SmuDPatch) | 原文 §3.2 首句写 Smooth and Deformable Patch (SmuDPatch)；首次出现写全称，后文只写 SmuDPatch，不写成 SmudPatch | [§3.2，PDF 第 6 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
+| DAPatch | DAPatch | 对照方法，出自 Chen et al. ECCV 2022（Shape matters: deformable patch attack）；原文未展开缩写，按引文标题记录，不补全称 | [§1，PDF 第 2 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=2) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

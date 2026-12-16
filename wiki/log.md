@@ -4,6 +4,23 @@
 
 ## 2026-12-16
 
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DAPatch](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · SmuDPatch](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · VLM](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · 目标类](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · 干净精度](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · 鲁棒精度](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · 补丁检测器](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · 对抗补丁](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 形状表示](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 补丁纹理优化](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 进化形状搜索](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 面积归一化](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 径向参数化](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 向心 Catmull-Rom 样条](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 通用对抗补丁](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 可变形对抗补丁](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Breaking Rigidity in Adversarial Patch Attacks](adversarial-examples/advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/index.md)
 * @workbuddy/agent 登记术语 [术语表 · PGD](adversarial-examples/glossary.md)
 * @workbuddy/agent 登记术语 [术语表 · SSIM](adversarial-examples/glossary.md)
 * @workbuddy/agent 登记术语 [术语表 · ASR](adversarial-examples/glossary.md)

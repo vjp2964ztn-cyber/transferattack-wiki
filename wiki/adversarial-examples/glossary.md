@@ -5,7 +5,7 @@ description: 核对代理模型、受害模型、迁移率与常见方法缩写�
 tags: [meta, glossary]
 generated:
   by: workbuddy/agent
-  at: 2026-12-16T09:43:38+08:00
+  at: 2026-12-16T10:26:27+08:00
 verified:
   - by: workbuddy/agent
     at: 2026-12-02T11:06:00+08:00
@@ -43,6 +43,11 @@ related:
 | 无目标攻击 | untargeted attack | — | "非定向攻击" | 可用，但全库统一用前者 |
 | 有目标攻击 | targeted attack | — | "定向攻击" | 同上 |
 | 梯度方向失效 | gradient vanishing | — | "不 work"、"没效果" | 后者无法定位原因 |
+| 对抗补丁 | adversarial patch / 对抗补丁 | — | 补丁攻击 | [§1，PDF 第 2 页](advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=2) |
+| 补丁检测器 | adversarial patch detector / 补丁检测器 | — | 补丁防御 | [§1，PDF 第 1 页](advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=1) |
+| 鲁棒精度 | robust accuracy / 鲁棒精度 | — | 鲁棒性 | [§5.1，PDF 第 10 页](advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=10) |
+| 干净精度 | clean accuracy / 干净精度 | — | 原始精度 | [§5.1，PDF 第 10 页](advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=10) |
+| 目标类 | target class / 目标类 | — | 目标模型 | [§3.1，PDF 第 6 页](advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
 
 ## 缩写
 
@@ -65,6 +70,7 @@ related:
 | ASR | attack success rate (ASR) | 首次出现写全称，后文只写 ASR；不写「成功率」，也不与迁移率（transfer success rate）混用 | [§5.1，PDF 第 7 页](advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
 | SSIM | structural similarity index measure (SSIM) | 首次出现写全称，后文只写 SSIM；取值范围 [0,1]，越高视觉质量越好 | [§5.1，PDF 第 7 页](advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
 | PGD | projected gradient descent / ascent (PGD) | 优化器/攻击框架名；投影梯度上升可写 projected gradient ascent，不写「投影梯度下降法攻击」混用 | [§2，PDF 第 3 页](advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=3) |
+| VLM | vision-language model (VLM) | 首次出现写全称 vision-language model (VLM)，后文只写 VLM；与 VLP（预训练模型）、LVLM（生成式大模型）区分 | [§1，PDF 第 2 页](advanced-objective/papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=2) |
 
 ## 数字口径
 
