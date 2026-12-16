@@ -28,6 +28,7 @@
 | Input transformation-based | [平移不变攻击：规避防御、生成可迁移的对抗样本（TIM / TI-DIM）](adversarial-examples/input-transformation-based/translation-invariant-attack/index.md) |
 | Input transformation-based | [通过多尺度变换提升对抗样本对防御模型的迁移性（SGP）](adversarial-examples/input-transformation-based/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/index.md) |
 | Input transformation-based | [用任意风格迁移提升对抗样本的迁移性（STM）](adversarial-examples/input-transformation-based/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/index.md) |
+| Input transformation-based | [从贝叶斯视角提升对抗样本的迁移性（BayAtk）](adversarial-examples/input-transformation-based/transferable-adversarial-examples-with-bayesian-approach/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |
 | Advanced objective | [通过黑盒特征攻击提升对抗样本迁移性（BFA）](adversarial-examples/advanced-objective/black-box-feature-attacks/index.md) |
 | Advanced objective | [用双重对抗神经元归因实现可迁移攻击（DANAA）](adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/index.md) |

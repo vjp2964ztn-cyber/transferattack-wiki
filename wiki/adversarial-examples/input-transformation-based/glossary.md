@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-16T11:16:15+08:00
+  at: 2026-12-16T18:25:40+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -89,6 +89,14 @@ related:
 | 领域泛化 | domain generalization | 域泛化 | [§2.2，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=3)；[§3.2，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=4) |
 | 语义一致性 | semantic consistency | 语义相似度 | [§3.3，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
 | 随机噪声 | random noise, r | 随机扰动 | [§3.3 式 (7) 与 Algorithm 1，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| 迁移性促进先验 | transferability-promoting prior | 可迁移先验；促进迁移的先验分布 | [§3.2 Def. 3.1–3.2，PDF 第 5–6 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=5) |
+| 像素级删除先验 | pixel-level removal prior | 像素删除；逐像素掩码 | [§3.3，PDF 第 6 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=6) |
+| 区域软删除先验 | region-based soft removal prior | 区域擦除；软掩码 | [§3.4，PDF 第 6–7 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=6) |
+| 自适应动态加权 | adaptive dynamic weighting strategy | 动态权重；置信度加权 | [§3.5 式 (12)，PDF 第 7 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=7) |
+| 棋盘布局 | chessboard layout | 网格划分（本篇特指 14×14 非重叠方格，每步随机软删一格） | [§3.4 与 §4.1，PDF 第 6、8 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=6) |
+| 跨模型特征 | cross-model features | 共享特征（本篇定义为多种 DNN 都会学到的特征，与模型特有特征相对） | [§3.2，PDF 第 5 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=5) |
+| 模型特有特征 | model-specific features | 私有特征 | [§3.2，PDF 第 5 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=5) |
+| 反常度 | oddness (score) | 异常度（本篇特指 14×14 分区扰动和的标准差，越低表示扰动越均衡） | [§4.4，PDF 第 10–11 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=10) |
 
 ## 方法名与缩写
 
@@ -124,5 +132,8 @@ related:
 | STDM | SI-TI-DM | 库里已有条目，此处补本篇出处；表 2 的组合基线。 | [§4.1，PDF 第 7 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=7) |
 | STM | Style Transfer Method (STM) | 首次出现写全称 Style Transfer Method (STM)，后文只写 STM；不写成「风格迁移攻击」；配置须带 N=20（每步风格化/混合图数）与 T=10 | [Abstract，PDF 第 1 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=1)；[Algorithm 1，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
 | S2IM | S2I-FGSM（库内统一名） | STM 原文写 S²IM（S2IM），与方向表 S2I-FGSM 同指 Long 等 ECCV 2022（参考文献 [26]）；引用表 1–4 可保留 S²IM，跨论文统一写 S2I-FGSM；配置 N=20 | [§3.1 式 (2)，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=3)；[表 1，PDF 第 6 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=6) |
+| BayAtk | BayAtk | 原文直接以 BayAtk 命名、未展开全称；首次出现写 BayAtk，不补造「贝叶斯攻击」全称。配置须带 Q=20、棋盘 14×14、软删一格 | [Algorithm 1，PDF 第 4 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=4) |
+| PI | PI（Gao 等，特征空间定向攻击） | 本篇 PI 指 Gao et al. 的特征空间攻击（参考文献 [11]），不是本方向 DI 系列里的某个变体；首次出现须点明是特征攻击，避免与 PIA（透视不变攻击）混淆 | [§2.1，PDF 第 3 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=3) |
+| MLE | maximum likelihood estimation (MLE) | 首次出现写全称 maximum likelihood estimation (MLE)；本篇用它指常数先验下的迁移攻击，不写「极大似然攻击」 | [§1，PDF 第 2 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=2) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

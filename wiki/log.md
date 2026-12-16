@@ -4,6 +4,18 @@
 
 ## 2026-12-16
 
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MLE](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · PI](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · BayAtk](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 反常度](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 模型特有特征](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 跨模型特征](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 棋盘布局](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 自适应动态加权](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 区域软删除先验](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 像素级删除先验](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 迁移性促进先验](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Transferable Adversarial Examples with Bayesian Approach](adversarial-examples/input-transformation-based/papers/transferable-adversarial-examples-with-bayesian-approach/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · S2IM](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · STM](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 随机噪声](adversarial-examples/input-transformation-based/glossary.md)
