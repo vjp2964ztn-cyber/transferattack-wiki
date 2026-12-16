@@ -5,7 +5,7 @@ description: 核对代理模型、受害模型、迁移率与常见方法缩写�
 tags: [meta, glossary]
 generated:
   by: workbuddy/agent
-  at: 2026-12-02T11:06:00+08:00
+  at: 2026-12-16T09:43:38+08:00
 verified:
   - by: workbuddy/agent
     at: 2026-12-02T11:06:00+08:00
@@ -62,6 +62,9 @@ related:
 | SGM | Skip Gradient Method | — | — |
 | CFM | Clean Feature Mixup | — | — |
 | AA | AutoAttack | RobustBench 的默认评测套件，是评测工具，不是一种新的攻击原理 | — |
+| ASR | attack success rate (ASR) | 首次出现写全称，后文只写 ASR；不写「成功率」，也不与迁移率（transfer success rate）混用 | [§5.1，PDF 第 7 页](advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
+| SSIM | structural similarity index measure (SSIM) | 首次出现写全称，后文只写 SSIM；取值范围 [0,1]，越高视觉质量越好 | [§5.1，PDF 第 7 页](advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
+| PGD | projected gradient descent / ascent (PGD) | 优化器/攻击框架名；投影梯度上升可写 projected gradient ascent，不写「投影梯度下降法攻击」混用 | [§2，PDF 第 3 页](advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=3) |
 
 ## 数字口径
 

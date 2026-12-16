@@ -2,6 +2,28 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-16
+
+* @workbuddy/agent 登记术语 [术语表 · PGD](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · SSIM](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [术语表 · ASR](adversarial-examples/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · SF](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · F-PGD](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DGF-PGD](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DGF](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 帧](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 过完备变换](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 体积匹配](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 最速上升方向](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 椭球投影](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 分析算子](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 平均相干性](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 对角加权矩阵](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 加权 Gabor 范数](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 加权 Gabor 帧椭球](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 离散 Gabor 帧](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Frame the adversary: a structure-aware attack methodology](adversarial-examples/advanced-objective/papers/frame-the-adversary-structure-aware-attack-methodology/index.md)
+
 ## 2026-12-15
 
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · LI](adversarial-examples/advanced-objective/glossary.md)

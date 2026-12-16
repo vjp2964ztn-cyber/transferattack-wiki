@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-15T20:21:07+08:00
+  at: 2026-12-16T09:43:34+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -76,6 +76,17 @@ related:
 | 语义增强模块 | semantic augmentation module (SA) | 语义增强（泛称；本篇 SA 含图像局部增强与文本混合增强两半） | [§3.2、Fig. 5，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
 | 语义中心 | semantic center | 聚类中心（原文指与配对文本对齐的语义表示中心，非聚类） | [§3.2，PDF 第 3–4 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=3) |
 | 语义一致性 | semantic consistency | 语义相似度（原文语义一致性指图文匹配关系，不是单一相似度数值） | [Abstract，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
+| 离散 Gabor 帧 | discrete Gabor frame (DGF) | Gabor 基；离散 Gabor 基 | [§3 Def. 3，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
+| 加权 Gabor 帧椭球 | weighted Gabor-frame ellipsoid (C_MD) | 频域球 | [§4 式 (11)，PDF 第 6 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=6) |
+| 加权 Gabor 范数 | weighted Gabor-based norm (‖·‖_D) | 加权 ℓ2 范数 | [§4 式 (7)–(9)，PDF 第 5–6 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=5) |
+| 对角加权矩阵 | diagonal weighting matrix (D) | 重要性矩阵；权重矩阵 | [§4 式 (8)，PDF 第 6 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=6) |
+| 平均相干性 | average coherence (ν(Ψ)) | 互相干性；相干度 | [§3 式 (5)，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
+| 分析算子 | analysis operator (Ψ) | 变换矩阵 | [§3 Def. 1，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
+| 椭球投影 | projection onto C_MD (Π_C_MD) | 裁剪；截断 | [§4 Prop. 6 式 (13)，PDF 第 6 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=6) |
+| 最速上升方向 | steepest ascent direction | 最优梯度方向 | [附录 B.2 式 (18)–(22)，PDF 第 13 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=13) |
+| 体积匹配 | volume matching | 等体积攻击 | [§5.1，PDF 第 7 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
+| 过完备变换 | overcomplete transform | 冗余变换 | [§1，PDF 第 2 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=2) |
+| 帧 | frame | 框架；基 | [§3 Def. 1–3，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
 
 ## 方法名与缩写
 
@@ -103,5 +114,9 @@ related:
 | TR | text retrieval (TR) | Table 1 起与 IR 成对报告（TR R@1 / IR R@1） | [§4.1，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
 | IR | image retrieval (IR) | Table 1 起与 TR 成对报告 | [§4.1，PDF 第 5 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=5) |
 | LI | large number of iterations (LI) | Fig. 1 图注给出；SGA(LI)、SA-AET(LI) 中保留括号写法 | [§1 Fig. 1 图注，PDF 第 1 页](papers/sadca-semantic-augmented-dynamic-contrastive-attack/paper.pdf#page=1) |
+| DGF | Discrete Gabor Frame (DGF) | 首次出现写全称，后文只写 DGF；不写成「离散 Gabor 基」 | [§3 Def. 3，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
+| DGF-PGD | DGF-PGD | 原文只在 Algorithm 1 命名，未给全称展开，照写 DGF-PGD，不自造全称 | [Algorithm 1，PDF 第 4 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=4) |
+| F-PGD | Fourier Projected Gradient Descent (F-PGD) | 原文写 Fourier PGD (F-PGD)；首次出现给全称，后文只写 F-PGD | [§5.1，PDF 第 7 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=7) |
+| SF | spatial-frequency (SF) | 作定语写 SF transforms、SF patterns，不写「空间频域」 | [§1，PDF 第 2 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=2) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
