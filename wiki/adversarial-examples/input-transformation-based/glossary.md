@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-16T18:25:40+08:00
+  at: 2026-12-16T19:22:20+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -97,6 +97,15 @@ related:
 | 跨模型特征 | cross-model features | 共享特征（本篇定义为多种 DNN 都会学到的特征，与模型特有特征相对） | [§3.2，PDF 第 5 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=5) |
 | 模型特有特征 | model-specific features | 私有特征 | [§3.2，PDF 第 5 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=5) |
 | 反常度 | oddness (score) | 异常度（本篇特指 14×14 分区扰动和的标准差，越低表示扰动越均衡） | [§4.4，PDF 第 10–11 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=10) |
+| 模型特定判别区域 | model-specific discriminative regions / 模型特定判别区域 | 模型特有判别区（与 BayAtk 的模型特有特征相区分：这里指图像上各模型关注不同的区域，是 LPM 要剪掉的对象） | [Abstract 与 §1，PDF 第 1 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=1)；[§3.D，PDF 第 5 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=5) |
+| 模型通用判别区域 | model-generic discriminative regions / 模型通用判别区域 | 共享判别区 | [§1，PDF 第 1 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=1) |
+| 判别区域 | discriminative regions / 判别区域 | — | [§1，PDF 第 1 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=1)；原文用 smoothgrad 可视化，梯度与判别区域直接相关 |
+| 补丁大小 | patch size, ps / 补丁大小 | 块大小（本文 patch 是掩码的基本单元，默认 ps=32） | [§3.B，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；[§4.1，PDF 第 6 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=6) |
+| 丢弃率 | zeros' rate, r / 丢弃率 | 置零比例（可同义，但原文记号 r 指掩码中 0 的占比，默认 0.1） | [Algorithm 1，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；[§4.1，PDF 第 6 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=6) |
+| 模拟模型 | simulated model / 模拟模型 | 代理模型（代理是攻击白盒 f，模拟模型 s 是为掩码学习提供反馈的一组不同源模型，两者不是一回事） | [§3.B，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；默认 ResNet-50+VGG-16+DenseNet-161 集成 |
+| 掩码数 | number of masks / 掩码数 | 采样数（这里是一张图学到的掩码个数，默认 12，多掩码取交集） | [§3.B，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；[§4.B，PDF 第 6 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=6) |
+| 聚类系数 | clustering coefficient / 聚类系数 | 显著度（聚类系数量化显著性图节点成团程度，本篇用来佐证掩码后注意力更集中） | [§5.B 式 (10)，PDF 第 8–9 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=8)；[Table VII，PDF 第 9 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=9) |
+| 引导反馈 | feedback, ϕ / 引导反馈 | — | [§3.B 式 (5)，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；多个模拟模型交叉熵的均值加方差，用于筛选掩码个体 |
 
 ## 方法名与缩写
 
@@ -135,5 +144,8 @@ related:
 | BayAtk | BayAtk | 原文直接以 BayAtk 命名、未展开全称；首次出现写 BayAtk，不补造「贝叶斯攻击」全称。配置须带 Q=20、棋盘 14×14、软删一格 | [Algorithm 1，PDF 第 4 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=4) |
 | PI | PI（Gao 等，特征空间定向攻击） | 本篇 PI 指 Gao et al. 的特征空间攻击（参考文献 [11]），不是本方向 DI 系列里的某个变体；首次出现须点明是特征攻击，避免与 PIA（透视不变攻击）混淆 | [§2.1，PDF 第 3 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=3) |
 | MLE | maximum likelihood estimation (MLE) | 首次出现写全称 maximum likelihood estimation (MLE)；本篇用它指常数先验下的迁移攻击，不写「极大似然攻击」 | [§1，PDF 第 2 页](papers/transferable-adversarial-examples-with-bayesian-approach/paper.pdf#page=2) |
+| LPM | Learnable Patch-wise Mask (LPM) | 首次出现写全称。它是预处理插件，写「在 X 攻击上加 LPM」，不写成独立的「LPM 攻击」。配置须带 T_DE=10、P=40、T_m=10、ps=32、掩码数=12 | [§1，PDF 第 2 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=2)；[Algorithm 1，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4) |
+| DE | differential evolution (DE) | 首次出现写全称 differential evolution (DE)，不写成「差分进化算法」以外的自造译名；DE 用于搜索掩码，不是梯度更新 | [§3.C，PDF 第 4–5 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4) |
+| DTS | DTS = TI + DI + SI 的组合 | DTS 指 TI-FGSM+DI-FGSM+SI-FGSM 三者组合，不是独立方法；写全配置时保留 DTS 后缀，如 MI-FGSM-DTS | [§4.E，PDF 第 7 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=7)；[Table IV，PDF 第 8 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=8) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

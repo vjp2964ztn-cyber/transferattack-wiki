@@ -4,6 +4,19 @@
 
 ## 2026-12-16
 
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · DTS](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · DE](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · LPM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 引导反馈](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 聚类系数](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 掩码数](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 模拟模型](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 丢弃率](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 补丁大小](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 判别区域](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 模型通用判别区域](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 模型特定判别区域](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Boosting Adversarial Transferability with Learnable Patch-wise Masks](adversarial-examples/input-transformation-based/papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MLE](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · PI](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · BayAtk](adversarial-examples/input-transformation-based/glossary.md)
