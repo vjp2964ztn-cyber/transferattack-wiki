@@ -4,6 +4,19 @@
 
 ## 2026-12-16
 
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · S2IM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · STM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 随机噪声](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 语义一致性](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 领域泛化](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 领域偏差](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 噪声上界](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 混合比例](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 风格化图像](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 风格嵌入](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 任意风格迁移](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 风格迁移网络](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Improving the Transferability of Adversarial Examples with Arbitrary Style Transfer](adversarial-examples/input-transformation-based/papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DAPatch](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · SmuDPatch](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [术语表 · VLM](adversarial-examples/glossary.md)

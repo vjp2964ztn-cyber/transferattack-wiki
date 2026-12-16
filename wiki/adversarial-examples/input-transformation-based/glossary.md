@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-11T15:02:54+08:00
+  at: 2026-12-16T11:16:15+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -24,7 +24,7 @@ related:
 |---|---|---|---|
 | 输入变换 | input transformation | "数据增强"（增强指训练期做法，这里是优化期做法） | — |
 | 变换分布 | transformation distribution | — | — |
-| 变换次数 | number of transformations | "采样数" | — |
+| 变换次数 | number of transformations, N | "采样数" | [Algorithm 1，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5)；本篇 N=20 是每步风格化/混合图数量，须与 T 一并计入（另有 N 次 ST 生成前向） |
 | 局部不变性 | local invariance | 平移不变性（TIM 的 translation invariance 指模型对整图平移的鲁棒；SIA 的 invariant 是结构不变，指各块锚点的相对关系不被块级变换破坏，也不是平移；本文指扰动平移后仍骗过代理模型的比例，是可测指标） | [原文](papers/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | 共识区域 | consensus region / 共识区域 | 关键目标区域（笼统，未说明是跨架构共识） | [Method §3.1，PDF 第 4-5 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=4) |
 | 高频区域 | high-frequency region / 高频区域 | — | [Method §3.2，PDF 第 5 页](papers/optiencode-vit-blackbox-transfer/paper.pdf#page=5) |
@@ -79,6 +79,16 @@ related:
 | 单列采样 | column-only sampling | 横向缩放 | [§3.2 式 (3)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；宽度减半、高度不变，会改变长宽比 |
 | 复合梯度 | composite gradient | 平均梯度 | [§3.3 式 (4)，PDF 第 6 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=6)；3m−2 个样本梯度的算术平均 |
 | 高斯金字塔 | Gaussian pyramid | 高斯降采样 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5)；传统金字塔每层一张，本篇每层三张 |
+| 风格迁移网络 | style transfer network (ST) | 风格转换网络 | [§3.3，PDF 第 4–5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=4) |
+| 任意风格迁移 | arbitrary style transfer | 任意风格转换 | [Abstract，PDF 第 1 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=1) |
+| 风格嵌入 | style embedding (z) | 风格向量 | [§3.3 式 (4)–(5)，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| 风格化图像 | stylized image | 风格图 | [§3.3 式 (5)，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| 混合比例 | mixing ratio, γ | 掺混强度（Admix 的 η 是另一个量） | [§3.3 式 (7) 与 Algorithm 1，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| 噪声上界 | noise upper bound, β | 噪声大小 | [§3.3，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| 领域偏差 | domain bias | 域偏移 | [§1，PDF 第 2 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=2) |
+| 领域泛化 | domain generalization | 域泛化 | [§2.2，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=3)；[§3.2，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=4) |
+| 语义一致性 | semantic consistency | 语义相似度 | [§3.3，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| 随机噪声 | random noise, r | 随机扰动 | [§3.3 式 (7) 与 Algorithm 1，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
 
 ## 方法名与缩写
 
@@ -112,5 +122,7 @@ related:
 | TI-DIM | Translation-Invariant Diverse Inputs Method (TI-DIM) | 本篇最强配置（TIM + DIM）。引用「82%」时必须写「四模型等权集成」，单代理最高只有 66.2；TI-DIM 的算力与 DIM 相同（BP=10），不需要折算 | [表 4–5，PDF 第 8 页](papers/translation-invariant-attack/paper.pdf#page=8) |
 | SGP | Segmented Gaussian Pyramid | 论文 §4.1、§4.2 有三处误写成 SPG，同一方法；本库统一写 SGP。 | [§3.2，PDF 第 5 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=5) |
 | STDM | SI-TI-DM | 库里已有条目，此处补本篇出处；表 2 的组合基线。 | [§4.1，PDF 第 7 页](papers/boosting-adversarial-transferability-against-defenses-via-multi-scale-transformation/paper.pdf#page=7) |
+| STM | Style Transfer Method (STM) | 首次出现写全称 Style Transfer Method (STM)，后文只写 STM；不写成「风格迁移攻击」；配置须带 N=20（每步风格化/混合图数）与 T=10 | [Abstract，PDF 第 1 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=1)；[Algorithm 1，PDF 第 5 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=5) |
+| S2IM | S2I-FGSM（库内统一名） | STM 原文写 S²IM（S2IM），与方向表 S2I-FGSM 同指 Long 等 ECCV 2022（参考文献 [26]）；引用表 1–4 可保留 S²IM，跨论文统一写 S2I-FGSM；配置 N=20 | [§3.1 式 (2)，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=3)；[表 1，PDF 第 6 页](papers/improving-transferability-of-adversarial-examples-with-arbitrary-style-transfer/paper.pdf#page=6) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
