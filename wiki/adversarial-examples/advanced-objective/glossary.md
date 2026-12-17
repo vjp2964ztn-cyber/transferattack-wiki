@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-17T15:24:39+08:00
+  at: 2026-12-17T15:48:26+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -101,6 +101,16 @@ related:
 | 类别无关特征 | category-irrelevant feature | 背景特征（原文把类别无关特征举例为 backgrounds，但术语是 category-irrelevant） | [§1，PDF 第 2 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=2) |
 | 随机像素掩码 | random pixel masking | 随机像素消除（MFAA 写 random pixel elimination；本篇写 masking，且分首步/其余两段概率） | [§4.1，PDF 第 4 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=4) |
 | 特征扰动 | feature disturbance | 特征攻击（泛称；此处指对中间层特征 F_i 的扰动，不是攻击类别名） | [§3.2，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| 中间层扰动 | intermediate-level perturbation | 特征扰动（FMAA 的 feature disturbance 指对特征的破坏动作；本篇指 h(x+Δx)−h(x) 的表示差向量） | [§3.1，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3)；[§1，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1) |
+| 中间层攻击 | intermediate-level attack | 特征级攻击（advanced-objective 的泛称；本篇特指扰动中间层表示的一类攻击） | [§3.1，PDF 第 2–3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=2) |
+| 方向导引 | directional guide | 导引图（FIA/FMAA 的 guidance map 是逐元素权重图；本篇的 guide 是特征空间向量 v） | [§3.1 式(2)，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3) |
+| 扰动衰减 | perturbation decay | 扰动裁剪（本篇指特征扰动按 1/γ 缩放后送分类器 g，不是幅值裁剪） | [§3.2，PDF 第 4 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=4)；[标题与摘要，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1) |
+| 单阶段优化 | single-stage optimization | 单步攻击（single-stage 指无需先求 guide 两阶段流程，不是 T=1） | [Abstract，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1)；[§3.2，PDF 第 3–4 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3) |
+| 梯度对齐 | gradient alignment | 梯度相似度（alignment 是跨模型梯度方向一致性的分析视角；可观测指标为 cosine similarity） | [§4.1，PDF 第 4 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=4)；[Fig. 3，PDF 第 5 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=5) |
+| 标量投影 | scalar projection | 内积（作者写 scalar projection 且说明省略了 1/‖v‖₂） | [§3.1 式(2)，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3) |
+| 激活掩码 | activation mask | 注意力掩码（指 ReLU 非零激活对应的二值对角矩阵 D_i，不是注意力权重） | [§4.1 式(4)，PDF 第 5 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=5) |
+| 输入梯度 | input gradient | 特征梯度（指 ∇_x L，不是 ∇_{F_i} 或 ∇_z） | [§4.1 式(4)，PDF 第 5 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=5) |
+| 鲁棒模型 | robust model | 防御模型（原文 robust models 指对抗训练/鲁棒训练后的模型；random smoothing、NRP 另称 defense/defense methods） | [§5.2 与 Table 3，PDF 第 8 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -142,5 +152,11 @@ related:
 | VIM | VIM | 对照方法，出自 Wang and He 2021；原文未展开缩写，按原写法记录，不补全称 | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
 | FDA | Feature Disruptive Attack (FDA) | 对照方法，出自 Ganeshan et al. 2019 ICCV；正式展开见参考文献标题 | [References，PDF 第 7 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=7) |
 | NRDM | NRDM | 对照方法，出自 Naseer et al. 2018；原文未展开缩写，按原写法记录 | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| ILPD | Intermediate-level Perturbation Decay (ILPD) | 首次出现写全称，后文只写 ILPD；不写「ILPD 攻击」当作通用名词；对照 ILA/NAA/ILA++ 为两阶段 guide 投影法 | [Abstract，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1) |
+| ILA | Intermediate-Level Attack (ILA) | 对照方法，出自 Huang et al. 2019 [20]；原文未给缩写展开，按引文标题记录；§3.1 复述其式(2) 投影目标 | [§3.1，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3) |
+| ILA++ | ILA++ | 对照方法，原文合并标注 [26,16] 的改进版；未给全称展开，照写 ILA++，不补全称；实验采用官方实现并给梯度加 σ=0.05 噪声 | [§4.2，PDF 第 6 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=6)；[§5.1，PDF 第 7 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=7) |
+| LinBP | LinBP | 对照方法，出自 Guo et al. [15]（backpropagating linearly in later layers）；原文未给缩写展开，照写 LinBP | [§4.2，PDF 第 6 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=6)；[References，PDF 第 7 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=7) |
+| TAIG-R | TAIG-R | 对照方法，出自 Huang and Kong [21]（integrated gradients）；原文只写 TAIG-R，未给简称展开，照写 | [§5.2 与 Table 1，PDF 第 7 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=7) |
+| NRP | NRP | 防御/净化方法，出自 Naseer et al. [33]；原文未给缩写展开，照写 NRP | [§5.2，PDF 第 8 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=8) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

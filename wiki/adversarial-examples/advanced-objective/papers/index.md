@@ -13,6 +13,7 @@
 * [Feature Importance-aware Attack](fia-feature-importance-aware-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Enhancing the Transferability via Feature-Momentum Adversarial Attack](fmaa-feature-momentum-adversarial-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Frame the adversary: a structure-aware attack methodology](frame-the-adversary-structure-aware-attack-methodology/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Improving Adversarial Transferability via Intermediate-level Perturbation Decay](improving-adversarial-transferability-via-intermediate-level-perturbation-decay/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [LAMP: Learning Universal Adversarial Perturbations for Multi-Image Tasks via Pre-trained Models](lamp-universal-adversarial-perturbations-multi-image/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Enhancing the Transferability of Adversarial Attacks via Multi-Feature Attention](mfaa-multi-feature-attention-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Improving Adversarial Transferability via Neuron Attribution-based Attacks](naa-neuron-attribution-based-attack/index.md) - Abstract 的 PDF 定位与阅读记录。

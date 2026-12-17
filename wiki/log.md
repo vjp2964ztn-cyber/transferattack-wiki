@@ -4,6 +4,23 @@
 
 ## 2026-12-17
 
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · NRP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · TAIG-R](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · LinBP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · ILA++](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · ILA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · ILPD](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 鲁棒模型](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 输入梯度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 激活掩码](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 标量投影](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 梯度对齐](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 单阶段优化](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 扰动衰减](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 方向导引](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 中间层攻击](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 中间层扰动](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Improving Adversarial Transferability via Intermediate-level Perturbation Decay](adversarial-examples/advanced-objective/papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · NRDM](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · FDA](adversarial-examples/advanced-objective/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · VIM](adversarial-examples/advanced-objective/glossary.md)

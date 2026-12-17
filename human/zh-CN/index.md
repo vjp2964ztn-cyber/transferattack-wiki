@@ -45,3 +45,4 @@
 | Advanced objective | [框定对手：一种结构感知的攻击方法论（DGF-PGD）](adversarial-examples/advanced-objective/frame-the-adversary-structure-aware-attack-methodology/index.md) |
 | Advanced objective | [打破对抗补丁攻击中的刚性（SmuDPatch）](adversarial-examples/advanced-objective/breaking-rigidity-in-adversarial-patch-attacks/index.md) |
 | Advanced objective | [通过特征动量对抗攻击提升迁移性（FMAA）](adversarial-examples/advanced-objective/fmaa-feature-momentum-adversarial-attack/index.md) |
+| Advanced objective | [通过中间层扰动衰减提升对抗迁移性（ILPD）](adversarial-examples/advanced-objective/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/index.md) |
