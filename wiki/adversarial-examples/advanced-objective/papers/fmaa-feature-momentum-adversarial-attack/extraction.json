@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "pdf_sha256": "22aad37577d0a192672ee47e0db26873a5c11790eee92dc2e948b58768c88d2f",
+  "section_requests": [
+    "abstract=1:4",
+    "introduction=1:28",
+    "related-work=2:40",
+    "method=2:99",
+    "experiment=3:97",
+    "conclusion=6:75",
+    "reference=7:1"
+  ],
+  "figure_requests": [
+    "fig1-visual-comparison=introduction,1,314,215,555,386",
+    "fig2-guidance-map-comparison=method,3,321,268,555,349",
+    "fig3-lambda-effect=experiment,4,316,424,556,589",
+    "fig4-layer-effect=experiment,6,326,183,541,385",
+    "fig5-drop-probability=experiment,6,319,418,556,639"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        4
+      ],
+      "end": [
+        1,
+        27
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        28
+      ],
+      "end": [
+        2,
+        39
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        40
+      ],
+      "end": [
+        2,
+        98
+      ]
+    },
+    "method": {
+      "start": [
+        2,
+        99
+      ],
+      "end": [
+        3,
+        96
+      ]
+    },
+    "experiment": {
+      "start": [
+        3,
+        97
+      ],
+      "end": [
+        6,
+        74
+      ]
+    },
+    "conclusion": {
+      "start": [
+        6,
+        75
+      ],
+      "end": [
+        6,
+        213
+      ]
+    },
+    "reference": {
+      "start": [
+        7,
+        1
+      ],
+      "end": [
+        7,
+        114
+      ]
+    }
+  },
+  "assets": {
+    "fig1-visual-comparison.png": {
+      "page": 1,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        314.0,
+        215.0,
+        555.0,
+        386.0
+      ]
+    },
+    "fig2-guidance-map-comparison.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        321.0,
+        268.0,
+        555.0,
+        349.0
+      ]
+    },
+    "fig3-lambda-effect.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        316.0,
+        424.0,
+        556.0,
+        589.0
+      ]
+    },
+    "fig4-layer-effect.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        326.0,
+        183.0,
+        541.0,
+        385.0
+      ]
+    },
+    "fig5-drop-probability.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        319.0,
+        418.0,
+        556.0,
+        639.0
+      ]
+    },
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-05.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-06.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-07.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-08.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-09.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-10.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

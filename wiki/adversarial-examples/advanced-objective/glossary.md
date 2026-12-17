@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-16T10:26:34+08:00
+  at: 2026-12-17T15:24:39+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -95,6 +95,12 @@ related:
 | 进化形状搜索 | evolutionary shape search | 形状梯度优化 | [§3.2，PDF 第 7–8 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=7) |
 | 补丁纹理优化 | patch texture optimization | 纹理增强 | [§3.3，PDF 第 8 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=8) |
 | 形状表示 | shape representation | 直接掩码优化 | [§3.2，PDF 第 6 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
+| 特征动量 | feature momentum | 梯度动量（MIM 的梯度动量作用于更新方向 g_t，本文 β 的动量作用于导引图权重，符号分别为 µ 与 λ） | [§3.2 Def. 1 式(2)，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| 动态导引图 | dynamic guidance map | 注意力图（导引图是逐元素特征权重且保留梯度符号，Grad-CAM 只是可视化） | [§3.2、Fig. 2，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3)；[§1，PDF 第 2 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=2) |
+| 类别相关特征 | category-relevant feature | 物体感知特征（FIA 写 object-aware features；本文用 category-relevant / category-irrelevant 二分） | [§1，PDF 第 2 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=2) |
+| 类别无关特征 | category-irrelevant feature | 背景特征（原文把类别无关特征举例为 backgrounds，但术语是 category-irrelevant） | [§1，PDF 第 2 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=2) |
+| 随机像素掩码 | random pixel masking | 随机像素消除（MFAA 写 random pixel elimination；本篇写 masking，且分首步/其余两段概率） | [§4.1，PDF 第 4 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=4) |
+| 特征扰动 | feature disturbance | 特征攻击（泛称；此处指对中间层特征 F_i 的扰动，不是攻击类别名） | [§3.2，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
 
 ## 方法名与缩写
 
@@ -128,5 +134,13 @@ related:
 | SF | spatial-frequency (SF) | 作定语写 SF transforms、SF patterns，不写「空间频域」 | [§1，PDF 第 2 页](papers/frame-the-adversary-structure-aware-attack-methodology/paper.pdf#page=2) |
 | SmuDPatch | Smooth and Deformable Patch (SmuDPatch) | 原文 §3.2 首句写 Smooth and Deformable Patch (SmuDPatch)；首次出现写全称，后文只写 SmuDPatch，不写成 SmudPatch | [§3.2，PDF 第 6 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=6) |
 | DAPatch | DAPatch | 对照方法，出自 Chen et al. ECCV 2022（Shape matters: deformable patch attack）；原文未展开缩写，按引文标题记录，不补全称 | [§1，PDF 第 2 页](papers/breaking-rigidity-in-adversarial-patch-attacks/paper.pdf#page=2) |
+| FMAA | Feature-Momentum Adversarial Attack (FMAA) | 首次出现写全称，后文只写 FMAA；不写「FMAA 攻击」当作通用名词；与 FIA 同属特征级攻击 | [Abstract，PDF 第 1 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=1) |
+| PIDIM | PIM + DIM (PIDIM) | 组合对照：PIM 与 DIM 叠加（§4.1 明确给出） | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| TIDIM | TIM + DIM (TIDIM) | 组合对照：TIM 与 DIM 叠加（§4.1） | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| PITIDIM | PIM + TIM + DIM (PITIDIM) | 组合对照：PIM、TIM、DIM 三者叠加（§4.1） | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| PITIM | PIM + TIM (PITIM) | 原文未单列定义，按命名与 PITIDIM 并列关系记为 PIM+TIM；引用时注明展开系按命名推断 | [Table 2、§4.2，PDF 第 6 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=6) |
+| VIM | VIM | 对照方法，出自 Wang and He 2021；原文未展开缩写，按原写法记录，不补全称 | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
+| FDA | Feature Disruptive Attack (FDA) | 对照方法，出自 Ganeshan et al. 2019 ICCV；正式展开见参考文献标题 | [References，PDF 第 7 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=7) |
+| NRDM | NRDM | 对照方法，出自 Naseer et al. 2018；原文未展开缩写，按原写法记录 | [§4.1，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

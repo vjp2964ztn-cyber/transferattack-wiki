@@ -11,6 +11,7 @@
 * [DANAA: Towards transferable attacks with double adversarial neuron attribution](danaa-double-adversarial-neuron-attribution/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Disrupting Semantic and Abstract Features for Better Adversarial Transferability](disrupting-semantic-and-abstract-features/index.md) - 摘要提出 SAFER：用 BlockMix 破坏语义特征、用频谱 Self-Mix 破坏抽象特征，据 30 个变换副本估 FIA 式权重矩阵；声称在 CNN、ViT、八种防御与集成设定上全面超过 FIA/RPA/NAA。
 * [Feature Importance-aware Attack](fia-feature-importance-aware-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Enhancing the Transferability via Feature-Momentum Adversarial Attack](fmaa-feature-momentum-adversarial-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Frame the adversary: a structure-aware attack methodology](frame-the-adversary-structure-aware-attack-methodology/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [LAMP: Learning Universal Adversarial Perturbations for Multi-Image Tasks via Pre-trained Models](lamp-universal-adversarial-perturbations-multi-image/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Enhancing the Transferability of Adversarial Attacks via Multi-Feature Attention](mfaa-multi-feature-attention-attack/index.md) - Abstract 的 PDF 定位与阅读记录。
