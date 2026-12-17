@@ -2,6 +2,20 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-17
+
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SIM-MM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · USM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · US](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 双向变换](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 混合范围](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 混合掩码](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 均匀尺度副本](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 尺度上界](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 尺度下界](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Boost Adversarial Transferability by Uniform Scale and Mix Mask Method](adversarial-examples/input-transformation-based/papers/boost-adversarial-transferability-uniform-scale-mix-mask/index.md)
+
 ## 2026-12-16
 
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · DTS](adversarial-examples/input-transformation-based/glossary.md)

@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-16T19:22:20+08:00
+  at: 2026-12-17T09:31:11+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -106,6 +106,12 @@ related:
 | 掩码数 | number of masks / 掩码数 | 采样数（这里是一张图学到的掩码个数，默认 12，多掩码取交集） | [§3.B，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；[§4.B，PDF 第 6 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=6) |
 | 聚类系数 | clustering coefficient / 聚类系数 | 显著度（聚类系数量化显著性图节点成团程度，本篇用来佐证掩码后注意力更集中） | [§5.B 式 (10)，PDF 第 8–9 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=8)；[Table VII，PDF 第 9 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=9) |
 | 引导反馈 | feedback, ϕ / 引导反馈 | — | [§3.B 式 (5)，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4)；多个模拟模型交叉熵的均值加方差，用于筛选掩码个体 |
+| 尺度下界 | scale lower bound, L / 尺度下界 | 缩放最小值（原文记号 L，默认 0.1，与 SGP 的 pyramid layer 无关） | [§4.2 式(6)，PDF 第 4 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=4)；[§5.2.1 图 4，PDF 第 6 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=6) |
+| 尺度上界 | scale upper bound, H / 尺度上界 | 缩放最大值（原文记号 H，默认 0.75；H=1 退化为含原始尺度、作者称会过拟合） | [§4.2 式(6)，PDF 第 4 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=4)；[§5.2.1 图 5，PDF 第 6 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=6) |
+| 均匀尺度副本 | uniform scale copies / 均匀尺度副本 | 尺度副本（SIM 的 x/2^i 是指数衰减副本；USM 的在 [L,H] 等距，二者机制不同） | [§4.2 式(7)，PDF 第 4 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=4) |
+| 混合掩码 | mix mask, M_mix / 混合掩码 | 掺混图像（Admix 是线性相加图像；MM 是由异类图构造掩码后逐元素乘回源图，两者不是一回事） | [§4.3 式(8–9)，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5) |
+| 混合范围 | mix range size, r / 混合范围 | 掺混强度 η（η 是 Admix 从图比例；r 决定 MM 掩码元素落在 [1−r,1+r]，默认 0.5） | [§4.3 式(8)，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5)；[§5.2.2 图 7，PDF 第 8 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=8) |
+| 双向变换 | bidirectional transformation / 双向变换 | 单向增广（MM 因掩码在 [1−r,1+r] 而同时含正负方向，Admix 线性相加只往正向加） | [§4.3，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5) |
 
 ## 方法名与缩写
 
@@ -121,7 +127,7 @@ related:
 | PIA-Mix | PIA with Complementary Transformation Pool (PIA-Mix) | PIA 的组池扩展；默认 PIA+SID 概率 (0.5,0.5)，写全配置时不省略概率 | [Method §III-C.5，PDF 第 6 页](papers/perspective-invariant-attack/paper.pdf#page=6) |
 | TPS | Thin-Plate Spline (TPS) | 薄板样条，非刚性变换对照；不要与透视变换混为一谈 | [§V-D，PDF 第 12 页](papers/perspective-invariant-attack/paper.pdf#page=12) |
 | CWT | Component-Wise Transformation (CWT) | 分块变换攻击；首次出现写全称，不要写成「组件变换」——原文 component-wise 指图像的块，不是模型组件 | [Abstract，PDF 第 1 页](papers/component-wise-transformation/paper.pdf#page=1) |
-| US-MM | US-MM | 原文只给缩写、未给展开式；不要自己拼全称。作为基线之一与 Admix 同属 mixed image-based | [Related Work §2.1，PDF 第 2 页](papers/component-wise-transformation/paper.pdf#page=2) |
+| US-MM | Uniform Scale and Mix Mask Method (US-MM) | 首次出现写全称。本库已收录其原论文（Wang 等，arXiv:2311.12051v1）：US 均匀采样尺度、MM 乘法掩码混合。作为基线引用时保留缩写即可；配置须带 m_us=5、m_mix=3、L=0.1、H=0.75、r=0.5 | [原论文题目/摘要，PDF 第 1 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=1)；[Related Work §2.1，PDF 第 2 页](papers/component-wise-transformation/paper.pdf#page=2) |
 | MaskBlock | MaskBlock | 块级掩码基线；与 CWT 同为分块类，但用遮挡而非插值，是「丢信息」那一侧的对照 | [§4.1，PDF 第 5 页](papers/component-wise-transformation/paper.pdf#page=5) |
 | Admix | Admix | 掺混攻击；首次出现写方法来源（Wang 等，ICCV 2021），不要写成「混合攻击」或「混合图像攻击」——mixup 才是那类。Admix-TI-DIM 指叠加 TIM+DIM 的版本，写全配置时不省略 TI-DIM | [Abstract，PDF 第 1 页](papers/admix-enhancing-transferability-adversarial-attacks/paper.pdf#page=1)；[Related Work §2.1，PDF 第 2 页](papers/component-wise-transformation/paper.pdf#page=2) |
 | FRO | Frontend Response-Oriented input transformation (FRO) | 首次出现写全称；不要写成「块拉伸-收缩攻击」——那是 v1 标题的方法名，v2 已加 Projection Operator 并改以前端响应框架命名 | [Abstract，PDF 第 1 页](papers/frontend-response-oriented-input-transformation/paper.pdf#page=1)；v1 标题见 P-0005 |
@@ -147,5 +153,9 @@ related:
 | LPM | Learnable Patch-wise Mask (LPM) | 首次出现写全称。它是预处理插件，写「在 X 攻击上加 LPM」，不写成独立的「LPM 攻击」。配置须带 T_DE=10、P=40、T_m=10、ps=32、掩码数=12 | [§1，PDF 第 2 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=2)；[Algorithm 1，PDF 第 4 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4) |
 | DE | differential evolution (DE) | 首次出现写全称 differential evolution (DE)，不写成「差分进化算法」以外的自造译名；DE 用于搜索掩码，不是梯度更新 | [§3.C，PDF 第 4–5 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=4) |
 | DTS | DTS = TI + DI + SI 的组合 | DTS 指 TI-FGSM+DI-FGSM+SI-FGSM 三者组合，不是独立方法；写全配置时保留 DTS 后缀，如 MI-FGSM-DTS | [§4.E，PDF 第 7 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=7)；[Table IV，PDF 第 8 页](papers/boosting-adversarial-transferability-with-learnable-patch-wise-masks/paper.pdf#page=8) |
+| US | Uniform Scale (US) | 首次出现写全称。US 是 US-MM 的尺度部分，替换 SIM 用；写「US 组件」不写成独立攻击。配置须带 L=0.1、H=0.75、m_us=5 | [§1 贡献点，PDF 第 2 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=2)；[§4.2，PDF 第 4 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=4) |
+| USM | Uniform Scale Method (USM) | USM 是 US 作为独立方法时的全称（消融里 r=0 的退化版本）；US 是组件简称，USM 是方法名，二者同指尺度部分但语境不同 | [§4.2，PDF 第 4 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=4)；[§5.2.1，PDF 第 6 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=6) |
+| MM | Mix Mask (MM) | 首次出现写全称。MM 是 US-MM 的掩码混合部分，可单独嵌进其它攻击（如 SIM-MM）；写「MM 组件」不写成独立攻击。配置须带 r=0.5、m_mix=3 | [§1 贡献点，PDF 第 2 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=2)；[§4.3，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5) |
+| SIM-MM | SIM + Mix Mask (SIM-MM) | 消融对照变体：用 SIM 的指数尺度 + MM 掩码隔离 US 的作用；不要写成 US-MM（后者是均匀尺度+掩码） | [§5.2.2 图 8，PDF 第 8 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=8) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
