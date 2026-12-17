@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "pdf_sha256": "5a93dc6a3f02118a790a3379aa63ee128bb6cd7ea50cb77c8ae36735e30b5fad",
+  "section_requests": [
+    "abstract=1:10",
+    "introduction=1:27",
+    "related-work=4:25",
+    "method=5:21",
+    "experiment=9:28",
+    "conclusion=14:26",
+    "reference=15:2"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        10
+      ],
+      "end": [
+        1,
+        26
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        27
+      ],
+      "end": [
+        4,
+        24
+      ]
+    },
+    "related-work": {
+      "start": [
+        4,
+        25
+      ],
+      "end": [
+        5,
+        20
+      ]
+    },
+    "method": {
+      "start": [
+        5,
+        21
+      ],
+      "end": [
+        9,
+        27
+      ]
+    },
+    "experiment": {
+      "start": [
+        9,
+        28
+      ],
+      "end": [
+        14,
+        25
+      ]
+    },
+    "conclusion": {
+      "start": [
+        14,
+        26
+      ],
+      "end": [
+        15,
+        1
+      ]
+    },
+    "reference": {
+      "start": [
+        15,
+        2
+      ],
+      "end": [
+        16,
+        46
+      ]
+    }
+  },
+  "assets": {
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-03-image-02.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-08-image-01.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-11-image-01.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-02.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-03.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  }
+}

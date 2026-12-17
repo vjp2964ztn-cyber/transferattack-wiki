@@ -32,6 +32,7 @@
 | Input transformation-based | [通过可学习的补丁级掩码提升对抗迁移性（LPM）](adversarial-examples/input-transformation-based/boosting-adversarial-transferability-with-learnable-patch-wise-masks/index.md) |
 | Input transformation-based | [通过均匀尺度与混合掩码方法提升对抗迁移性（US-MM）](adversarial-examples/input-transformation-based/boost-adversarial-transferability-uniform-scale-mix-mask/index.md) |
 | Input transformation-based | [通过路径增强方法提升对抗样本的迁移性（PAM）](adversarial-examples/input-transformation-based/path-augmented-method-pam/index.md) |
+| Input transformation-based | [通过重缩放多样性输入、多样性集成与区域拟合提升对抗样本的迁移性（RDIM / DEM / RF）](adversarial-examples/input-transformation-based/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/index.md) |
 | Advanced objective | [破坏语义与抽象特征以提升对抗迁移性（SAFER）](adversarial-examples/advanced-objective/disrupting-semantic-and-abstract-features/index.md) |
 | Advanced objective | [通过黑盒特征攻击提升对抗样本迁移性（BFA）](adversarial-examples/advanced-objective/black-box-feature-attacks/index.md) |
 | Advanced objective | [用双重对抗神经元归因实现可迁移攻击（DANAA）](adversarial-examples/advanced-objective/danaa-double-adversarial-neuron-attribution/index.md) |

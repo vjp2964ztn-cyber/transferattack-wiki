@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-17T09:52:31+08:00
+  at: 2026-12-17T10:13:59+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -119,6 +119,12 @@ related:
 | 语义比例 | semantic ratio / semantic scaling factor, r / 语义比例 | 语义相似度（语义比例是 SP 输出的路径长度比例 r∈[0,1]，不是两图的相似度量；与 STM 的 semantic consistency 不同） | [§3.3.2，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5)；SP 每条路径输出一个 r_j 乘在基线上以截短路径 |
 | 开发集 | development set / 开发集 | 测试集（开发集是另采的 1000 张，专用于训 SP 和给 27 条路径排名，与 1000 张测试集分开） | [§4.1，PDF 第 6 页](papers/path-augmented-method-pam/paper.pdf#page=6) |
 | 增强路径数 | number of augmentation paths, n / 增强路径数 | 尺度副本数 m（n 是选入梯度的路径条数，默认 8；m 是每条路径的缩放副本数，默认 4；算力 n×m=32） | [§3.3.3，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5)；[§4.1，PDF 第 6 页](papers/path-augmented-method-pam/paper.pdf#page=6) |
+| 多样性尺度 | diversity scale | 缩放尺度（太泛：这里是 RDIM 的目标边长 S1，不是缩放因子也不是 SIM 的尺度副本数 m） | [§3.2 观察 2，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7)；[Algorithm 1，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7)；[§4.1，PDF 第 9 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=9) |
+| 重缩放多样性输入 | resized diverse inputs | 随机缩放（漏了三段式：resize 到 a、pad 到 S1、resize 回 299） | [Algorithm 1，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7)；[§3.3，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7) |
+| 区域拟合 | region fitting | 区域训练（fitting 是逐迭代拟合扰动，不是训练；且 RF 是更新规则改动） | [§3.5 式 (11)，PDF 第 8 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=8) |
+| 值拟合 | value fitting | 值训练 | [§3.5，PDF 第 8 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=8)；与区域拟合相对，按步长 α 逐像素累加扰动 |
+| 梯度条纹 | vertical and horizontal stripes | 伪影（作者把梯度可视化中的黑白条纹当作可被 TIM 利用的结构，不是伪影） | [§3.2 观察 1–2，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7)；[Fig.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=3) |
+| 内部关系 | internal relationship | 相关性（指 DIM 与 TIM 的互补机制关系，不是统计相关） | [§1，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=4)；[§4.2，PDF 第 10 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=10) |
 
 ## 方法名与缩写
 
@@ -167,5 +173,11 @@ related:
 | PAM | Path-Augmented Method (PAM) | 首次出现写全称。PAM 是攻击方法名，配置必须带 n=8、m=4、27 条候选路径，算力 n×m=32；与 SIM/Admix 比较时须说明「同称同复杂度但 Admix 用 8 副本，折算未明」 | [§1，PDF 第 2 页](papers/path-augmented-method-pam/paper.pdf#page=2)；[§3.3，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5) |
 | SP | Semantics Predictor (SP) | 首次出现写全称。SP 是轻量 5 层网络（2 Conv+2 AvgPool+1 FC），输出每条路径的语义比例 r；不要写成「语义检测器」或「语义模型」。SIM+SP 指给 SIM 加上语义约束的消融变体 | [§3.3.2，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5)；[§4.3 Table 4，PDF 第 8 页](papers/path-augmented-method-pam/paper.pdf#page=8) |
 | DT | DT = DIM + TIM 的组合扩展 | DT 指给攻击叠加 DIM 与 TIM 两种输入变换（如 PAM-DT、Admix-DT），不是独立方法；注意与 DTS（TI+DI+SI）区分——DT 只含 DIM+TIM 两项，无 SI | [§4.1，PDF 第 6 页](papers/path-augmented-method-pam/paper.pdf#page=6)；[Table 2，PDF 第 7 页](papers/path-augmented-method-pam/paper.pdf#page=7) |
+| RDIM | Resized-Diverse-Inputs Method (RDIM) | 首次出现写全称。相对 DIM 三点改动：去掉变换概率 p（每步必变换）、放大多样性尺度 S1、每次把变换图 resize 回原尺寸 299。配置须带 S=299 与 S1（单尺度正文未报，官方代码 500）；每步 1 次前向 | [§3.3 与 Algorithm 1，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7) |
+| DEM | Diversity-Ensemble Method (DEM) | 首次出现写全称。DEM 是 RDIM 的多尺度版，对 K 个多样性尺度融合 logits；K=5、尺度 [340,380,420,460,500]、代码等权 1/5（正文未报 ω_k）。每步 5 次前向，引用必须带「5 尺度/5 次前向」 | [§3.4 式 (10)，PDF 第 8 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=8)；[§4.1，PDF 第 9 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=9) |
+| RF | Region Fitting (RF) | 首次出现写全称。RF 是更新规则改动不是输入变换：式 (11) 把步长 α 换成 ε，每步 Clip_ε；不加前向。与 TI-RDIM / DE-TIM 组合写 RF-TI-RDIM / RF-DE-TIM | [§3.5 式 (11)，PDF 第 8 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=8) |
+| RF-DE-TIM | Region Fitting + RDIM + DEM + TIM + MI-FGSM (RF-DE-TIM) | 论文最强组合：四模型等权集成源下六防御均值 93.02%。Algorithm 2 第 8 行写 Eq. (6)（Nesterov 式）但正文称 MI-FGSM，引用按 MI-FGSM 并注原文不一致；配置含 DEM 5 尺度 | [Algorithm 2，PDF 第 9 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=9)；[Table 7，PDF 第 14 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=14) |
+| DE-TIM | RDIM + DEM + TIM + MI-FGSM (DE-TIM) | 与 SI-TIM（SIM+DIM+TIM+MI-FGSM）对照时同时换了 RDIM↔DIM 与 DEM↔SIM，不是单因素消融，不能把差值全归给 DEM；单模型四源六防御 24 单元均值 70.67 vs SI-TIM 49.79 | [Table 1，PDF 第 10 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=10)；[Table 4，PDF 第 13 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=13) |
+| TI-RDIM | RDIM + TIM + MI-FGSM (TI-RDIM) | 单尺度 RDIM 组合，与 TI-DIM（DIM+TIM+MI-FGSM）构成单变量对照；四源六防御 24 单元均值 58.39 vs 49.70（+8.68） | [Table 2，PDF 第 12 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=12) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
