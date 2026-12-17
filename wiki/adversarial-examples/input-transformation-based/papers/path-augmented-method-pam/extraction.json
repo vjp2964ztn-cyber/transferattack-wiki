@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "pdf_sha256": "b2074c3f38dbb6bd4974992d6da2d25225dd96083c7a2aa34ec9b6e959701996",
+  "section_requests": [
+    "abstract=1:10",
+    "introduction=1:37",
+    "related-work=3:1",
+    "method=3:96",
+    "experiment=6:14",
+    "conclusion=8:35",
+    "acknowledge=8:68",
+    "reference=9:1",
+    "appendix=11:1"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        10
+      ],
+      "end": [
+        1,
+        36
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        37
+      ],
+      "end": [
+        2,
+        106
+      ]
+    },
+    "related-work": {
+      "start": [
+        3,
+        1
+      ],
+      "end": [
+        3,
+        95
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        96
+      ],
+      "end": [
+        6,
+        13
+      ]
+    },
+    "experiment": {
+      "start": [
+        6,
+        14
+      ],
+      "end": [
+        8,
+        34
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        8,
+        68
+      ],
+      "end": [
+        8,
+        74
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        35
+      ],
+      "end": [
+        8,
+        67
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        10,
+        101
+      ]
+    },
+    "appendix": {
+      "start": [
+        11,
+        1
+      ],
+      "end": [
+        11,
+        29
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-01.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-02.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-03.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-04.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

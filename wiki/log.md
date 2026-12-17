@@ -4,6 +4,17 @@
 
 ## 2026-12-17
 
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · DT](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SP](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · PAM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 增强路径数](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 开发集](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 语义比例](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 候选增强路径池](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 纯色图像](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 基线图像](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 增强路径](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Improving the Transferability of Adversarial Samples by Path-Augmented Method](adversarial-examples/input-transformation-based/papers/path-augmented-method-pam/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SIM-MM](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MM](adversarial-examples/input-transformation-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · USM](adversarial-examples/input-transformation-based/glossary.md)

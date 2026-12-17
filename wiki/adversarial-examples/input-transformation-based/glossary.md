@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-17T09:31:11+08:00
+  at: 2026-12-17T09:52:31+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -112,6 +112,13 @@ related:
 | 混合掩码 | mix mask, M_mix / 混合掩码 | 掺混图像（Admix 是线性相加图像；MM 是由异类图构造掩码后逐元素乘回源图，两者不是一回事） | [§4.3 式(8–9)，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5) |
 | 混合范围 | mix range size, r / 混合范围 | 掺混强度 η（η 是 Admix 从图比例；r 决定 MM 掩码元素落在 [1−r,1+r]，默认 0.5） | [§4.3 式(8)，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5)；[§5.2.2 图 7，PDF 第 8 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=8) |
 | 双向变换 | bidirectional transformation / 双向变换 | 单向增广（MM 因掩码在 [1−r,1+r] 而同时含正负方向，Admix 线性相加只往正向加） | [§4.3，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5) |
+| 增强路径 | augmentation path / 增强路径 | 插值路径 | [§3.2，PDF 第 4 页](papers/path-augmented-method-pam/paper.pdf#page=4)；从目标图到一条纯色基线的线性插值路径，SIM/Admix 只有到原点一条 |
+| 基线图像 | baseline image / 基线图像 | 基线模型（baseline 在这里指增强路径的终点纯色图 x₀，不是对比的基线方法或代理模型） | [§3.3.1，PDF 第 4–5 页](papers/path-augmented-method-pam/paper.pdf#page=4)；SIM 的基线是原点，PAM 从 27 个纯色图中选 |
+| 纯色图像 | pure color image / 纯色图像 | 空白图像（原文 pure color image 指各像素 RGB 相同的图，原点是其特例） | [§3.2，PDF 第 4 页](papers/path-augmented-method-pam/paper.pdf#page=4)；归一化空间里原点 0 回原色彩空间后是一张纯色图 |
+| 候选增强路径池 | candidate augmentation path pool / 候选增强路径池 | 路径集合（池由 27 条代表路径构成，RGB 每通道取 -1/0/1，3³=27） | [§3.3.1，PDF 第 4–5 页](papers/path-augmented-method-pam/paper.pdf#page=5) |
+| 语义比例 | semantic ratio / semantic scaling factor, r / 语义比例 | 语义相似度（语义比例是 SP 输出的路径长度比例 r∈[0,1]，不是两图的相似度量；与 STM 的 semantic consistency 不同） | [§3.3.2，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5)；SP 每条路径输出一个 r_j 乘在基线上以截短路径 |
+| 开发集 | development set / 开发集 | 测试集（开发集是另采的 1000 张，专用于训 SP 和给 27 条路径排名，与 1000 张测试集分开） | [§4.1，PDF 第 6 页](papers/path-augmented-method-pam/paper.pdf#page=6) |
+| 增强路径数 | number of augmentation paths, n / 增强路径数 | 尺度副本数 m（n 是选入梯度的路径条数，默认 8；m 是每条路径的缩放副本数，默认 4；算力 n×m=32） | [§3.3.3，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5)；[§4.1，PDF 第 6 页](papers/path-augmented-method-pam/paper.pdf#page=6) |
 
 ## 方法名与缩写
 
@@ -157,5 +164,8 @@ related:
 | USM | Uniform Scale Method (USM) | USM 是 US 作为独立方法时的全称（消融里 r=0 的退化版本）；US 是组件简称，USM 是方法名，二者同指尺度部分但语境不同 | [§4.2，PDF 第 4 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=4)；[§5.2.1，PDF 第 6 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=6) |
 | MM | Mix Mask (MM) | 首次出现写全称。MM 是 US-MM 的掩码混合部分，可单独嵌进其它攻击（如 SIM-MM）；写「MM 组件」不写成独立攻击。配置须带 r=0.5、m_mix=3 | [§1 贡献点，PDF 第 2 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=2)；[§4.3，PDF 第 5 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=5) |
 | SIM-MM | SIM + Mix Mask (SIM-MM) | 消融对照变体：用 SIM 的指数尺度 + MM 掩码隔离 US 的作用；不要写成 US-MM（后者是均匀尺度+掩码） | [§5.2.2 图 8，PDF 第 8 页](papers/boost-adversarial-transferability-uniform-scale-mix-mask/paper.pdf#page=8) |
+| PAM | Path-Augmented Method (PAM) | 首次出现写全称。PAM 是攻击方法名，配置必须带 n=8、m=4、27 条候选路径，算力 n×m=32；与 SIM/Admix 比较时须说明「同称同复杂度但 Admix 用 8 副本，折算未明」 | [§1，PDF 第 2 页](papers/path-augmented-method-pam/paper.pdf#page=2)；[§3.3，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5) |
+| SP | Semantics Predictor (SP) | 首次出现写全称。SP 是轻量 5 层网络（2 Conv+2 AvgPool+1 FC），输出每条路径的语义比例 r；不要写成「语义检测器」或「语义模型」。SIM+SP 指给 SIM 加上语义约束的消融变体 | [§3.3.2，PDF 第 5 页](papers/path-augmented-method-pam/paper.pdf#page=5)；[§4.3 Table 4，PDF 第 8 页](papers/path-augmented-method-pam/paper.pdf#page=8) |
+| DT | DT = DIM + TIM 的组合扩展 | DT 指给攻击叠加 DIM 与 TIM 两种输入变换（如 PAM-DT、Admix-DT），不是独立方法；注意与 DTS（TI+DI+SI）区分——DT 只含 DIM+TIM 两项，无 SI | [§4.1，PDF 第 6 页](papers/path-augmented-method-pam/paper.pdf#page=6)；[Table 2，PDF 第 7 页](papers/path-augmented-method-pam/paper.pdf#page=7) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
