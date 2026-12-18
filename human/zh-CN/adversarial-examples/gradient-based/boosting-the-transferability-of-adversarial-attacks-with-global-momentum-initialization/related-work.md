@@ -24,13 +24,27 @@ $$g_{t+1} = \mu \cdot g_t + \frac{\nabla_x J(x_{adv}^{t}, y)}{\|\nabla_x J(x_{ad
 
 其中 $\mu$ 是衰减因子，$g_0 = 0$。
 
-![图 2：步长对照与对抗样本](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-01.png)
+![图 2：步长对照与对抗样本](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/fig2-step-size.png)
 
-**图 2.** (a) 不同步长下迁移攻击的效果；`scale_2` 与 `scale_10` 分别表示把步长放大 2 倍与 10 倍后的攻击结果。(b) 不同攻击方法生成的对抗样本，全部针对 Inc-v3 生成。（译注：图 2 的位图落在 PDF 第 3 页，图注排在第 2 页；图中「Ours」曲线的实验设置原文未交代。）
+**图 2.** (a) 不同步长下迁移攻击的效果；`scale_2` 与 `scale_10` 分别表示把步长放大 2 倍与 10 倍后的攻击结果。(b) 不同攻击方法生成的对抗样本，全部针对 Inc-v3 生成。（译注：v3 图 2 在第 3 页，裁切图同时含 (a) 曲线与 (b) 鸟图；图中「Ours」曲线的实验设置原文未交代。）
 
-![图 3：攻击过程示意](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-02.png)
+![图 3：攻击过程示意](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/fig3-attack-visualization.png)
 
-**图 3.** 攻击过程可视化。CT（Lin 等，2020）表示三种变换方法的组合：DIM（Xie 等，2019）、TIM（Dong 等，2019）与 SIM（Lin 等，2020）。$x$ 是原始数据点，$x_{CT}$ 是原始 CT-FGSM 得到的对抗样本，$x_{pre}$ 与 $x_{GI-CT}$ 表示预攻击与正式攻击的整体过程。（译注：这是原理图，无坐标轴与数值。）
+**图 3.** 攻击过程可视化。CT（Lin 等，2020）表示三种变换方法的组合：DIM（Xie 等，2019）、TIM（Dong 等，2019）与 SIM（Lin 等，2020）。$x$ 是原始数据点，$x_{CT}$ 是原始 CT-FGSM 得到的对抗样本，$x_{pre}$ 与 $x_{GI-CT}$ 表示预攻击与正式攻击的整体过程。（译注：这是原理图，无坐标轴与数值。v3 另归档了该图的底图与各鸟图组件位图。）
+
+![图 2a 曲线组件](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-01.png)
+
+![图 2b 鸟图样本 1](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-02.png)
+
+![图 2b 鸟图样本 2](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-03.png)
+
+![图 2b 鸟图样本 3](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-04.png)
+
+![图 2b 鸟图样本 4](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-05.png)
+
+![图 2b 鸟图样本 5](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-06.png)
+
+![图 3 损失地形底图](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-03-image-07.png)
 
 **Nesterov 迭代快速梯度符号法（NI-FGSM）**（Lin 等，2020）。NI-FGSM 用 Nesterov 加速梯度（Nesterov，1983）的前瞻点 $x_{adv}^{t} + \alpha\mu g_t$ 替换式 (1) 中的 $x_{adv}^{t}$：
 

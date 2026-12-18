@@ -24,8 +24,8 @@ ESWA 2024 论文。用 P=5 步、步长放大 S=10 的预收敛动量作为正�
 * [Abstract](abstract.md) - PDF 第 1 页起。
 * [Introduction](introduction.md) - PDF 第 1 页起。Introduction 的 PDF 定位与阅读记录。
 * [Related Work](related-work.md) - PDF 第 2 页起。Related Work 的 PDF 定位与阅读记录。
-* [Method](method.md) - PDF 第 3 页起。Method 的 PDF 定位与阅读记录。
-* [Experiment](experiment.md) - PDF 第 5 页起。Experiment 的 PDF 定位与阅读记录。
-* [Acknowledge](acknowledge.md) - PDF 第 10 页起。Acknowledge 的 PDF 定位与阅读记录。
-* [Conclusion](conclusion.md) - PDF 第 9 页起。Conclusion 的 PDF 定位与阅读记录。
-* [Reference](reference.md) - PDF 第 10 页起。Reference 的 PDF 定位与阅读记录。
+* [Method](method.md) - PDF 第 4 页起。Method 的 PDF 定位与阅读记录。
+* [Experiment](experiment.md) - PDF 第 6 页起。Experiment 的 PDF 定位与阅读记录。
+* [Acknowledge](acknowledge.md) - PDF 第 11 页起。Acknowledge 的 PDF 定位与阅读记录。
+* [Conclusion](conclusion.md) - PDF 第 10 页起。Conclusion 的 PDF 定位与阅读记录。
+* [Reference](reference.md) - PDF 第 11 页起。Reference 的 PDF 定位与阅读记录。

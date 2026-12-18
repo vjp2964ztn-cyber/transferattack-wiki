@@ -1,6 +1,6 @@
 # 4 实验
 
-[中文目录](index.md) · [原始 PDF 第 5 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=5)
+[中文目录](index.md) · [原始 PDF 第 6 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=6)
 
 ## 4.1 实验设定
 
@@ -179,9 +179,9 @@
 
 **全局搜索因子 $S$。** 确定预收敛次数后，在 $P = 5$ 下考察全局搜索因子，结果见图 5(c)。可以看到攻击性能随放大因子增大显著提升并逐渐稳定，说明全局搜索帮助动量找到更好的全局最优解。最终选择 $S = 10$。
 
-![图 5：预收敛与搜索因子消融](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-09-image-01.png)
+![图 5：预收敛与搜索因子消融](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/fig5-ablation.png)
 
-**图 5.** 预收敛与全局搜索因子的消融实验。(a)(b) 不同预收敛迭代次数下对六个黑盒模型的攻击成功率；(c) 不同全局搜索因子下六个模型的平均攻击成功率。（译注：图注排在第 8 页，位图对象落在第 9 页；曲线数值不在 PDF 文本层，且无误差条。）
+**图 5.** 预收敛与全局搜索因子的消融实验。(a)(b) 不同预收敛迭代次数下对六个黑盒模型的攻击成功率；(c) 不同全局搜索因子下六个模型的平均攻击成功率。（译注：v3 图 5 在第 10 页，裁切图含 (a)(b)(c) 三面板；曲线数值不在 PDF 文本层，且无误差条。）
 
 为保证公平比较，我们还评估了一个基线：在前 $P$ 步使用大步长、随后 $T$ 步使用小步长。结果见表 8。可以看到，即使保证更多迭代轮数，若没有动量初始化，攻击成功率只能达到 68.1%，而本方法可达 81.3%。单纯增加迭代轮数并不能带来提升，进一步凸显了动量初始化的重要性。作者认为直接攻击方式失效有两个主要原因：其一，过大的步长会导致攻击过拟合（详见图 2(a)）；其二，梯度消除问题仍未解决，未收敛的攻击方向使攻击陷入局部最优解。
 

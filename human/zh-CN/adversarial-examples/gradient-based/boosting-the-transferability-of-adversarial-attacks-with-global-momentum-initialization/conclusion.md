@@ -1,6 +1,6 @@
 # 5 结论
 
-[中文目录](index.md) · [原始 PDF 第 9 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=9)
+[中文目录](index.md) · [原始 PDF 第 10 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=10)
 
 本文从梯度一致性视角分析了现有优化方法的局限。我们识别出可能阻碍前期攻击尝试有效性的**梯度消除问题**；同时观察到传统迭代攻击依赖小步长，把攻击限制在有限的数据分布内，更容易陷入局部最优。我们提出以**大步长预收敛**形式实现的全局动量初始化来解决这些问题：它为攻击初始阶段提供高质量的动量知识，抑制梯度消除并显著提升性能。本方法几乎可与所有基于梯度的优化方法结合。实验表明，在九种现有高级防御方法上平均成功率达到 **95.4%**，显著超过此前 89.0% 的最先进成功率。此外，本方法在视频攻击上也表现出令人瞩目的性能。我们希望该方法能成为未来验证现有防御方法有效性的新基线。
 

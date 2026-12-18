@@ -11,10 +11,10 @@ generated:
   at: '2026-12-08T14:00:38+00:00'
 paper_title: Boosting the transferability of adversarial attacks with global momentum initialization
 section: acknowledge
-resource: paper.pdf#page=10
+resource: paper.pdf#page=11
 sources:
 - id: pdf
-  resource: paper.pdf#page=10
+  resource: paper.pdf#page=11
   title: 原始 PDF
 related:
 - experiment.md
@@ -23,7 +23,7 @@ related:
 
 # Acknowledge
 
-[查看原始 PDF](paper.pdf#page=10)
+[查看原始 PDF](paper.pdf#page=11)
 
 <!-- pdf-extraction:start -->
 
@@ -31,11 +31,11 @@ related:
 
 ```text
 Acknowledgments
-This work was supported by National Natural Science Founda-
-tion of China (No. 62072112), Scientific and Technological inno-
-vation action plan of Shanghai Science and Technology Committee
-(No. 22511102202), Fudan Double First-class Construction Fund (No.
-XM03211178).
+This work was supported by National Natural Science
+Foundation of China (No.62072112), Scientific and Tech-
+nological innovation action plan of Shanghai Science and
+Technology Committee (No.22511102202), Fudan Double
+First-class Construction Fund (No. XM03211178).
 ```
 
 <!-- pdf-extraction:end -->

@@ -1,8 +1,8 @@
 # 参考文献
 
-[中文目录](index.md) · [原始 PDF 第 10 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=10)
+[中文目录](index.md) · [原始 PDF 第 11 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=11)
 
-译文按原文顺序保留作者与原始书目信息，不译论文标题、会议名与期刊名。原文共 51 条，全部排在第 10 页；原文采用作者姓氏字母序、无编号，译本加上序号仅为阅读方便。原文中的拼写错误（如 `AsiacCS`、`Varience`、`Ussr`）按原样保留。
+译文按原文顺序保留作者与原始书目信息，不译论文标题、会议名与期刊名。原文共 51 条，在 v3 中排在第 11–12 页；原文采用作者姓氏字母序、无编号，译本加上序号仅为阅读方便。原文中的拼写错误（如 `AsiacCS`、`Varience`、`Ussr`）按原样保留。
 
 1. Athalye, A., Carlini, N., & Wagner, D. A. (2018). Obfuscated gradients give a false sense of security: Circumventing defenses to adversarial examples. In J. G. Dy, & A. Krause (Eds.), vol. 80, ICML (pp. 274–283). PMLR.
 

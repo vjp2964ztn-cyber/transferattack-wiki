@@ -4,10 +4,9 @@
 
 深度神经网络在各类任务中表现出色（Bojarski 等，2016；He、Zhang、Ren 与 Sun，2016a；Li、Gao 等，2019；Wang、Wang 等，2018），但仍对对抗样本高度脆弱（Athalye、Carlini 与 Wagner，2018；Goodfellow、Shlens 与 Szegedy，2015；Li、Li、Wang、Zhang 与 Gong，2019；Szegedy 等，2014）——只需加入一些不可察觉的扰动，模型就会失去原有性能。此外，对抗样本具有跨模型迁移性（Huang 等，2023；Papernot 等，2017；Wu 等，2024）：为一个模型构造的对抗样本可以欺骗其他模型，从而使实用的黑盒攻击成为可能（Kurakin、Goodfellow 与 Bengio，2018），攻击流程见图 1。因此，深入理解如何生成迁移性高的对抗样本，对增强模型鲁棒性至关重要。
 
-![图 1 分格 1](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-01-image-02.png)
-![图 1 分格 2](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-01-image-03.png)
+![图 1：对抗样本生成与迁移流程](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/fig1-pipeline.png)
 
-**图 1.** 对抗样本的生成与迁移流程图。左侧模块展示利用替代模型进行 T 次迭代攻击来生成样本，右侧模块展示把生成的对抗样本迁移到黑盒模型的过程。（译注：图 1 由第 1 页的两张嵌入位图拼成，归档后拼版顺序已丢失，须回 PDF 第 1 页对照。）
+**图 1.** 对抗样本的生成与迁移流程图。左侧模块展示利用替代模型进行 T 次迭代攻击来生成样本，右侧模块展示把生成的对抗样本迁移到黑盒模型的过程。（译注：v3 第 2 页提供完整裁切图，替代旧版第 1 页的拼版位图。）
 
 在现有攻击方法中，白盒攻击策略通过直接获取目标模型的信息来保证出色的攻击性能，但很难达到较高的迁移攻击性能，尤其是面对带防御机制的模型。为解决这一挑战，已有若干方法被提出以提升迁移性、实现更实用的黑盒攻击，主要分为三类：**梯度优化**（Dong 等，2017；Lin 等，2020；Long 等，2024；Wang 与 He，2021）、**数据增广**（Dong 等，2019；Wang、He、Wang 与 He，2021；Xie 等，2019）与**模型增广**（Liu 等，2017）。此外，在多数场景下，把多种攻击方法结合起来能进一步提升攻击性能。
 

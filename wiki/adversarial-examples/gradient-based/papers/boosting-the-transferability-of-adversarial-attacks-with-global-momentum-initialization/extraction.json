@@ -1,114 +1,160 @@
 {
   "version": 1,
-  "pdf_sha256": "5e7daf2fba89d677430e3c495671eeff84f82b3444ab58aef5da6710ea950c7e",
+  "pdf_sha256": "567bd7ad27db6a63bbaaebc26cd87bec5bd22993c6019eddf2917c142a283c90",
   "section_requests": [
-    "abstract=1:18",
-    "introduction=1:32",
-    "related-work=2:70",
-    "method=3:72",
-    "experiment=5:71",
-    "conclusion=9:29",
-    "acknowledge=10:2",
-    "reference=10:8"
+    "abstract=1:16",
+    "introduction=1:30",
+    "related-work=2:69",
+    "method=4:102",
+    "experiment=6:49",
+    "conclusion=10:141",
+    "acknowledge=11:55",
+    "reference=11:61"
   ],
-  "figure_requests": [],
+  "figure_requests": [
+    "fig1-pipeline=introduction,2,108,50,487,176",
+    "fig2-step-size=related-work,3,120,56,500,227",
+    "fig3-attack-visualization=related-work,3,50,298,290,450",
+    "fig4-gradient-consistency=method,4,50,61,545,200",
+    "fig5-ablation=experiment,10,50,212,546,413"
+  ],
   "sections": {
     "abstract": {
       "start": [
         1,
-        18
+        16
       ],
       "end": [
         1,
-        31
+        29
       ]
     },
     "introduction": {
       "start": [
         1,
-        32
+        30
       ],
       "end": [
         2,
-        69
+        68
       ]
     },
     "related-work": {
       "start": [
         2,
-        70
+        69
       ],
       "end": [
-        3,
-        71
+        4,
+        101
       ]
     },
     "method": {
       "start": [
-        3,
-        72
+        4,
+        102
       ],
       "end": [
-        5,
-        70
+        6,
+        48
       ]
     },
     "experiment": {
       "start": [
-        5,
-        71
+        6,
+        49
       ],
       "end": [
-        9,
-        28
+        10,
+        140
       ]
     },
     "acknowledge": {
       "start": [
-        10,
-        2
+        11,
+        55
       ],
       "end": [
-        10,
-        7
+        11,
+        60
       ]
     },
     "conclusion": {
       "start": [
-        9,
-        29
+        10,
+        141
       ],
       "end": [
-        10,
-        1
+        11,
+        54
       ]
     },
     "reference": {
       "start": [
-        10,
-        8
+        11,
+        61
       ],
       "end": [
-        10,
-        129
+        12,
+        110
       ]
     }
   },
   "assets": {
-    "page-01-image-01.png": {
-      "page": 1,
-      "kind": "embedded",
-      "section": null
+    "fig1-pipeline.png": {
+      "page": 2,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        108.0,
+        50.0,
+        487.0,
+        176.0
+      ]
     },
-    "page-01-image-02.png": {
-      "page": 1,
-      "kind": "embedded",
-      "section": null
+    "fig2-step-size.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "related-work",
+      "box": [
+        120.0,
+        56.0,
+        500.0,
+        227.0
+      ]
     },
-    "page-01-image-03.png": {
-      "page": 1,
-      "kind": "embedded",
-      "section": null
+    "fig3-attack-visualization.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "related-work",
+      "box": [
+        50.0,
+        298.0,
+        290.0,
+        450.0
+      ]
+    },
+    "fig4-gradient-consistency.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        50.0,
+        61.0,
+        545.0,
+        200.0
+      ]
+    },
+    "fig5-ablation.png": {
+      "page": 10,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        50.0,
+        212.0,
+        546.0,
+        413.0
+      ]
     },
     "page-02-image-01.png": {
       "page": 2,
@@ -123,20 +169,80 @@
     "page-03-image-01.png": {
       "page": 3,
       "kind": "embedded",
-      "section": null
+      "section": "related-work"
     },
     "page-03-image-02.png": {
       "page": 3,
       "kind": "embedded",
-      "section": null
+      "section": "related-work"
+    },
+    "page-03-image-03.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-03-image-04.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-03-image-05.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-03-image-06.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-03-image-07.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "related-work"
     },
     "page-04-image-01.png": {
       "page": 4,
       "kind": "embedded",
-      "section": "method"
+      "section": null
     },
-    "page-09-image-01.png": {
-      "page": 9,
+    "page-04-image-02.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-03.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-04.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-05.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-06.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-10-image-01.png": {
+      "page": 10,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-10-image-02.png": {
+      "page": 10,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-10-image-03.png": {
+      "page": 10,
       "kind": "embedded",
       "section": null
     }

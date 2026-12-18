@@ -1,6 +1,6 @@
 # 3 方法
 
-[中文目录](index.md) · [原始 PDF 第 3 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=3)
+[中文目录](index.md) · [原始 PDF 第 4 页](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/paper.pdf#page=4)
 
 给定原始图像 $x_{clean}$ 与对应标签 $y$，攻击者需要找到扰动 $\delta$ 生成对抗样本 $x_{adv}$ 以欺骗模型。为保证攻击不可察觉，我们约束 $\|x_{clean} - x_{adv}\|_\infty \le \epsilon$。设 $f(x_{adv})$ 表示以 $x$ 为输入的模型输出，攻击目标是最大化损失 $J(f(x_{adv}), y)$（例如交叉熵损失或 Carlini & Wagner 的 margin loss），于是攻击目标可写成：
 
@@ -30,7 +30,7 @@ $$\Delta J_1 = P(x) \cdot \frac{\partial J}{\partial f} = \left(\alpha \cdot \ma
 
 式 (6) 表明：当第一轮梯度作用在输入 $x$ 上时，损失变化 $\Delta J_1 > 0$，与攻击过程中损失上升的事实一致。类似地，$\Delta J_n$ 表示把第 $n$ 次迭代的梯度施加到输入 $x$ 时的损失变化，有 $\Delta J_n \approx \mathrm{sign}(g_1) \cdot \mathrm{sign}(g_n)$。这里的输入 $x$ 可以是任意一次迭代得到的对抗样本，因此我们可以检验任意两轮梯度之间的一致性，以预测损失的变化。结合优化目标，更有效的攻击应当能从其他轮次的梯度中获得更大的损失增长。因此，为提升攻击性能，应保证较高的梯度一致性。（译注：式 (6) 从 $\alpha\cdot\mathrm{sign}(g_1)\cdot g_1$ 跳到 $\mathrm{sign}(g_1)\cdot\mathrm{sign}(g_1)$ 时丢掉了 $\alpha$ 并把 $g_1$ 换成了符号向量；下文图 4 用的却是余弦相似度，二者不是同一个量。此处按原文照译，不做替作者补全的推导。）
 
-![图 4：梯度一致性分析](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/page-04-image-01.png)
+![图 4：梯度一致性分析](../../../../../wiki/adversarial-examples/gradient-based/papers/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/assets/fig4-gradient-consistency.png)
 
 **图 4.** 迭代攻击之间梯度一致性（余弦相似度）的分析。(a) 动量累积前的梯度一致性；(b) 动量累积后不同迭代之间的梯度一致性；(c) 第 1 次、第 10 次迭代与其他迭代之间的梯度相似度分析。例如当收敛距离为 2 时，第 1 轮与第 3 轮之间的一致性比第 10 轮与第 8 轮之间低近 0.3；而采用我们的方法后，这一差值小于 0.1。差值减小意味着第 1 轮梯度与其他轮次梯度之间的一致性程度，与第 10 轮的情形非常接近，说明收敛更充分。（译注：这三格纵轴都是 Gradient Cosine Similarity，但 (a) 量程约 −0.05~0.15、(b) 约 0~1.0，不能跨图直接比较；文中「近 0.3」「小于 0.1」是作者据图读数，PDF 文本层无逐点数值。）
 
