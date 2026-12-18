@@ -2,6 +2,25 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-18
+
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · ODIM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Foolmix-TIDIM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · AFmix](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Foolmix13 / Foolmix31](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · Foolmix](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 像素块边长](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 同错](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 随机其他类标签](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 全局最短距离方向](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 前向方向更新](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 混合图](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 梯度混合](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 输入混合](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 随机像素块](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 双混合策略](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Foolmix: Strengthen the Transferability of Adversarial Examples by Dual-Blending and Direction Update Strategy](adversarial-examples/input-transformation-based/papers/foolmix-dual-blending-and-direction-update-strategy/index.md)
+
 ## 2026-12-17
 
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · NRP](adversarial-examples/advanced-objective/glossary.md)

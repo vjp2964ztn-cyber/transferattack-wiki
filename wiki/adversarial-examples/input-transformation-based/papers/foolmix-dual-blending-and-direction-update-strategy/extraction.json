@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "pdf_sha256": "db95eab659d4f533c5551a041483e6708fa02129078e32b294f977278836bc91",
+  "section_requests": [
+    "abstract=1:10",
+    "introduction=1:65",
+    "related-work=2:59",
+    "method=3:44",
+    "experiment=5:102",
+    "conclusion=13:36",
+    "acknowledge=14:11",
+    "reference=14:14"
+  ],
+  "figure_requests": [
+    "fig1-prediction-different-models=introduction,2,46.5,52,302,189.5",
+    "fig2-random-pixel-block=method,3,309.5,52,565,152.5",
+    "fig3-mechanism-part1=method,4,46.5,52,302,185",
+    "fig4-mapping-relationships=method,4,46.5,194,302,316.5",
+    "fig5-globally-far-from-boundary=method,4,309.5,52,565,245",
+    "fig6-ablation=experiment,8,46.5,184,565,355",
+    "fig7-random-pixel-blocks=experiment,10,76.5,369.5,272,619.5",
+    "fig8-patch-size-foolmix13=experiment,11,53,52,558.5,186.5",
+    "fig9-patch-size-foolmix31=experiment,11,53,194,558.5,328.5",
+    "fig10-topk-performance=experiment,11,309.5,498.5,565,709.5",
+    "fig11-visualization=experiment,13,309.5,52,565,222"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        10
+      ],
+      "end": [
+        1,
+        64
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        65
+      ],
+      "end": [
+        2,
+        58
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        59
+      ],
+      "end": [
+        3,
+        43
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        44
+      ],
+      "end": [
+        5,
+        101
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        102
+      ],
+      "end": [
+        13,
+        35
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        14,
+        11
+      ],
+      "end": [
+        14,
+        13
+      ]
+    },
+    "conclusion": {
+      "start": [
+        13,
+        36
+      ],
+      "end": [
+        14,
+        10
+      ]
+    },
+    "reference": {
+      "start": [
+        14,
+        14
+      ],
+      "end": [
+        15,
+        74
+      ]
+    }
+  },
+  "assets": {
+    "fig1-prediction-different-models.png": {
+      "page": 2,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        46.5,
+        52.0,
+        302.0,
+        189.5
+      ]
+    },
+    "fig2-random-pixel-block.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        309.5,
+        52.0,
+        565.0,
+        152.5
+      ]
+    },
+    "fig3-mechanism-part1.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        46.5,
+        52.0,
+        302.0,
+        185.0
+      ]
+    },
+    "fig4-mapping-relationships.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        46.5,
+        194.0,
+        302.0,
+        316.5
+      ]
+    },
+    "fig5-globally-far-from-boundary.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        309.5,
+        52.0,
+        565.0,
+        245.0
+      ]
+    },
+    "fig6-ablation.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        46.5,
+        184.0,
+        565.0,
+        355.0
+      ]
+    },
+    "fig7-random-pixel-blocks.png": {
+      "page": 10,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        76.5,
+        369.5,
+        272.0,
+        619.5
+      ]
+    },
+    "fig8-patch-size-foolmix13.png": {
+      "page": 11,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        53.0,
+        52.0,
+        558.5,
+        186.5
+      ]
+    },
+    "fig9-patch-size-foolmix31.png": {
+      "page": 11,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        53.0,
+        194.0,
+        558.5,
+        328.5
+      ]
+    },
+    "fig10-topk-performance.png": {
+      "page": 11,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        309.5,
+        498.5,
+        565.0,
+        709.5
+      ]
+    },
+    "fig11-visualization.png": {
+      "page": 13,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        309.5,
+        52.0,
+        565.0,
+        222.0
+      ]
+    },
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-10-image-01.png": {
+      "page": 10,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-13-image-01.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-15-image-01.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-15-image-02.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-15-image-03.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-15-image-04.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "reference"
+    },
+    "page-15-image-05.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "reference"
+    }
+  }
+}

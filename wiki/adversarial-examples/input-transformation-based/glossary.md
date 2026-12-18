@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-17T10:13:59+08:00
+  at: 2026-12-18T17:58:18+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -125,6 +125,16 @@ related:
 | 值拟合 | value fitting | 值训练 | [§3.5，PDF 第 8 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=8)；与区域拟合相对，按步长 α 逐像素累加扰动 |
 | 梯度条纹 | vertical and horizontal stripes | 伪影（作者把梯度可视化中的黑白条纹当作可被 TIM 利用的结构，不是伪影） | [§3.2 观察 1–2，PDF 第 7 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=7)；[Fig.3，PDF 第 3 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=3) |
 | 内部关系 | internal relationship | 相关性（指 DIM 与 TIM 的互补机制关系，不是统计相关） | [§1，PDF 第 4 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=4)；[§4.2，PDF 第 10 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=10) |
+| 双混合策略 | dual-blending strategy / 双混合策略 | 双重混合攻击（丢掉 dual 指输入与梯度两路，不是两种变换） | [§III-B，PDF 第 3–4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4)；Part I 同时混合输入与梯度两类操作 |
+| 随机像素块 | random pixel-block / 随机像素块 | 噪声块（p 是 [0,1] 均匀分布的 RGB 像素块，不是叠加噪声） | [§III-A–B 与 Table II，PDF 第 3–4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=3)；patch size 默认 1×1 |
+| 输入混合 | input blending / 输入混合 | 图像混合（Admix 用其他类别图像；Foolmix 用随机像素块，且仅指双混合的输入一路） | [§III-B 与 Table VII，PDF 第 4、9 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4)；与梯度混合相对 |
+| 梯度混合 | gradient blending / 梯度混合 | 标签混合（混的是真类梯度与随机他类标签的整合梯度，不是只换标签） | [§III-B 式 (4)(5)，PDF 第 4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4)；β=1.0 等比例混合 |
+| 混合图 | blended image, x′ / 混合图 | 掺混图像（admix 的 admixed image 指主从式掺入他类图产物；此处是原图+随机像素块，且 admix 术语表已有专条） | [§III-B 式 (3)，PDF 第 4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4)；x′=δ·x+δ̃·p=δ(x+ζp) |
+| 前向方向更新 | forward direction update / 前向方向更新 | 步长更新（改的是每轮起点方向，不是衰减 α） | [§III-C，PDF 第 4–5 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=5)；Part II，每轮按 top-k 算 d 后减去 γ·d·α·M/mean(abs(d)) |
+| 全局最短距离方向 | global shortest distance direction, d(x_adv) / 全局最短距离方向 | 最短距离（只记得最短，漏了它是沿方向 d 的更新向量） | [式 (6)–(8)，PDF 第 5 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=5)；借 DeepFool 最短距离但用于远离原类边界 |
+| 随机其他类标签 | random other-class label, l∈L / 随机其他类标签 | 随机标签（须说明 l≠y，是从剩余类中抽的他类标签） | [§III-B 式 (4)，PDF 第 4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4)；每块 z 个，n×z=3 |
+| 同错 | same mistake / 同错 | 共同错误（same mistake 是预测为同一错误类别的计数，不是泛指错误） | [§IV-F 与 Table IX，PDF 第 10–11 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=10)；计数值除以成功攻击全部目标的样本数 |
+| 像素块边长 | pixel-block size (原文 patch size) / 像素块边长 | 补丁大小（库内 LPM 的 patch size 是与掩码单元绑定的 32×32；本篇是随机像素块边长 1–16，最终取 1×1） | [§IV-E 图 7–9，PDF 第 8–10 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=10) |
 
 ## 方法名与缩写
 
@@ -179,5 +189,10 @@ related:
 | RF-DE-TIM | Region Fitting + RDIM + DEM + TIM + MI-FGSM (RF-DE-TIM) | 论文最强组合：四模型等权集成源下六防御均值 93.02%。Algorithm 2 第 8 行写 Eq. (6)（Nesterov 式）但正文称 MI-FGSM，引用按 MI-FGSM 并注原文不一致；配置含 DEM 5 尺度 | [Algorithm 2，PDF 第 9 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=9)；[Table 7，PDF 第 14 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=14) |
 | DE-TIM | RDIM + DEM + TIM + MI-FGSM (DE-TIM) | 与 SI-TIM（SIM+DIM+TIM+MI-FGSM）对照时同时换了 RDIM↔DIM 与 DEM↔SIM，不是单因素消融，不能把差值全归给 DEM；单模型四源六防御 24 单元均值 70.67 vs SI-TIM 49.79 | [Table 1，PDF 第 10 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=10)；[Table 4，PDF 第 13 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=13) |
 | TI-RDIM | RDIM + TIM + MI-FGSM (TI-RDIM) | 单尺度 RDIM 组合，与 TI-DIM（DIM+TIM+MI-FGSM）构成单变量对照；四源六防御 24 单元均值 58.39 vs 49.70（+8.68） | [Table 2，PDF 第 12 页](papers/improving-transferability-of-adversarial-examples-with-rdim-dem-rf/paper.pdf#page=12) |
+| Foolmix | Foolmix (Dual-Blending and Direction Update Strategy) | 首次出现写方法全称并给来源（Li 等，IEEE TIFS 2024）。两部件：Part I 输入混合+梯度混合，Part II 前向方向更新。配置必须带 m=5、δ_i=1/2^i、ζ=0.2、β=1.0、γ=0.1、k=5、n×z=3、patch_size=1×1；每步梯度 n·m·(1+z)：Foolmix13=20、Foolmix31=30，Admix=15、SIM/SNIM=5、DIM/TIM=1 | [§III 与 Algorithm 1，PDF 第 3–5 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=3)；[§4.1，PDF 第 6 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=6) |
+| Foolmix13 / Foolmix31 | Foolmix with n random pixel-blocks each mapped to z random labels (Foolmix_nz) | 下标 13/31 是 n×z 的映射记号，不是版本号：Foolmix13 = 1 个随机像素块对应 3 个随机标签，Foolmix31 = 3 个块各对应 1 个标签；n×z 恒为 3 是对齐 Admix 的总标签数，不代表同梯度数——Foolmix13 每步 20 次、Foolmix31 每步 30 次梯度 | [§IV-B 与 §4.1，PDF 第 6 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=6)；[Fig.4，PDF 第 4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4) |
+| AFmix | Admix input blending + Foolmix gradient blending and Part II (AFmix) | 诊断用混合体：Admix 的输入混合（其他类别图像）替换掉 Foolmix 随机像素块，其余梯度混合与方向更新沿用 Foolmix。只在 Table VIII 做机制对照，不是独立攻击方法，不要与 Foolmix 混写 | [§IV-E 与 Table VIII，PDF 第 9–10 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=9) |
+| Foolmix-TIDIM | Foolmix integrated with TIM and DIM (Foolmix-TIDIM_nz) | Foolmix 叠加 TIM+DIM 的版本；配置仍带 n、z（13 或 31）。Table V 另有四代理等权集成源；单代理指 Inc-v3。与 Admix-TIDIM、ODITIM 同表对照时预算仍不对等（Foolmix n·m·(1+z) + TIM/DIM） | [§IV-C–D 与 Table IV/V，PDF 第 7–8 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=7) |
+| ODIM | Object-based Diverse Input Method (ODIM) | Byun 等，CVPR 2022：把对抗图绘制到 3D 物体、随机视角渲染。本文作为最强变换基线之一（p=0.5 与 DIM 相同）；不要写成 ODITIM——ODITIM 是其叠加 TIM 的版本 | [§II-B，PDF 第 3 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=3)；[§4.1，PDF 第 6 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=6) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
