@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-12T21:41:29+08:00
+  at: 2026-12-18T18:38:02+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -81,6 +81,21 @@ related:
 | 隐式集成 | implicit ensemble effect | 模型集成（本文只有一个代理模型，是把它在每步实例化成不同卷积核） | [FPA §3.2(c)，PDF 第 6 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=6) |
 | 虚拟层 | virtual layer | 插件层（zero FLOP and zero parameters 是它的定义特征，写“插件”会丢掉这两个前提） | [FPA §3.1，PDF 第 3 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
 | 零 FLOP | zero FLOP | 零开销（层本身不耗 FLOP，但每次迭代仍要做完整前向与反传，Table 3 的 4.2/4.3 分钟即此） | [FPA §3.1 与表 3，PDF 第 3、8 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=8) |
+| 积分路径 | integration path | attack path | [MuMoDIG §Integrated Gradients in Transferable Attacks, PDF 第 2 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=2) |
+| 单调积分路径 | monotonic integration path | monotonic path | [MuMoDIG §Definition 1, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
+| 下界量化 | lower bound quantization (LBQ) | random quantization | [MuMoDIG §Attack with Multiple Monotonic Integration Paths, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
+| 基线（IG 起点） | baseline | initial image | [MuMoDIG §Integrated Gradients in Transferable Attacks, PDF 第 2 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=2) |
+| 插值点 | interpolated point | intermediate image | [MuMoDIG §Integrated Gradients in Transferable Attacks, PDF 第 2 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=2) |
+| 梯度余弦相似度 | cosine similarity of gradients | gradient correlation | [MuMoDIG §Attack with Diversified Integration Paths, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| 辅助输入 | auxiliary input | extra input | [MuMoDIG §Parameters, PDF 第 5 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=5) |
+| 位置因子 | position factor | interpolation weight | [MuMoDIG §Integrated Gradients in Transferable Attacks, PDF 第 2 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=2) |
+| 区域数 | region number | number of regions | [MuMoDIG §Attack with Multiple Monotonic Integration Paths, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
+| 复合输入变换 | composite input transformation | data augmentation | [MuMoDIG §Attack with Diversified Integration Paths, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| 缩放与填充 | resizing and padding (RP) | resize-padding | [MuMoDIG §Attack with Diversified Integration Paths, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| 仿射变换 | affine transformation (AF) | affine augmentation | [MuMoDIG §Attack with Diversified Integration Paths, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| 对代理模型过拟合 | overfitting to the surrogate model | overfitting the surrogate | [MuMoDIG §Attack with Diversified Integration Paths, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| 符号冲突 | sign conflict | direction conflict | [MuMoDIG §Attack with Multiple Monotonic Integration Paths, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
+| 模型归因 | model attribution | visual explanation | [MuMoDIG §Introduction, PDF 第 1 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=1) |
 
 ## 方法名与缩写
 
@@ -102,5 +117,18 @@ related:
 | FPA-R | FPA with Random Permutation | γ=0.3、p=0.2、插在第 5 个卷积块后；引用任何 FPA-R 结果都要带这三个设定，否则数值无意义。 | [FPA §3.1，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
 | FPA-N | FPA with Neighborhood Permutation | γ=0.6、p=0.5、插在第 2 个卷积块后；与 FPA-R 的超参和位置都不同，两者不可互换。 | [FPA §3.1，PDF 第 5 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=5) |
 | FP | Feature Permutation | 既指置换操作 P(·)，也指承载它的虚拟层；写“FP 操作”指前者，写“FP 层”指后者，不要混用。 | [FPA §3.1 式（4）（5），PDF 第 3–4 页](papers/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/paper.pdf#page=3) |
+| IG | Integrated Gradients | 指归因方法及其在攻击中的积分梯度估计；不要写成 integrated gradient attack 来指具体方法 | [MuMoDIG, PDF 第 1 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=1) |
+| MIG | Momentum Integrated Gradients | 本文的主要 IG 基线；与 MI-FGSM 区分 | [MuMoDIG, PDF 第 1 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=1) |
+| MuIG | Multiple Integrated Gradients | 只做多基线，未加单调约束 | [MuMoDIG, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
+| MuMoIG | Multiple Monotonic Integrated Gradients | 多基线加单调路径，未做变换多样性 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| MuMoDIGall | Multiple Monotonic Diversified Integrated Gradients all | 保留全部多样路径（含非单调），是消融对照，不是最终方法 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| MuMoDIG | Multiple Monotonic Diversified Integrated Gradients | 最终方法；丢弃非单调路径并叠加动量 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| LBQ | Lower Bound Quantization | 生成逐元素不超过输入的基线；不要与 Randomized Quantization 混称 | [MuMoDIG, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
+| RP | Resizing and Padding | 输入变换族之一，与 AF 等概率随机选择 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| AF | Affine Transformation | 输入变换族之一，与 RP 等概率随机选择 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| NI | number of interpolation points | 插值点数；与 NI-FGSM 是不同的缩写 | [MuMoDIG, PDF 第 2 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=2) |
+| NB | number of sampled baselines | 采样基线数；与 BIM 无关 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
+| NT | number of sampled transformations | 采样变换数；N=NT·NB·NI 为每步辅助输入总数 | [MuMoDIG, PDF 第 6 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=6) |
+| NR | number of regions in LBQ | LBQ 的分段数；NR=1 即黑色基线 | [MuMoDIG, PDF 第 7 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=7) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

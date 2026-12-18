@@ -13,6 +13,7 @@
 | Gradient-based | [用全局动量初始化提升对抗攻击的迁移性（GI / GI-MI-CT-FGSM）](adversarial-examples/gradient-based/boosting-the-transferability-of-adversarial-attacks-with-global-momentum-initialization/index.md) |
 | Gradient-based | [用局部扰动增强提升对抗迁移性（LPAA / LPA / PI）](adversarial-examples/gradient-based/improving-adversarial-transferability-with-local-perturbation-augmentation/index.md) |
 | Gradient-based | [用特征置换攻击实现异质架构间的对抗迁移性（FPA / FPA-R / FPA-N）](adversarial-examples/gradient-based/enabling-heterogeneous-adversarial-transferability-via-feature-permutation-attacks/index.md) |
+| Gradient-based | [通过细化积分路径改进基于积分梯度的可迁移对抗样本（MuMoDIG）](adversarial-examples/gradient-based/refining-integration-path-for-integrated-gradient-attacks/index.md) |
 | Input transformation-based | [利用空间不变性提升对抗迁移性（SID）](adversarial-examples/input-transformation-based/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | Input transformation-based | [增强局部不变性以提升对抗迁移性（LI-Boost）](adversarial-examples/input-transformation-based/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | Input transformation-based | [基于 ViT 的高迁移性黑盒对抗样本生成（OptiEncode）](adversarial-examples/input-transformation-based/optiencode-vit-blackbox-transfer/index.md) |

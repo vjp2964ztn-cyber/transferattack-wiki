@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "pdf_sha256": "12d2cc14635c4a3952a4e7253f2195694e7c6b2fe0a16c73fb0b184401fab5e0",
+  "section_requests": [
+    "abstract=1:8",
+    "introduction=1:27",
+    "related-work=2:30",
+    "method=2:79",
+    "experiment=5:50",
+    "conclusion=7:80",
+    "acknowledge=7:96",
+    "reference=8:1",
+    "appendix=10:1"
+  ],
+  "figure_requests": [
+    "fig1-attribution=introduction,1,315,212,560,452",
+    "fig2-integration-paths=method,3,62,50,550,238",
+    "fig3-high-curvature=method,3,48,225,296,428",
+    "fig4-lbq-baselines=method,4,48,50,300,245",
+    "fig5-gradient-cosine=method,4,313,50,540,285",
+    "fig6-auxiliary-number=experiment,6,48,50,292,280",
+    "fig7-baidu-api=experiment,6,313,50,562,265",
+    "fig8-parameter-ablation=experiment,7,314,50,562,230"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        8
+      ],
+      "end": [
+        1,
+        26
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        27
+      ],
+      "end": [
+        2,
+        29
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        30
+      ],
+      "end": [
+        2,
+        78
+      ]
+    },
+    "method": {
+      "start": [
+        2,
+        79
+      ],
+      "end": [
+        5,
+        49
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        50
+      ],
+      "end": [
+        7,
+        79
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        7,
+        96
+      ],
+      "end": [
+        7,
+        102
+      ]
+    },
+    "conclusion": {
+      "start": [
+        7,
+        80
+      ],
+      "end": [
+        7,
+        95
+      ]
+    },
+    "reference": {
+      "start": [
+        8,
+        1
+      ],
+      "end": [
+        9,
+        79
+      ]
+    },
+    "appendix": {
+      "start": [
+        10,
+        1
+      ],
+      "end": [
+        10,
+        60
+      ]
+    }
+  },
+  "assets": {
+    "fig1-attribution.png": {
+      "page": 1,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        315.0,
+        212.0,
+        560.0,
+        452.0
+      ]
+    },
+    "fig2-integration-paths.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        62.0,
+        50.0,
+        550.0,
+        238.0
+      ]
+    },
+    "fig3-high-curvature.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        48.0,
+        225.0,
+        296.0,
+        428.0
+      ]
+    },
+    "fig4-lbq-baselines.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        48.0,
+        50.0,
+        300.0,
+        245.0
+      ]
+    },
+    "fig5-gradient-cosine.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        313.0,
+        50.0,
+        540.0,
+        285.0
+      ]
+    },
+    "fig6-auxiliary-number.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        48.0,
+        50.0,
+        292.0,
+        280.0
+      ]
+    },
+    "fig7-baidu-api.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        313.0,
+        50.0,
+        562.0,
+        265.0
+      ]
+    },
+    "fig8-parameter-ablation.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        314.0,
+        50.0,
+        562.0,
+        230.0
+      ]
+    },
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-05.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-06.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-02.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-03.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-04.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-05.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-02.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-03.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-04.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  }
+}
