@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-17T15:48:26+08:00
+  at: 2026-12-19T21:21:18+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -111,6 +111,14 @@ related:
 | 激活掩码 | activation mask | 注意力掩码（指 ReLU 非零激活对应的二值对角矩阵 D_i，不是注意力权重） | [§4.1 式(4)，PDF 第 5 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=5) |
 | 输入梯度 | input gradient | 特征梯度（指 ∇_x L，不是 ∇_{F_i} 或 ∇_z） | [§4.1 式(4)，PDF 第 5 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=5) |
 | 鲁棒模型 | robust model | 防御模型（原文 robust models 指对抗训练/鲁棒训练后的模型；random smoothing、NRP 另称 defense/defense methods） | [§5.2 与 Table 3，PDF 第 8 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=8) |
+| 注意力提取 | attention extraction | attention visualization | [ATA §Method §4.1，PDF 第 4 页](papers/boosting-transferability-via-attention/paper.pdf#page=4) |
+| 注意力权重 | attention weight | 特征重要性（本文特指空间池化类别梯度 alpha） | [ATA §Method §4.1 式(4)，PDF 第 4 页](papers/boosting-transferability-via-attention/paper.pdf#page=4) |
+| 注意力图 | attention map | 导引图（MFAA 的导引图保留梯度正负，本文 H 取 ReLU 只留正贡献） | [ATA §Method §4.2 式(5)，PDF 第 4 页](papers/boosting-transferability-via-attention/paper.pdf#page=4) |
+| 关键特征破坏 | critical feature destruction | 特征扰动（特指破坏注意力加权特征组合） | [ATA §Method §4.3，PDF 第 5 页](papers/boosting-transferability-via-attention/paper.pdf#page=5) |
+| 空间池化梯度 | spatially pooled gradients | 全局平均池化（Grad-CAM 用 GAP，本文含归一化常数 Z） | [ATA §Method §4.1 式(4)，PDF 第 4 页](papers/boosting-transferability-via-attention/paper.pdf#page=4) |
+| 支持特征 | supportive features | 正样本特征（本文指对目标类别有正影响的特征） | [ATA §Method §4.2，PDF 第 4 页](papers/boosting-transferability-via-attention/paper.pdf#page=4) |
+| 注意力加权特征组合 | attention-weighted feature combination | 加权特征图（须写明是 H 加权后的组合） | [ATA §Method §4.3 式(6)，PDF 第 5 页](papers/boosting-transferability-via-attention/paper.pdf#page=5) |
+| 兼容性 | complementing effect | 集成（本文指把 ATA 叠加到 TAP/TI 上） | [ATA §Experiment §5.4，PDF 第 8 页](papers/boosting-transferability-via-attention/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -158,5 +166,8 @@ related:
 | LinBP | LinBP | 对照方法，出自 Guo et al. [15]（backpropagating linearly in later layers）；原文未给缩写展开，照写 LinBP | [§4.2，PDF 第 6 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=6)；[References，PDF 第 7 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=7) |
 | TAIG-R | TAIG-R | 对照方法，出自 Huang and Kong [21]（integrated gradients）；原文只写 TAIG-R，未给简称展开，照写 | [§5.2 与 Table 1，PDF 第 7 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=7) |
 | NRP | NRP | 防御/净化方法，出自 Naseer et al. [33]；原文未给缩写展开，照写 NRP | [§5.2，PDF 第 8 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=8) |
+| ATA | Attention-guided Transfer Attack | 注意力引导迁移攻击；首次出现写全称，后文只写 ATA；与 MFAA 的注意力构造不同，不互称 | [ATA，PDF 第 5 页](papers/boosting-transferability-via-attention/paper.pdf#page=5) |
+| TAP | Transferable Adversarial Perturbation | 两个正则项的迁移攻击基线；ATA 只用一个正则项、作者声称更优 | [ATA，PDF 第 6 页](papers/boosting-transferability-via-attention/paper.pdf#page=6) |
+| TI | Translation-Invariant attack | 平移不变攻击；TI+ATA 是把梯度卷积，与 TAP+ATA 的加正则项不是一回事 | [ATA，PDF 第 8 页](papers/boosting-transferability-via-attention/paper.pdf#page=8) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

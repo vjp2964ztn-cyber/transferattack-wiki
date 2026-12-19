@@ -7,6 +7,7 @@
 ## 目录
 
 * [Improving the transferability of adversarial examples through black-box feature attacks](black-box-feature-attacks/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Boosting the Transferability of Adversarial Samples via Attention](boosting-transferability-via-attention/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Breaking Rigidity in Adversarial Patch Attacks](breaking-rigidity-in-adversarial-patch-attacks/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [DANAA: Towards transferable attacks with double adversarial neuron attribution](danaa-double-adversarial-neuron-attribution/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Disrupting Semantic and Abstract Features for Better Adversarial Transferability](disrupting-semantic-and-abstract-features/index.md) - 摘要提出 SAFER：用 BlockMix 破坏语义特征、用频谱 Self-Mix 破坏抽象特征，据 30 个变换副本估 FIA 式权重矩阵；声称在 CNN、ViT、八种防御与集成设定上全面超过 FIA/RPA/NAA。

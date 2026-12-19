@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "pdf_sha256": "fb8dff58f38b94dde6bcf8597a1f239ce3a30b23a640868905a833bf526f46ee",
+  "section_requests": [
+    "abstract=1:5",
+    "introduction=1:26",
+    "related-work=2:89",
+    "method=3:83",
+    "experiment=5:64",
+    "conclusion=8:61",
+    "acknowledge=8:75",
+    "reference=9:1"
+  ],
+  "figure_requests": [
+    "fig1-attention-heatmaps=introduction,2,48,50,300,155",
+    "fig2-ata-procedure=introduction,2,345,50,565,266",
+    "fig3-adversarial-image=experiment,7,305,55,565,190",
+    "fig4-lambda-effect=experiment,8,50,205,305,365"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        5
+      ],
+      "end": [
+        1,
+        25
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        26
+      ],
+      "end": [
+        2,
+        88
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        89
+      ],
+      "end": [
+        3,
+        82
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        83
+      ],
+      "end": [
+        5,
+        63
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        64
+      ],
+      "end": [
+        8,
+        60
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        8,
+        75
+      ],
+      "end": [
+        8,
+        82
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        61
+      ],
+      "end": [
+        8,
+        74
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        10,
+        54
+      ]
+    }
+  },
+  "assets": {
+    "fig1-attention-heatmaps.png": {
+      "page": 2,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        48.0,
+        50.0,
+        300.0,
+        155.0
+      ]
+    },
+    "fig2-ata-procedure.png": {
+      "page": 2,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        345.0,
+        50.0,
+        565.0,
+        266.0
+      ]
+    },
+    "fig3-adversarial-image.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        305.0,
+        55.0,
+        565.0,
+        190.0
+      ]
+    },
+    "fig4-lambda-effect.png": {
+      "page": 8,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        50.0,
+        205.0,
+        305.0,
+        365.0
+      ]
+    },
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-02-image-02.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-02-image-03.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-02-image-04.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-02-image-05.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-07-image-01.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-07-image-02.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  }
+}

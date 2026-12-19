@@ -2,6 +2,21 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-19
+
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · TI](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · TAP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · ATA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 兼容性](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 注意力加权特征组合](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 支持特征](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 空间池化梯度](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 关键特征破坏](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 注意力图](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 注意力权重](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 注意力提取](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Boosting the Transferability of Adversarial Samples via Attention](adversarial-examples/advanced-objective/papers/boosting-transferability-via-attention/index.md)
+
 ## 2026-12-18
 
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · NR](adversarial-examples/gradient-based/glossary.md)
