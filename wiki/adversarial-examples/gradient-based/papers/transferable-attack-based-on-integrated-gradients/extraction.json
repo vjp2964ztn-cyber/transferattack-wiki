@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "pdf_sha256": "543e0dcfeabde6bb5982162fa7ada3cae18026e449a8286eabcde4a2907f3188",
+  "section_requests": [
+    "abstract=1:9",
+    "introduction=1:23",
+    "related-work=2:15",
+    "method=3:2",
+    "experiment=6:15",
+    "conclusion=9:62",
+    "acknowledge=10:2",
+    "reference=10:10",
+    "appendix=14:2"
+  ],
+  "figure_requests": [
+    "fig1-ig-attention=method,3,132,614,480,700",
+    "fig2-sign-approximation=method,5,388,388,502,490",
+    "fig3-ig-before-after=method,6,139,167,471,288"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        9
+      ],
+      "end": [
+        1,
+        22
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        23
+      ],
+      "end": [
+        2,
+        14
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        15
+      ],
+      "end": [
+        3,
+        1
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        2
+      ],
+      "end": [
+        6,
+        14
+      ]
+    },
+    "experiment": {
+      "start": [
+        6,
+        15
+      ],
+      "end": [
+        9,
+        61
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        10,
+        2
+      ],
+      "end": [
+        10,
+        9
+      ]
+    },
+    "conclusion": {
+      "start": [
+        9,
+        62
+      ],
+      "end": [
+        10,
+        1
+      ]
+    },
+    "reference": {
+      "start": [
+        10,
+        10
+      ],
+      "end": [
+        14,
+        1
+      ]
+    },
+    "appendix": {
+      "start": [
+        14,
+        2
+      ],
+      "end": [
+        26,
+        7
+      ]
+    }
+  },
+  "assets": {
+    "fig1-ig-attention.png": {
+      "page": 3,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        132.0,
+        614.0,
+        480.0,
+        700.0
+      ]
+    },
+    "fig2-sign-approximation.png": {
+      "page": 5,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        388.0,
+        388.0,
+        502.0,
+        490.0
+      ]
+    },
+    "fig3-ig-before-after.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        139.0,
+        167.0,
+        471.0,
+        288.0
+      ]
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-02.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-03.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-03-image-04.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-05-image-01.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-17-image-01.png": {
+      "page": 17,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-01.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-02.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-03.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-04.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-05.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-06.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-07.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-08.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-09.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-10.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-11.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-23-image-12.png": {
+      "page": 23,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-01.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-02.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-03.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-04.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-05.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-06.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-07.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-24-image-08.png": {
+      "page": 24,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-25-image-01.png": {
+      "page": 25,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-25-image-02.png": {
+      "page": 25,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-25-image-03.png": {
+      "page": 25,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-25-image-04.png": {
+      "page": 25,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-25-image-05.png": {
+      "page": 25,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-25-image-06.png": {
+      "page": 25,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-26-image-01.png": {
+      "page": 26,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-26-image-02.png": {
+      "page": 26,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-26-image-03.png": {
+      "page": 26,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-26-image-04.png": {
+      "page": 26,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-26-image-05.png": {
+      "page": 26,
+      "kind": "embedded",
+      "section": "appendix"
+    },
+    "page-26-image-06.png": {
+      "page": 26,
+      "kind": "embedded",
+      "section": "appendix"
+    }
+  }
+}

@@ -14,3 +14,4 @@
 * [Improving Adversarial Transferability with Local Perturbation Augmentation](improving-adversarial-transferability-with-local-perturbation-augmentation/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Nesterov Accelerated Gradient and Scale Invariance for Adversarial Attacks](nesterov-accelerated-gradient-and-scale-invariance-for-adversarial-attacks/index.md) - ICLR 2020。NI-FGSM 用 Nesterov 前瞻取代普通动量，零额外反传（BP=10）；SIM 用 5 个缩小尺度副本把 BP 抬到 50。两者叠加后 Inc-v3 单代理打 Inc-v3\_ens3 从 24.0 到 51.8，7 模型集成下六防御平均 90.3%（其中 RS 只有 71.4）。
 * [Improving Integrated Gradient-based Transferable Adversarial Examples by Refining the Integration Path](refining-integration-path-for-integrated-gradient-attacks/index.md) - Abstract 的 PDF 定位与阅读记录。
+* [Transferable Adversarial Attack based on Integrated Gradients](transferable-attack-based-on-integrated-gradients/index.md) - Abstract 的 PDF 定位与阅读记录。

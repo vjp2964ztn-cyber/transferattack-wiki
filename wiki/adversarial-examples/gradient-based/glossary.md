@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-18T18:38:02+08:00
+  at: 2026-12-20T17:43:00+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -96,6 +96,13 @@ related:
 | 对代理模型过拟合 | overfitting to the surrogate model | overfitting the surrogate | [MuMoDIG §Attack with Diversified Integration Paths, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
 | 符号冲突 | sign conflict | direction conflict | [MuMoDIG §Attack with Multiple Monotonic Integration Paths, PDF 第 3 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=3) |
 | 模型归因 | model attribution | visual explanation | [MuMoDIG §Introduction, PDF 第 1 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=1) |
+| 完整性公理 | completeness axiom | completeness property | [TAIG §3.1 式(2)，PDF 第 3 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=3) |
+| 随机分段线性路径 | random piecewise linear path | random path | [TAIG §3.2 式(4)(6)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
+| 向后差分 | backward difference | forward difference | [TAIG §3.3 式(12)(13)，PDF 第 5 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=5) |
+| 同号率 | sign agreement rate | approximation accuracy | [TAIG §3.3 Fig.2，PDF 第 5 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=5) |
+| 强度增广 | intensity augmentation | brightness augmentation | [TAIG §3.3，PDF 第 6 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=6) |
+| 转折点 | turning point | interpolation point | [TAIG §3.2 式(6)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
+| 关键特征 | key features | important features | [TAIG §3.3，PDF 第 5 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=5) |
 
 ## 方法名与缩写
 
@@ -130,5 +137,9 @@ related:
 | NB | number of sampled baselines | 采样基线数；与 BIM 无关 | [MuMoDIG, PDF 第 4 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=4) |
 | NT | number of sampled transformations | 采样变换数；N=NT·NB·NI 为每步辅助输入总数 | [MuMoDIG, PDF 第 6 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=6) |
 | NR | number of regions in LBQ | LBQ 的分段数；NR=1 即黑色基线 | [MuMoDIG, PDF 第 7 页](papers/refining-integration-path-for-integrated-gradient-attacks/paper.pdf#page=7) |
+| TAIG | Transferable Attack based on Integrated Gradients | 指方法族；TAIG-S/TAIG-R 是其两版 | [TAIG Abstract，PDF 第 1 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=1) |
+| TAIG-S | Transferable Attack based on Integrated Gradients on Straight-line Path | 直线路径版，更新用 sign(IG) | [TAIG §3.2 式(3)，PDF 第 3 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=3) |
+| TAIG-R | Transferable Attack based on Integrated Gradients on Random Piecewise Linear Path | 随机分段线性路径版，更新用 sign(RIG)；不要写成 TAIG random | [TAIG §3.2 式(7)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
+| RIG | random path integrated gradients | 随机路径积分梯度；与 MuMoDIG 的 IG 系列区分 | [TAIG §3.2 式(4)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

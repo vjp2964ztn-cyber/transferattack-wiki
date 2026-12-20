@@ -2,6 +2,21 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-20
+
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · RIG](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TAIG-R](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TAIG-S](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TAIG](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 关键特征](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 转折点](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 强度增广](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 同号率](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 向后差分](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 随机分段线性路径](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 完整性公理](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Transferable Adversarial Attack based on Integrated Gradients](adversarial-examples/gradient-based/papers/transferable-attack-based-on-integrated-gradients/index.md)
+
 ## 2026-12-19
 
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · TI](adversarial-examples/advanced-objective/glossary.md)
