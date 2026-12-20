@@ -4,6 +4,18 @@
 
 ## 2026-12-20
 
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TI](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · DI](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · MI](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · SGM](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 构建块](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 低层信息](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 残差梯度衰减](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 跳连梯度](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 梯度分解](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 残差模块](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 跳连](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Skip Connections Matter: On the Transferability of Adversarial Examples Generated with ResNets](adversarial-examples/gradient-based/papers/skip-gradient-method/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · RIG](adversarial-examples/gradient-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TAIG-R](adversarial-examples/gradient-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TAIG-S](adversarial-examples/gradient-based/glossary.md)

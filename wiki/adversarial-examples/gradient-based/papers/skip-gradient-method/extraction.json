@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "pdf_sha256": "9a4a870870b21e297e0a67f00ef6e4a4dab55283c928a7b2e244016f583c5573",
+  "section_requests": [
+    "abstract=1:10",
+    "introduction=1:30",
+    "related-work=3:2",
+    "method=4:15",
+    "experiment=5:44",
+    "conclusion=10:63",
+    "acknowledge=10:77",
+    "reference=11:2",
+    "appendix=13:2"
+  ],
+  "figure_requests": [
+    "fig1-gradient-decomposition=introduction,2,115,72,495,165",
+    "fig2-unsecured-transfer=experiment,7,115,78,500,160",
+    "fig3-gamma-tuning=experiment,9,115,78,500,158",
+    "fig4-whitebox=experiment,10,115,75,495,168"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        10
+      ],
+      "end": [
+        1,
+        29
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        30
+      ],
+      "end": [
+        3,
+        1
+      ]
+    },
+    "related-work": {
+      "start": [
+        3,
+        2
+      ],
+      "end": [
+        4,
+        14
+      ]
+    },
+    "method": {
+      "start": [
+        4,
+        15
+      ],
+      "end": [
+        5,
+        43
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        44
+      ],
+      "end": [
+        10,
+        62
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        10,
+        77
+      ],
+      "end": [
+        11,
+        1
+      ]
+    },
+    "conclusion": {
+      "start": [
+        10,
+        63
+      ],
+      "end": [
+        10,
+        76
+      ]
+    },
+    "reference": {
+      "start": [
+        11,
+        2
+      ],
+      "end": [
+        13,
+        1
+      ]
+    },
+    "appendix": {
+      "start": [
+        13,
+        2
+      ],
+      "end": [
+        15,
+        61
+      ]
+    }
+  },
+  "assets": {
+    "fig1-gradient-decomposition.png": {
+      "page": 2,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        115.0,
+        72.0,
+        495.0,
+        165.0
+      ]
+    },
+    "fig2-unsecured-transfer.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        115.0,
+        78.0,
+        500.0,
+        160.0
+      ]
+    },
+    "fig3-gamma-tuning.png": {
+      "page": 9,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        115.0,
+        78.0,
+        500.0,
+        158.0
+      ]
+    },
+    "fig4-whitebox.png": {
+      "page": 10,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        115.0,
+        75.0,
+        495.0,
+        168.0
+      ]
+    },
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-13-image-01.png": {
+      "page": 13,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

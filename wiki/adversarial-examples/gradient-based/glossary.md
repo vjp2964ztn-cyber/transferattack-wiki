@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-20T17:43:00+08:00
+  at: 2026-12-20T18:21:47+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -103,6 +103,13 @@ related:
 | 强度增广 | intensity augmentation | brightness augmentation | [TAIG §3.3，PDF 第 6 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=6) |
 | 转折点 | turning point | interpolation point | [TAIG §3.2 式(6)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
 | 关键特征 | key features | important features | [TAIG §3.3，PDF 第 5 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=5) |
+| 跳连 | skip connection | shortcut connection; skip-connection | [SGM §3.1，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
+| 残差模块 | residual module | residual block | [SGM §3.1，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
+| 梯度分解 | gradient decomposition | path decomposition | [SGM §3.1 式(6)(7)，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
+| 跳连梯度 | skip gradient | shortcut gradient | [SGM Fig.1，PDF 第 2 页](papers/skip-gradient-method/paper.pdf#page=2) |
+| 残差梯度衰减 | residual gradient decay | gradient decay factor | [SGM §3.2 式(9)，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
+| 低层信息 | low-level information | low level feature | [SGM §5，PDF 第 10 页](papers/skip-gradient-method/paper.pdf#page=10) |
+| 构建块 | building block | residual block | [SGM §3.1，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
 
 ## 方法名与缩写
 
@@ -141,5 +148,9 @@ related:
 | TAIG-S | Transferable Attack based on Integrated Gradients on Straight-line Path | 直线路径版，更新用 sign(IG) | [TAIG §3.2 式(3)，PDF 第 3 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=3) |
 | TAIG-R | Transferable Attack based on Integrated Gradients on Random Piecewise Linear Path | 随机分段线性路径版，更新用 sign(RIG)；不要写成 TAIG random | [TAIG §3.2 式(7)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
 | RIG | random path integrated gradients | 随机路径积分梯度；与 MuMoDIG 的 IG 系列区分 | [TAIG §3.2 式(4)，PDF 第 4 页](papers/transferable-attack-based-on-integrated-gradients/paper.pdf#page=4) |
+| SGM | Skip Gradient Method | 用衰减因子 γ 缩小残差模块梯度、放大跳连梯度；单步版等价 FGSM+残差衰减，多步版等价 PGD+残差衰减 | [SGM §3.2，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
+| MI | Momentum Iterative | 论文写 MI 而非 MI-FGSM；库内 NI-FGSM 条目写 MI-FGSM 指同一类动量迭代，按本篇写法记 MI | [SGM §4，PDF 第 5 页](papers/skip-gradient-method/paper.pdf#page=5) |
+| DI | Diverse Input | 输入变换类基线；库内 DIM 指同一方法，本篇写 DI | [SGM §4，PDF 第 5 页](papers/skip-gradient-method/paper.pdf#page=5) |
+| TI | Transition Invariant | 平移不变；库内 TIM 指同一方法，本篇写 TI；鲁棒模型上 TI 单用优于 SGM | [SGM §4，PDF 第 5 页](papers/skip-gradient-method/paper.pdf#page=5) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
