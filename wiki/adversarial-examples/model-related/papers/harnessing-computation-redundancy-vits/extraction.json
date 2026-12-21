@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "pdf_sha256": "db1baeca53ad7f4f0a11059d3d8bd2c28abc0c56c49cc500890315f7a524e2bf",
+  "section_requests": [
+    "abstract=1:7",
+    "introduction=1:25",
+    "related-work=2:27",
+    "method=3:12",
+    "experiment=8:1",
+    "conclusion=9:62",
+    "reference=10:1",
+    "appendix=15:1"
+  ],
+  "figure_requests": [
+    "fig6-vllm-attack-success-rate=experiment,9,278,325,515,430"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        7
+      ],
+      "end": [
+        1,
+        24
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        25
+      ],
+      "end": [
+        2,
+        26
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        27
+      ],
+      "end": [
+        3,
+        11
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        12
+      ],
+      "end": [
+        7,
+        55
+      ]
+    },
+    "experiment": {
+      "start": [
+        8,
+        1
+      ],
+      "end": [
+        9,
+        61
+      ]
+    },
+    "conclusion": {
+      "start": [
+        9,
+        62
+      ],
+      "end": [
+        9,
+        73
+      ]
+    },
+    "reference": {
+      "start": [
+        10,
+        1
+      ],
+      "end": [
+        14,
+        17
+      ]
+    },
+    "appendix": {
+      "start": [
+        15,
+        1
+      ],
+      "end": [
+        15,
+        31
+      ]
+    }
+  },
+  "assets": {
+    "fig6-vllm-attack-success-rate.png": {
+      "page": 9,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        278.0,
+        325.0,
+        515.0,
+        430.0
+      ]
+    },
+    "page-03-image-01.png": {
+      "page": 3,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-04-image-02.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-05-image-01.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-05-image-02.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-05-image-03.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-02.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-03.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-06-image-04.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-07-image-01.png": {
+      "page": 7,
+      "kind": "embedded",
+      "section": "method"
+    },
+    "page-15-image-01.png": {
+      "page": 15,
+      "kind": "embedded",
+      "section": "appendix"
+    }
+  },
+  "min_image_area": 10000
+}

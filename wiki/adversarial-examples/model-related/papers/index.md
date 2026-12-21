@@ -4,4 +4,6 @@
 
 此处按原始标题列出 `type: Model-related` 的论文。每篇论文的索引直达 PDF、章节与已归档图表。阅读时重点核对代理与评测模型、模型版本、预处理和跨架构对照。
 
-本方向暂无已归档论文。
+## 目录
+
+* [Harnessing the Computation Redundancy in ViTs to Boost Adversarial Transferability](harnessing-computation-redundancy-vits/index.md) - Abstract 的 PDF 定位与阅读记录。

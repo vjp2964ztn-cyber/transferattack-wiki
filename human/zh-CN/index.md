@@ -52,3 +52,4 @@
 | Advanced objective | [打破对抗补丁攻击中的刚性（SmuDPatch）](adversarial-examples/advanced-objective/breaking-rigidity-in-adversarial-patch-attacks/index.md) |
 | Advanced objective | [通过特征动量对抗攻击提升迁移性（FMAA）](adversarial-examples/advanced-objective/fmaa-feature-momentum-adversarial-attack/index.md) |
 | Advanced objective | [通过中间层扰动衰减提升对抗迁移性（ILPD）](adversarial-examples/advanced-objective/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/index.md) |
+| Model-related | [利用 ViT 的计算冗余提升对抗迁移性（ViT 冗余攻击）](adversarial-examples/model-related/harnessing-computation-redundancy-vits/index.md) |

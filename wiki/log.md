@@ -4,6 +4,25 @@
 
 ## 2026-12-21
 
+* @workbuddy/agent 投喂论文 [Harnessing the Computation Redundancy in ViTs to Boost Adversarial Transferability](adversarial-examples/model-related/papers/harnessing-computation-redundancy-vits/index.md)
+* @workbuddy/agent **归属判据**：六种操作（注意力权重丢弃、头置换、干净 token、ghost MoE、测试时 robust token、REINFORCE 逐层选操作）全在代理 ViT 的内部计算上，外层攻击更新仍是式 (3) 的标准 sign/projection 梯度上升、目标未改；核心发现是 ViT 架构自带冗余有利于迁移，归 [model-related](adversarial-examples/model-related/spec.md)——该方向首篇。VLLM 是跨架构评测不是多代理集成，不进 ensemble；逐样本优化不进 generation。
+* @workbuddy/agent **表 2 的 Avg 列三种代理混用两种口径**。ViT-B 档 Avg（86.9/77.8）等于含白盒列的 8 列逐格均值；PiT-B（87.4/75.1）与 Swin-T（88.9/85.3）档 Avg 等于黑盒 7 列均值。按黑盒 7 列统一复算，Ours 对 PGN 的差距为 +10.11 / +12.24 / +5.66 点，增益随代理架构变化很大。正文的「+12 点」归给轻量化 CNN，但黑盒 7 列里 CNN 只占 4 列。
+* @workbuddy/agent **表 1 的 14%/4% 是百分点不是相对百分比**（Dynamic 400 个 68.33 对 MI-FGSM 54.09 = +14.24 点）。Global robust token 在 1/10/20/50/100 个时为 28.45/21.88/22.09/27.03/50.58，**全部低于**基线，最多低 32.21 点，正文只写「200 才起效」未给此前退化。
+* @workbuddy/agent 速览 `coverage: partial`；论文层 `spec.md` 写清归属边界、Avg 口径、robust token 收益结构，`assets/spec.md` 标注 13 个图里 6 个是装饰图标、只有 6 张数据曲线（含 `--figure` 从 PDF 第 9 页裁出的 Fig 6 矢量图）。登记 7 条术语与 7 个缩写。全文未报种子数、权重来源与预处理链，算力未量化。校验：索引 0 需刷新，wiki_check 全库 18 错均为既有问题，译本 / 术语 / 速览各 0 错。
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · PGN](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · REINFORCE](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · LN](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MoE](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · CLS](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · FFN](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MHA](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 幽灵专家混合](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 冗余化学习](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 鲁棒化 token](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 干净 token 正则](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 注意力头置换](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 注意力稀疏化](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 计算冗余](adversarial-examples/model-related/glossary.md)
 * @workbuddy/agent 用户投喂 arXiv:2608.11815v1《Learning with Bilevel-Minimax Optimization for Efficient and Reliable Transfer Attacks》（BMAT，ECCV 2026，Liu/Guo/Gao），新论文，归 [gradient-based](adversarial-examples/gradient-based/papers/learning-with-bilevel-minimax-optimization/index.md)。手工标定 7 节（LNCS 式编号无点，自动只认出 2 节），用 `--min-image-area 10000` 过滤掉 100 张公式/色块碎片，归档 83 张图。中文译本 7 章 + 中文总目录已建，`translation_check.py` 通过。
 * @workbuddy/agent **BMAT 归属判据**：最终 transfer（算法 1 第 14–15 行）是标准 sign/projection 梯度上升、目标函数未变，不进 advanced-objective；SWM 的 ω 每 batch 从 ω₀ 恢复、不是换预训练模型，伪代理 P 复用同一代理，不进 model-related / ensemble-based。改的是初始化 δ、IGA 超梯度近似与迭代中的代理权重动态，拿掉后梯度退回普通 I-FGSM——与库内 GI 先例一致。
 * @workbuddy/agent **「平均增益 23.28%」是相对增益不是百分点**。表 1 的 24 组合逐格复算：绝对增量仅 **+5.07 点**、相对增益 **22.92%**（与 23.28% 吻合）、全局相对 21.61%。引用必须写「相对增益 23%」或「绝对 +5 点」，写「+23 个百分点」是 4.6 倍高估。Fig 1 的「26.2%、16 base attackers」与正文「23.28%、24 组合」冲突，组合集未给，标待核。
