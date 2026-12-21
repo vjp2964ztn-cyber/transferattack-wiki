@@ -97,9 +97,9 @@ BP = `T × N × 图数 × 格数` = 10 × 1 × 1000 × 4。四格 N=1，所以�
 
 ## 状态
 
-查新：PROCEED WITH CAUTION · 检索词「vision transformer transferability momentum adversarial」· 库内 0 命中；库外最接近 arXiv:2503.15404（FPR，CVPR 2025），它把 MIM 与输入增广的搭配只作为兼容性实验，未做 DIM × 动量的四格归因 · 2026-12-04
+查新：PROCEED · 检索词「vision transformer transferability momentum adversarial」· 库内 0 命中；库外最接近 arXiv:2503.15404（FPR，CVPR 2025），它把 MIM 与输入增广的搭配只作为兼容性实验，未做 DIM × 动量的四格归因 · 2026-12-04
 
-CAUTION 的理由与补救：若 FPR 的兼容性表里已含 MIM + 输入增广一档，则本猜想的四格中有一格已被覆盖，delta 退化为「补上 MI+DIM 的交互项」，届时把判定标准改为只看交互项即可。这一条要在读它的实验表后确认，不能凭摘要推定。
+**2026-12-21 核验（已读表）**：已核对 [FPR 表 4](../../model-related/papers/fpr-forward-propagation-refinement/experiment.md)（PDF 第 7 页）。该表是四组「基础方法 vs 基础方法+FPR」的兼容性对照：SIA、BSR、VTM、GRA 各自带输入增广或梯度修正，再叠加 FPR；每格只比较「加不加 FPR」，没有「MIM+输入增广」单独档，也没有 I-FGSM / MI-FGSM × DIM 开关的四格归因。原先 CAUTION 的前提（四格中已有一格被覆盖）不成立，判定标准不改，四格仍需自跑；查新状态由 PROCEED WITH CAUTION 改为 PROCEED。依赖 P-0002 解决 attack 注册名的问题不变。
 
 **待验证**。依赖 [P-0002](../problems/P-0002-code-mapping-missing.md) 先解决——`--attack` 的注册名不对，四条命令一条都跑不通。
 

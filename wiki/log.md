@@ -4,6 +4,22 @@
 
 ## 2026-12-21
 
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · PNA](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · GNS](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · TGR](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · PNAPO](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MTE](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · AMD](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · FPR](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 隐式梯度消失](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 索引集](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 动量 token 嵌入](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 多样性矩阵](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 注意力图多样化](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 前向传播精修](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 核验猜想 [H-0001](adversarial-examples/thoughts/hypotheses/H-0001-dim-confound.md)：读 FPR 表 4 确认它是「基础方法 vs 基础方法+FPR」的兼容性对照，没有 MIM+输入增广单独档，也没有 DIM × 动量四格；原 CAUTION 前提不成立，查新状态改为 PROCEED，判定标准不变。
+* @workbuddy/agent 生成中文译本「通过前向传播精修提升视觉 Transformer 上的对抗迁移性（FPR）」（`human/zh-CN/adversarial-examples/model-related/fpr-forward-propagation-refinement/index.md`），9 章齐全，已过 translation_check 与链接校验。译注标出表 2 正文 84.3% 的口径冲突、表 6 梯度消失与 ASR 非单调、附录表 8 题注误抄。
+* @workbuddy/agent 投喂论文 [Improving Adversarial Transferability on Vision Transformers via Forward Propagation Refinement](adversarial-examples/model-related/papers/fpr-forward-propagation-refinement/index.md)
 * @workbuddy/agent 投喂论文 [Harnessing the Computation Redundancy in ViTs to Boost Adversarial Transferability](adversarial-examples/model-related/papers/harnessing-computation-redundancy-vits/index.md)
 * @workbuddy/agent **归属判据**：六种操作（注意力权重丢弃、头置换、干净 token、ghost MoE、测试时 robust token、REINFORCE 逐层选操作）全在代理 ViT 的内部计算上，外层攻击更新仍是式 (3) 的标准 sign/projection 梯度上升、目标未改；核心发现是 ViT 架构自带冗余有利于迁移，归 [model-related](adversarial-examples/model-related/spec.md)——该方向首篇。VLLM 是跨架构评测不是多代理集成，不进 ensemble；逐样本优化不进 generation。
 * @workbuddy/agent **表 2 的 Avg 列三种代理混用两种口径**。ViT-B 档 Avg（86.9/77.8）等于含白盒列的 8 列逐格均值；PiT-B（87.4/75.1）与 Swin-T（88.9/85.3）档 Avg 等于黑盒 7 列均值。按黑盒 7 列统一复算，Ours 对 PGN 的差距为 +10.11 / +12.24 / +5.66 点，增益随代理架构变化很大。正文的「+12 点」归给轻量化 CNN，但黑盒 7 列里 CNN 只占 4 列。

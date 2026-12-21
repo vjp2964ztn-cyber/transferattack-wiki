@@ -4,7 +4,7 @@ title: 方向术语 · Model-related
 description: 区分代理模型、评测模型与模型预处理，便于核对角色和输入设定。
 generated:
   by: workbuddy/agent
-  at: 2026-12-21T16:17:38+08:00
+  at: 2026-12-21T17:01:21+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -30,6 +30,12 @@ related:
 | 鲁棒化 token | robustification token | 对抗 token | [§3.3 式(8)，PDF 第 7 页](papers/harnessing-computation-redundancy-vits/paper.pdf#page=7) · 可训练并做测试时对抗训练，与干净 token 作用相反 |
 | 冗余化学习 | learning to redundantize | 冗余剪枝学习 | [§4，PDF 第 7 页](papers/harnessing-computation-redundancy-vits/paper.pdf#page=7) · 用 REINFORCE 学逐层操作采样策略，不是学剪掉哪些计算 |
 | 幽灵专家混合 | ghost Mixture-of-Experts | 真实 MoE | [§3.3 式(6)，PDF 第 6 页](papers/harnessing-computation-redundancy-vits/paper.pdf#page=6) · 专家是同一 FFN 施加不同 dropout mask 的稀疏子网络，参数共享、不新增参数 |
+| 前向传播精修 | Forward Propagation Refinement | 前向传播攻击 | [§3，PDF 第 3 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=3) · 在前向阶段改代理中间量，区别于反向传播类的梯度精修 |
+| 注意力图多样化 | Attention Map Diversification | 注意力图 dropout | [§3.2 式(3)，PDF 第 4 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=4) · 乘多样性矩阵再 softmax，与直接丢弃注意力块的 dropout 不同 |
+| 多样性矩阵 | diversity matrix | 随机掩码 | [§3.2，PDF 第 4 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=4) · 元素服从 U(1−d,1+d)，d 是波动范围不是 dropout 率 |
+| 动量 token 嵌入 | Momentum Token Embedding | 动量梯度 | [§3.3 式(6)，PDF 第 5 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=5) · 对 token 嵌入做时间维累积，不是对梯度做动量 |
+| 索引集 | index set | 块编号列表 | [§3.2 与表 1，PDF 第 4、6 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=4) · AMD 施加的 transformer 块索引，是强超参；MTE 施加于所有块 |
+| 隐式梯度消失 | implicit gradient vanishing | 梯度截断 | [§3.2 式(5)，PDF 第 5 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=5) · softmax 饱和自然导致，不直接改反向传播；与 PNAPO 的显式截断不同 |
 
 ## 方法名与缩写
 
@@ -42,6 +48,13 @@ related:
 | LN | Layer Normalization | 层归一化；描述 block 结构时用，不是攻击目标 | [§3.1 式(1)，PDF 第 3 页](papers/harnessing-computation-redundancy-vits/paper.pdf#page=3) |
 | REINFORCE | REINFORCE estimator | 策略梯度估计器；本篇用来更新逐层操作采样矩阵 M，不是攻击更新规则 | [§4 式(9)(10)，PDF 第 7 页](papers/harnessing-computation-redundancy-vits/paper.pdf#page=7) |
 | PGN | PGN（原文未展开全称） | 本篇主基线之一，指 Ge et al. 2023《Boosting adversarial transferability by achieving flat local maxima》；原文只写缩写，不要臆造全称 | [§5 表 2 与参考文献，PDF 第 8、10 页](papers/harnessing-computation-redundancy-vits/paper.pdf#page=8) |
+| FPR | Forward Propagation Refinement | 本篇方法全称；与 TGR/GNS/PNAPO 同属代理精修类，但作用于前向而非反向 | [§3，PDF 第 3 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=3) |
+| AMD | Attention Map Diversification | 注意力图多样化；只施加在索引集 I 指定的块，MTE 则施加于所有块 | [§3.2 式(3)，PDF 第 4 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=4) |
+| MTE | Momentum Token Embedding | 动量 token 嵌入；η 与 s 是其两个权重，不是动量梯度的衰减因子 | [§3.3 式(6)，PDF 第 5 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=5) |
+| PNAPO | PNAPO | 基线之一，显式截断注意力图梯度；与 AMD 的隐式梯度消失对照 | [§3.2 与表 2，PDF 第 4、7 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=4) |
+| TGR | TGR | 基线之一，反向传播类代理精修；换用本篇索引集 I 后 ASR 大幅下降 | [表 2 与附录 B，PDF 第 7、11 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=7) |
+| GNS | GNS | 基线之一，反向传播类代理精修 | [表 2，PDF 第 7 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=7) |
+| PNA | PNA | 表 6 梯度消失对比里的基线，正文写作 PNAPO，表 6 简写 PNA，指同一方法 | [表 6，PDF 第 8 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=8) |
 
 ## 与领域表的关系
 
