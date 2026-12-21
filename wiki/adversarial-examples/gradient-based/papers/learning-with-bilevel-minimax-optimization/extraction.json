@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "pdf_sha256": "7f94b41f3e2bcf7942a852aa16db2446709da77178d00a8dc1a2e4d6a5433cf7",
+  "section_requests": [
+    "abstract=1:11",
+    "introduction=1:30",
+    "related-work=3:3",
+    "method=5:7",
+    "experiment=8:18",
+    "conclusion=15:1",
+    "reference=16:2"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        11
+      ],
+      "end": [
+        1,
+        29
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        30
+      ],
+      "end": [
+        3,
+        2
+      ]
+    },
+    "related-work": {
+      "start": [
+        3,
+        3
+      ],
+      "end": [
+        5,
+        6
+      ]
+    },
+    "method": {
+      "start": [
+        5,
+        7
+      ],
+      "end": [
+        8,
+        17
+      ]
+    },
+    "experiment": {
+      "start": [
+        8,
+        18
+      ],
+      "end": [
+        14,
+        40
+      ]
+    },
+    "conclusion": {
+      "start": [
+        15,
+        1
+      ],
+      "end": [
+        16,
+        1
+      ]
+    },
+    "reference": {
+      "start": [
+        16,
+        2
+      ],
+      "end": [
+        21,
+        16
+      ]
+    }
+  },
+  "assets": {
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-02-image-04.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-02-image-05.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-13.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-22.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-24.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-26.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-27.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-29.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-32.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-33.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-34.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-35.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-37.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-39.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-40.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-41.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-42.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-43.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-46.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-47.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-48.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-59.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-65.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-66.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-67.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-68.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-70.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-73.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-74.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-78.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-79.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-82.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-83.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-84.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-85.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-86.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-87.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-95.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-99.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-105.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-106.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-108.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-109.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-04-image-114.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "related-work"
+    },
+    "page-11-image-01.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-02.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-03.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-04.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-05.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-06.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-07.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-08.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-09.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-10.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-11.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-12.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-13.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-14.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-15.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-16.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-17.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-18.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-19.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-20.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-21.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-22.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-23.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-24.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-25.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-26.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-27.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-28.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-29.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-11-image-30.png": {
+      "page": 11,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-01.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-03.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-04.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-05.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-06.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-09.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-12-image-12.png": {
+      "page": 12,
+      "kind": "embedded",
+      "section": "experiment"
+    }
+  },
+  "min_image_area": 10000
+}

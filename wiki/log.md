@@ -2,6 +2,14 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-21
+
+* @workbuddy/agent 用户投喂 arXiv:2608.11815v1《Learning with Bilevel-Minimax Optimization for Efficient and Reliable Transfer Attacks》（BMAT，ECCV 2026，Liu/Guo/Gao），新论文，归 [gradient-based](adversarial-examples/gradient-based/papers/learning-with-bilevel-minimax-optimization/index.md)。手工标定 7 节（LNCS 式编号无点，自动只认出 2 节），用 `--min-image-area 10000` 过滤掉 100 张公式/色块碎片，归档 83 张图。中文译本 7 章 + 中文总目录已建，`translation_check.py` 通过。
+* @workbuddy/agent **BMAT 归属判据**：最终 transfer（算法 1 第 14–15 行）是标准 sign/projection 梯度上升、目标函数未变，不进 advanced-objective；SWM 的 ω 每 batch 从 ω₀ 恢复、不是换预训练模型，伪代理 P 复用同一代理，不进 model-related / ensemble-based。改的是初始化 δ、IGA 超梯度近似与迭代中的代理权重动态，拿掉后梯度退回普通 I-FGSM——与库内 GI 先例一致。
+* @workbuddy/agent **「平均增益 23.28%」是相对增益不是百分点**。表 1 的 24 组合逐格复算：绝对增量仅 **+5.07 点**、相对增益 **22.92%**（与 23.28% 吻合）、全局相对 21.61%。引用必须写「相对增益 23%」或「绝对 +5 点」，写「+23 个百分点」是 4.6 倍高估。Fig 1 的「26.2%、16 base attackers」与正文「23.28%、24 组合」冲突，组合集未给，标待核。
+* @workbuddy/agent **SWM 的收益结构被正文只说了一半**。表 5 逐格核对：加 SWM 后 8 个 CNN victim 的 mIoU 在两组代理下 8/8 全部升高（迁移变差，+0.14~+0.68），只有 2 个 Transformer victim 改善（−0.58~−1.81）；IGA 本身则 8/8 CNN 改善。正文仅写「SWM brings complementary gains on transformer victims」，未提 CNN 退化。摘要的「2× mIoU」只在 Segformer 代理一档成立。
+* @workbuddy/agent BMAT 速览 `coverage: partial`（ε/α/K 具体值、主表 Fast/Full 归属、Fig 1 口径、种子数均未确认）；论文层 `spec.md` 写清归属边界、相对增益口径、SWM 两侧收益；`assets/spec.md` 标注 183→83 过滤后仍以表格配色块为主、3D 景观图色标不可跨图比较；登记 11 条术语（BMAT/SWM/IGA/IP/VTA/超梯度/伪代理/相对增益等）。校验：okf / links / spec / translation 各 0 错，schema 16 个错误均为三篇旧论文的既有问题。
+
 ## 2026-12-20
 
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TI](adversarial-examples/gradient-based/glossary.md)

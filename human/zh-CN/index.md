@@ -16,6 +16,7 @@
 | Gradient-based | [通过细化积分路径改进基于积分梯度的可迁移对抗样本（MuMoDIG）](adversarial-examples/gradient-based/refining-integration-path-for-integrated-gradient-attacks/index.md) |
 | Gradient-based | [基于积分梯度的可迁移对抗攻击（TAIG-S / TAIG-R）](adversarial-examples/gradient-based/transferable-attack-based-on-integrated-gradients/index.md) |
 | Gradient-based | [跳连很重要：用 ResNet 生成的对抗样本的可迁移性（SGM）](adversarial-examples/gradient-based/skip-gradient-method/index.md) |
+| Gradient-based | [用双层极小极大优化实现高效可靠的迁移攻击（BMAT / SWM / IGA）](adversarial-examples/gradient-based/learning-with-bilevel-minimax-optimization/index.md) |
 | Input transformation-based | [利用空间不变性提升对抗迁移性（SID）](adversarial-examples/input-transformation-based/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | Input transformation-based | [增强局部不变性以提升对抗迁移性（LI-Boost）](adversarial-examples/input-transformation-based/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | Input transformation-based | [基于 ViT 的高迁移性黑盒对抗样本生成（OptiEncode）](adversarial-examples/input-transformation-based/optiencode-vit-blackbox-transfer/index.md) |

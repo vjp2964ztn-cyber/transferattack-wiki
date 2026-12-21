@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-20T18:21:47+08:00
+  at: 2026-12-21T15:18:26+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -110,6 +110,12 @@ related:
 | 残差梯度衰减 | residual gradient decay | gradient decay factor | [SGM §3.2 式(9)，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
 | 低层信息 | low-level information | low level feature | [SGM §5，PDF 第 10 页](papers/skip-gradient-method/paper.pdf#page=10) |
 | 构建块 | building block | residual block | [SGM §3.1，PDF 第 4 页](papers/skip-gradient-method/paper.pdf#page=4) |
+| 初始化扰动 | initialization perturbation (IP) | 初始噪声（δ 是外层学出来的轨迹种子，不是随机噪声；正文 δ₁ 是噪声只是演化早期） | [BMAT §3.1，PDF 第 5 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=5) |
+| soft weights | soft weights | 软标签（是代理的可适配权重 ω，与标签无关；每 batch 从 ω₀ 恢复） | [BMAT §3.2 式(5)，PDF 第 6 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=6) |
+| 超梯度 | hypergradient | 高阶梯度（外层对 δ 的梯度 ∇δF，用 IGA 线性系统近似，不等于显式二阶求导） | [BMAT §3.2 式(6)(7)，PDF 第 7 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=7) |
+| 伪代理 | pseudo-surrogate | 替身模型（P 复用白盒代理或其贝叶斯版，用于外层评估 IP，不是第二个独立代理） | [BMAT §3.2，PDF 第 6 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=6) |
+| 相对增益 | relative ASR gain | 提升百分点（BMAT 正文的 23.28% 是相对增长率，绝对只 +5.07 点，两者差 4.6 倍） | [BMAT 表1与§4.1，PDF 第 9 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=9) |
+| 反向传播次数 | backward passes (BP) | 迭代次数（BP 是表3的预算口径，不等于 K；IGA 的共轭梯度迭代不计入 BP） | [BMAT 表3，PDF 第 10 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=10) |
 
 ## 方法名与缩写
 
@@ -152,5 +158,10 @@ related:
 | MI | Momentum Iterative | 论文写 MI 而非 MI-FGSM；库内 NI-FGSM 条目写 MI-FGSM 指同一类动量迭代，按本篇写法记 MI | [SGM §4，PDF 第 5 页](papers/skip-gradient-method/paper.pdf#page=5) |
 | DI | Diverse Input | 输入变换类基线；库内 DIM 指同一方法，本篇写 DI | [SGM §4，PDF 第 5 页](papers/skip-gradient-method/paper.pdf#page=5) |
 | TI | Transition Invariant | 平移不变；库内 TIM 指同一方法，本篇写 TI；鲁棒模型上 TI 单用优于 SGM | [SGM §4，PDF 第 5 页](papers/skip-gradient-method/paper.pdf#page=5) |
+| BMAT | Bilevel-Minimax Adversarial Transfer | 标题全称用 Bilevel-Minimax Optimization，方法名统一写 BMAT；Fast 与 Full 是它的两档变体，引用结果须注明哪一档。 | [BMAT §1.1，PDF 第 3 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=3) |
+| SWM | Soft Weight Modulator | 内层联合更新扰动与代理 soft weights 的模块；soft weights 每 batch 从预训练 ω₀ 恢复，不可写成换代理模型。 | [BMAT §3.2 式(5)，PDF 第 6 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=6) |
+| IGA | Implicit Gradient Approximator | 用 Fletcher-Reeves 共轭梯度解隐函数定理给出的线性系统以近似超梯度，避免展开内层；不可写成显式 Hessian 求逆。 | [BMAT §3.2 算法2，PDF 第 7 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=7) |
+| IP | initialization perturbation | 初始扰动 δ，是外层优化的变量与攻击轨迹的种子；正文也写 IP 或 initialization，统一写初始化扰动 δ。 | [BMAT §3.1，PDF 第 5 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=5) |
+| VTA | Vanilla Transfer Attack | 本文的零初始化标准攻击基线，不是无攻击；拿掉 BMAT 的 δ 学习与 SWM 后梯度退回 VTA。 | [BMAT §3.1 式(1)(2)，PDF 第 5 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=5) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。
