@@ -4,7 +4,7 @@ title: 方向术语 · Advanced objective
 description: 区分目标函数、特征目标与目标项权重，便于查阅损失设计。
 generated:
   by: workbuddy/agent
-  at: 2026-12-19T21:21:18+08:00
+  at: 2026-12-23T20:59:47+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -103,7 +103,7 @@ related:
 | 特征扰动 | feature disturbance | 特征攻击（泛称；此处指对中间层特征 F_i 的扰动，不是攻击类别名） | [§3.2，PDF 第 3 页](papers/fmaa-feature-momentum-adversarial-attack/paper.pdf#page=3) |
 | 中间层扰动 | intermediate-level perturbation | 特征扰动（FMAA 的 feature disturbance 指对特征的破坏动作；本篇指 h(x+Δx)−h(x) 的表示差向量） | [§3.1，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3)；[§1，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1) |
 | 中间层攻击 | intermediate-level attack | 特征级攻击（advanced-objective 的泛称；本篇特指扰动中间层表示的一类攻击） | [§3.1，PDF 第 2–3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=2) |
-| 方向导引 | directional guide | 导引图（FIA/FMAA 的 guidance map 是逐元素权重图；本篇的 guide 是特征空间向量 v） | [§3.1 式(2)，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3) |
+| 方向导引 | directional guide | 导引图（FIA/FMAA 的 guidance map 是逐元素权重图；本篇的 guide 是特征空间向量 v） | [§3.1 式(2)，PDF 第 3 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3)；[TRAP §3.1 式(3) 的 directional guidance h*_t 同属特征空间向量，PDF 第 4 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=4) |
 | 扰动衰减 | perturbation decay | 扰动裁剪（本篇指特征扰动按 1/γ 缩放后送分类器 g，不是幅值裁剪） | [§3.2，PDF 第 4 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=4)；[标题与摘要，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1) |
 | 单阶段优化 | single-stage optimization | 单步攻击（single-stage 指无需先求 guide 两阶段流程，不是 T=1） | [Abstract，PDF 第 1 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=1)；[§3.2，PDF 第 3–4 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=3) |
 | 梯度对齐 | gradient alignment | 梯度相似度（alignment 是跨模型梯度方向一致性的分析视角；可观测指标为 cosine similarity） | [§4.1，PDF 第 4 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=4)；[Fig. 3，PDF 第 5 页](papers/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/paper.pdf#page=5) |
@@ -119,6 +119,11 @@ related:
 | 支持特征 | supportive features | 正样本特征（本文指对目标类别有正影响的特征） | [ATA §Method §4.2，PDF 第 4 页](papers/boosting-transferability-via-attention/paper.pdf#page=4) |
 | 注意力加权特征组合 | attention-weighted feature combination | 加权特征图（须写明是 H 加权后的组合） | [ATA §Method §4.3 式(6)，PDF 第 5 页](papers/boosting-transferability-via-attention/paper.pdf#page=5) |
 | 兼容性 | complementing effect | 集成（本文指把 ATA 叠加到 TAP/TI 上） | [ATA §Experiment §5.4，PDF 第 8 页](papers/boosting-transferability-via-attention/paper.pdf#page=8) |
+| 动态引导 | dynamically guided mechanism | 固定方向引导（ILA/ILA++ 的引导在基线阶段后固定，DGM 每步并入当前隐特征） | [§3.1 式(3)，PDF 第 4 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=4) |
+| 多形式仿射变换 | multi-form affine transformation | 单形式变换（AIM 将平移、旋转、缩放、剪切的矩阵串联后一次施加） | [§3.2 式(5)–(9)，PDF 第 5 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=5) |
+| 基线攻击阶段 | baseline attack phase | 初始阶段（TRAP 用 t1 步交叉熵攻击得到初始引导，t==t1 时重启） | [§3.1 与 Algorithm 1，PDF 第 4 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=4) |
+| 增强阶段 | enhancement phase | 优化阶段（TRAP 在 t>=t1 后改用动态引导的 L2 目标） | [§3.1 式(4)，PDF 第 4 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=4) |
+| 破坏率 | destruction rate | 攻击成功率（破坏率衡量扰动被噪声或模糊破坏后攻击失效的比例，越低越鲁棒） | [§4.3 与 Fig.5，PDF 第 8 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=8) |
 
 ## 方法名与缩写
 
@@ -169,5 +174,11 @@ related:
 | ATA | Attention-guided Transfer Attack | 注意力引导迁移攻击；首次出现写全称，后文只写 ATA；与 MFAA 的注意力构造不同，不互称 | [ATA，PDF 第 5 页](papers/boosting-transferability-via-attention/paper.pdf#page=5) |
 | TAP | Transferable Adversarial Perturbation | 两个正则项的迁移攻击基线；ATA 只用一个正则项、作者声称更优 | [ATA，PDF 第 6 页](papers/boosting-transferability-via-attention/paper.pdf#page=6) |
 | TI | Translation-Invariant attack | 平移不变攻击；TI+ATA 是把梯度卷积，与 TAP+ATA 的加正则项不是一回事 | [ATA，PDF 第 8 页](papers/boosting-transferability-via-attention/paper.pdf#page=8) |
+| TRAP | Transferable and Robust Adversarial Perturbation Generation | DGM 与 AIM 组合的完整方法；首次出现写全称 | [§3，PDF 第 3 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=3) |
+| DGM | Dynamically Guided Mechanism | 中间层动态更新方向引导；TRAP 主归属依据 | [§3.1，PDF 第 3 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=3) |
+| AIM | Affine-Invariant Perturbation Enhancement Mechanism | 输入侧多形式仿射变换增广；不要与 AI-MI-FGSM 混为一谈 | [§3.2，PDF 第 4 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=4) |
+| DG-ILA | Dynamically Guided ILA | 把 DGM 套在 ILA 上的变体；同类还有 DG-ILA++ | [§4.2 Table 1，PDF 第 6 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=6) |
+| AI-MI-FGSM | Affine-Invariant MI-FGSM | 把 AIM 套在 MI-FGSM 上的变体；单形式后缀 A1–A4 对应平移、旋转、缩放、剪切 | [§4.3 Table 2，PDF 第 7 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=7) |
+| EOT | Expectation Over Transformation | Athalye 等提出的鲁棒对抗样本输入增广框架；本篇指出其只用单形式变换 | [§2，PDF 第 3 页](papers/trap-transferable-and-robust-adversarial-perturbation/paper.pdf#page=3) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

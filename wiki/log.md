@@ -2,6 +2,21 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-23
+
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · EOT](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · AI-MI-FGSM](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DG-ILA](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · AIM](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · DGM](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · TRAP](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 破坏率](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 增强阶段](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 基线攻击阶段](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 多形式仿射变换](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Advanced objective · 动态引导](adversarial-examples/advanced-objective/glossary.md)
+* @workbuddy/agent 投喂论文 [Exploring Transferable and Robust Adversarial Perturbation Generation from the Perspective of Network Hierarchy](adversarial-examples/advanced-objective/papers/trap-transferable-and-robust-adversarial-perturbation/index.md)
+
 ## 2026-12-21
 
 * @workbuddy/agent 登记术语 [方向术语 · Model-related · PNA](adversarial-examples/model-related/glossary.md)
@@ -44,9 +59,19 @@
 * @workbuddy/agent **「平均增益 23.28%」是相对增益不是百分点**。表 1 的 24 组合逐格复算：绝对增量仅 **+5.07 点**、相对增益 **22.92%**（与 23.28% 吻合）、全局相对 21.61%。引用必须写「相对增益 23%」或「绝对 +5 点」，写「+23 个百分点」是 4.6 倍高估。Fig 1 的「26.2%、16 base attackers」与正文「23.28%、24 组合」冲突，组合集未给，标待核。
 * @workbuddy/agent **SWM 的收益结构被正文只说了一半**。表 5 逐格核对：加 SWM 后 8 个 CNN victim 的 mIoU 在两组代理下 8/8 全部升高（迁移变差，+0.14~+0.68），只有 2 个 Transformer victim 改善（−0.58~−1.81）；IGA 本身则 8/8 CNN 改善。正文仅写「SWM brings complementary gains on transformer victims」，未提 CNN 退化。摘要的「2× mIoU」只在 Segformer 代理一档成立。
 * @workbuddy/agent BMAT 速览 `coverage: partial`（ε/α/K 具体值、主表 Fast/Full 归属、Fig 1 口径、种子数均未确认）；论文层 `spec.md` 写清归属边界、相对增益口径、SWM 两侧收益；`assets/spec.md` 标注 183→83 过滤后仍以表格配色块为主、3D 景观图色标不可跨图比较；登记 11 条术语（BMAT/SWM/IGA/IP/VTA/超梯度/伪代理/相对增益等）。校验：okf / links / spec / translation 各 0 错，schema 16 个错误均为三篇旧论文的既有问题。
-
 ## 2026-12-20
 
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MS-SSIM](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · MSA](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · TR](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SE](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · SAPR](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 全局 patch](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 兴趣区](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 概率阈值](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 注意力连接](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Input transformation-based · 嵌入块重排](adversarial-examples/input-transformation-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Improving the Transferability of Adversarial Examples with Restructure Embedded Patches](adversarial-examples/input-transformation-based/papers/sapr-self-attention-patches-restructure/index.md)
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · TI](adversarial-examples/gradient-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · DI](adversarial-examples/gradient-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · MI](adversarial-examples/gradient-based/glossary.md)

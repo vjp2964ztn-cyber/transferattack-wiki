@@ -4,7 +4,7 @@ title: 方向术语 · Input transformation-based
 description: 解释输入变换、变换分布和变换次数，区分优化过程与固定预处理。
 generated:
   by: workbuddy/agent
-  at: 2026-12-18T17:58:18+08:00
+  at: 2026-12-20T18:35:21+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -135,6 +135,11 @@ related:
 | 随机其他类标签 | random other-class label, l∈L / 随机其他类标签 | 随机标签（须说明 l≠y，是从剩余类中抽的他类标签） | [§III-B 式 (4)，PDF 第 4 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=4)；每块 z 个，n×z=3 |
 | 同错 | same mistake / 同错 | 共同错误（same mistake 是预测为同一错误类别的计数，不是泛指错误） | [§IV-F 与 Table IX，PDF 第 10–11 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=10)；计数值除以成功攻击全部目标的样本数 |
 | 像素块边长 | pixel-block size (原文 patch size) / 像素块边长 | 补丁大小（库内 LPM 的 patch size 是与掩码单元绑定的 32×32；本篇是随机像素块边长 1–16，最终取 1×1） | [§IV-E 图 7–9，PDF 第 8–10 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=10) |
+| 嵌入块重排 | embedded patches restructuring, Restructure | patch 打乱（口语；原文用 Restructure 指打散整条 patch 序列再随机组合） | [§3 式 (3)(4)，PDF 第 3 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=3) |
+| 注意力连接 | patches connection (in self-attention) | 注意力关联（原文指注意力图 A 中每个位置代表两个 patch 之间的连接） | [§3 式 (1)(2)，PDF 第 2–3 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=2) |
+| 概率阈值 | probability threshold P | 重排概率（P 是判定 p_l≤P 是否重排的阈值，逐模型手挑，不是每层的重排概率本身） | [§3 与 §4.1，PDF 第 3–4 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=3) |
+| 兴趣区 | region of interest | 关注区域（原文指 ViT 注意力聚焦的图像区域，用 gradcam 可视化） | [§4.4 与 Fig.4，PDF 第 5–6 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=5) |
+| 全局 patch | global patches | 全局块（原文指整幅图的 patch 序列，与少数局部 patch 相对；重排把全局 patch 纳入注意力连接） | [§1 与 §3，PDF 第 2–3 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=2) |
 
 ## 方法名与缩写
 
@@ -194,5 +199,10 @@ related:
 | AFmix | Admix input blending + Foolmix gradient blending and Part II (AFmix) | 诊断用混合体：Admix 的输入混合（其他类别图像）替换掉 Foolmix 随机像素块，其余梯度混合与方向更新沿用 Foolmix。只在 Table VIII 做机制对照，不是独立攻击方法，不要与 Foolmix 混写 | [§IV-E 与 Table VIII，PDF 第 9–10 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=9) |
 | Foolmix-TIDIM | Foolmix integrated with TIM and DIM (Foolmix-TIDIM_nz) | Foolmix 叠加 TIM+DIM 的版本；配置仍带 n、z（13 或 31）。Table V 另有四代理等权集成源；单代理指 Inc-v3。与 Admix-TIDIM、ODITIM 同表对照时预算仍不对等（Foolmix n·m·(1+z) + TIM/DIM） | [§IV-C–D 与 Table IV/V，PDF 第 7–8 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=7) |
 | ODIM | Object-based Diverse Input Method (ODIM) | Byun 等，CVPR 2022：把对抗图绘制到 3D 物体、随机视角渲染。本文作为最强变换基线之一（p=0.5 与 DIM 相同）；不要写成 ODITIM——ODITIM 是其叠加 TIM 的版本 | [§II-B，PDF 第 3 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=3)；[§4.1，PDF 第 6 页](papers/foolmix-dual-blending-and-direction-update-strategy/paper.pdf#page=6) |
+| SAPR | Self-Attention Patches Restructure | 首次出现写全称；重排 ViT 注意力层 embedded patches 的输入变换方法；不是改目标函数 | [Abstract 与 §3，PDF 第 1–3 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=1) |
+| SE | self-Ensemble (self-ensemble) | 自集成，Naseer 等提出的 ViT 迁移基线，用每层类别标签+共享分类头构造集成；SAPR 的主要 SOTA 对照 | [§2 与 §4.4，PDF 第 2、5 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=2) |
+| TR | Token Refine | token 微调模块，需 ImageNet 调参；SAPR 因代价高明确不比较 | [§2 与 §4.4，PDF 第 2、5 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=2) |
+| MSA | multi-headed self-attention | 多头自注意力，ViT 注意力层；不要写成多尺度注意力 | [§3，PDF 第 2–3 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=2) |
+| MS-SSIM | multi-scale structural similarity | 多尺度结构相似度，Fig.5 图像质量指标；越接近 1 越接近原图 | [§4.4 与 Fig.5，PDF 第 6 页](papers/sapr-self-attention-patches-restructure/paper.pdf#page=6) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

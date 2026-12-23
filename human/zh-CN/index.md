@@ -26,6 +26,7 @@
 | Input transformation-based | [通过块打乱与旋转提升对抗迁移性（BSR）](adversarial-examples/input-transformation-based/block-shuffle-and-rotation/index.md) |
 | Input transformation-based | [Admix：提升对抗攻击的迁移性（Admix）](adversarial-examples/input-transformation-based/admix-enhancing-transferability-adversarial-attacks/index.md) |
 | Input transformation-based | [通过双混合与方向更新策略增强对抗样本的迁移性（Foolmix / Foolmix13 / Foolmix31）](adversarial-examples/input-transformation-based/foolmix-dual-blending-and-direction-update-strategy/index.md) |
+| Input transformation-based | [通过重构嵌入补丁提升对抗样本的可迁移性（SAPR）](adversarial-examples/input-transformation-based/sapr-self-attention-patches-restructure/index.md) |
 | Input transformation-based | [用输入多样性提升对抗样本的迁移性（DIM / DI2-FGSM）](adversarial-examples/input-transformation-based/improving-transferability-of-adversarial-examples-with-input-diversity/index.md) |
 | Input transformation-based | [通过假设空间中的增广提升对抗迁移性（OPS）](adversarial-examples/input-transformation-based/augmentation-in-hypothesis-space/index.md) |
 | Input transformation-based | [结构不变变换：提升对抗迁移性（SIA / SIT）](adversarial-examples/input-transformation-based/structure-invariant-transformation/index.md) |
@@ -52,5 +53,6 @@
 | Advanced objective | [打破对抗补丁攻击中的刚性（SmuDPatch）](adversarial-examples/advanced-objective/breaking-rigidity-in-adversarial-patch-attacks/index.md) |
 | Advanced objective | [通过特征动量对抗攻击提升迁移性（FMAA）](adversarial-examples/advanced-objective/fmaa-feature-momentum-adversarial-attack/index.md) |
 | Advanced objective | [通过中间层扰动衰减提升对抗迁移性（ILPD）](adversarial-examples/advanced-objective/improving-adversarial-transferability-via-intermediate-level-perturbation-decay/index.md) |
+| Advanced objective | [从网络层级视角探索可迁移且鲁棒的对抗扰动生成（TRAP）](adversarial-examples/advanced-objective/trap-transferable-and-robust-adversarial-perturbation/index.md) |
 | Model-related | [利用 ViT 的计算冗余提升对抗迁移性（ViT 冗余攻击）](adversarial-examples/model-related/harnessing-computation-redundancy-vits/index.md) |
 | Model-related | [通过前向传播精修提升视觉 Transformer 上的对抗迁移性（FPR）](adversarial-examples/model-related/fpr-forward-propagation-refinement/index.md) |

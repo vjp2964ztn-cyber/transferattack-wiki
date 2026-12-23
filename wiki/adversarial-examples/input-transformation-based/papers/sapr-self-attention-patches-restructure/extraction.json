@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "pdf_sha256": "600c344c4ac0d705ff4489143cb10c18d0919989fd2667a8bd8b956f91a7061d",
+  "section_requests": [
+    "abstract=1:8",
+    "introduction=1:37",
+    "related-work=2:62",
+    "method=2:104",
+    "experiment=3:105",
+    "conclusion=6:43",
+    "reference=7:1"
+  ],
+  "figure_requests": [
+    "fig1-sapr-procedure=introduction,1,314,213,560,371",
+    "fig2-vgg16-transfer=experiment,5,39,49,557,154",
+    "fig3-probability-threshold=experiment,5,61,225,286,350",
+    "fig4-gradcam=experiment,6,61,49,557,154",
+    "fig5-adversarial-examples=experiment,6,61,229,282,421"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        8
+      ],
+      "end": [
+        1,
+        36
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        37
+      ],
+      "end": [
+        2,
+        61
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        62
+      ],
+      "end": [
+        2,
+        103
+      ]
+    },
+    "method": {
+      "start": [
+        2,
+        104
+      ],
+      "end": [
+        3,
+        104
+      ]
+    },
+    "experiment": {
+      "start": [
+        3,
+        105
+      ],
+      "end": [
+        6,
+        42
+      ]
+    },
+    "conclusion": {
+      "start": [
+        6,
+        43
+      ],
+      "end": [
+        6,
+        65
+      ]
+    },
+    "reference": {
+      "start": [
+        7,
+        1
+      ],
+      "end": [
+        7,
+        106
+      ]
+    }
+  },
+  "assets": {
+    "fig1-sapr-procedure.png": {
+      "page": 1,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        314.0,
+        213.0,
+        560.0,
+        371.0
+      ]
+    },
+    "fig2-vgg16-transfer.png": {
+      "page": 5,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        39.0,
+        49.0,
+        557.0,
+        154.0
+      ]
+    },
+    "fig3-probability-threshold.png": {
+      "page": 5,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        61.0,
+        225.0,
+        286.0,
+        350.0
+      ]
+    },
+    "fig4-gradcam.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        61.0,
+        49.0,
+        557.0,
+        154.0
+      ]
+    },
+    "fig5-adversarial-examples.png": {
+      "page": 6,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        61.0,
+        229.0,
+        282.0,
+        421.0
+      ]
+    },
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-05-image-01.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-02.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-03.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-05-image-04.png": {
+      "page": 5,
+      "kind": "embedded",
+      "section": "experiment"
+    },
+    "page-06-image-01.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-06-image-02.png": {
+      "page": 6,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}
