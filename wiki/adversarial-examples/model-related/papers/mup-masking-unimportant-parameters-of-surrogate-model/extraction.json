@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "pdf_sha256": "14e2c63865125f56ac255918852891c54b91c2fa07dfb78f0b949531f893ce67",
+  "section_requests": [
+    "abstract=1:8",
+    "introduction=1:30",
+    "related-work=2:53",
+    "method=3:49",
+    "experiment=5:17",
+    "conclusion=7:74",
+    "reference=7:86"
+  ],
+  "figure_requests": [
+    "fig1-example=introduction,1,310,225,575,395",
+    "fig2-mup-procedure=method,4,42,50,580,320",
+    "fig3-masking-ratio=experiment,7,55,55,585,230",
+    "fig4-importance-metric=experiment,7,80,240,255,380"
+  ],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        8
+      ],
+      "end": [
+        1,
+        29
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        30
+      ],
+      "end": [
+        2,
+        52
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        53
+      ],
+      "end": [
+        3,
+        48
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        49
+      ],
+      "end": [
+        5,
+        16
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        17
+      ],
+      "end": [
+        7,
+        73
+      ]
+    },
+    "conclusion": {
+      "start": [
+        7,
+        74
+      ],
+      "end": [
+        7,
+        82
+      ]
+    },
+    "reference": {
+      "start": [
+        7,
+        86
+      ],
+      "end": [
+        8,
+        29
+      ]
+    }
+  },
+  "assets": {
+    "fig1-example.png": {
+      "page": 1,
+      "kind": "crop",
+      "section": "introduction",
+      "box": [
+        310.0,
+        225.0,
+        575.0,
+        395.0
+      ]
+    },
+    "fig2-mup-procedure.png": {
+      "page": 4,
+      "kind": "crop",
+      "section": "method",
+      "box": [
+        42.0,
+        50.0,
+        580.0,
+        320.0
+      ]
+    },
+    "fig3-masking-ratio.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        55.0,
+        55.0,
+        585.0,
+        230.0
+      ]
+    },
+    "fig4-importance-metric.png": {
+      "page": 7,
+      "kind": "crop",
+      "section": "experiment",
+      "box": [
+        80.0,
+        240.0,
+        255.0,
+        380.0
+      ]
+    },
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-04-image-01.png": {
+      "page": 4,
+      "kind": "embedded",
+      "section": "method"
+    }
+  }
+}

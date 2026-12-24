@@ -4,7 +4,7 @@ title: 方向术语 · Model-related
 description: 区分代理模型、评测模型与模型预处理，便于核对角色和输入设定。
 generated:
   by: workbuddy/agent
-  at: 2026-12-21T17:01:21+08:00
+  at: 2026-12-24T19:26:02+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -36,6 +36,9 @@ related:
 | 动量 token 嵌入 | Momentum Token Embedding | 动量梯度 | [§3.3 式(6)，PDF 第 5 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=5) · 对 token 嵌入做时间维累积，不是对梯度做动量 |
 | 索引集 | index set | 块编号列表 | [§3.2 与表 1，PDF 第 4、6 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=4) · AMD 施加的 transformer 块索引，是强超参；MTE 施加于所有块 |
 | 隐式梯度消失 | implicit gradient vanishing | 梯度截断 | [§3.2 式(5)，PDF 第 5 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=5) · softmax 饱和自然导致，不直接改反向传播；与 PNAPO 的显式截断不同 |
+| 参数重要度 | parameter importance score | 参数显著性 | [§3.A 式(5)，PDF 第 3 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=3) · 一阶 Taylor 近似 abs(∂L/∂θ_i·θ_i)，依赖当前输入与标签 |
+| 掩码率 | masking ratio | 丢弃率、剪枝率 | [§3.B 与 §4.1，PDF 第 4、5 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=4) · 精确屏蔽的参数比例 r，Inc-v3/Inc-v4/DN121 分别取 15%/30%/25% |
+| 二值掩码 | binary mask | 随机掩码、dropout 掩码 | [算法 1 第 5 步，PDF 第 4 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=4) · 由重要度阈值 τ 确定 M=V>τ，与 GN 的均匀随机 dropout 不同 |
 
 ## 方法名与缩写
 
@@ -55,6 +58,13 @@ related:
 | TGR | TGR | 基线之一，反向传播类代理精修；换用本篇索引集 I 后 ASR 大幅下降 | [表 2 与附录 B，PDF 第 7、11 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=7) |
 | GNS | GNS | 基线之一，反向传播类代理精修 | [表 2，PDF 第 7 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=7) |
 | PNA | PNA | 表 6 梯度消失对比里的基线，正文写作 PNAPO，表 6 简写 PNA，指同一方法 | [表 6，PDF 第 8 页](papers/fpr-forward-propagation-refinement/paper.pdf#page=8) |
+| MUP | Masking Unimportant Parameters | 本篇方法；逐迭代按输入相关重要度掩码代理参数，不是模型压缩中的权重剪枝 | [§1 与 §3.B，PDF 第 2、4 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=2) |
+| GN | Ghost Network | 对比方法；手工注入 dropout 层随机屏蔽神经元，与 MUP 的选择性参数掩码不同 | [§3.B 与 §4.2，PDF 第 4、5 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=4) |
+| MUP-MIM | MUP-MIM | MUP 辅助 MIM；只把第 6 步输入梯度的模型换为 θ⊙M，动量与投影更新不变 | [算法 1，PDF 第 4 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=4) |
+| MUP-SIM | MUP-SIM | MUP 辅助 SIM；式(6) 在多尺度损失中用 θ⊙M 计算输入梯度 | [§3.B 式(6)，PDF 第 4 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=4) |
+| MUP-TAIG-R | MUP-TAIG-R | MUP 辅助 TAIG-R；式(7) 在积分采样损失中用 θ⊙M 计算输入梯度，本篇最强配置 | [§3.B 式(7) 与 §4.2 表 II，PDF 第 4、6 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=4) |
+| TAIG-R | Transferable Attack based on Integrated Gradients on Random piece-wise linear path | TAIG 的较强版本，本篇高级优化器基线；TAIG 本体见 gradient-based 方向 | [§2.A 与 §4.1，PDF 第 3、5 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=3) |
+| DN121 | DenseNet-121 | 本篇第三个代理模型；其 Average 覆盖 9 个受害模型，与 Inc-v3/Inc-v4 的 8 个不同 | [§4.1 与表 I–II，PDF 第 5、6 页](papers/mup-masking-unimportant-parameters-of-surrogate-model/paper.pdf#page=5) |
 
 ## 与领域表的关系
 

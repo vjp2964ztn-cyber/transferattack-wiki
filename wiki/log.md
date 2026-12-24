@@ -2,6 +2,20 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-24
+
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · DN121](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · TAIG-R](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MUP-TAIG-R](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MUP-SIM](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MUP-MIM](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · GN](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · MUP](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 二值掩码](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 掩码率](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Model-related · 参数重要度](adversarial-examples/model-related/glossary.md)
+* @workbuddy/agent 投喂论文 [Generating Adversarial Examples with Better Transferability via Masking Unimportant Parameters of Surrogate Model](adversarial-examples/model-related/papers/mup-masking-unimportant-parameters-of-surrogate-model/index.md)
+
 ## 2026-12-23
 
 * @workbuddy/agent 登记术语 [方向术语 · Advanced objective · EOT](adversarial-examples/advanced-objective/glossary.md)

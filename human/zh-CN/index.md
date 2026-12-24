@@ -56,3 +56,4 @@
 | Advanced objective | [从网络层级视角探索可迁移且鲁棒的对抗扰动生成（TRAP）](adversarial-examples/advanced-objective/trap-transferable-and-robust-adversarial-perturbation/index.md) |
 | Model-related | [利用 ViT 的计算冗余提升对抗迁移性（ViT 冗余攻击）](adversarial-examples/model-related/harnessing-computation-redundancy-vits/index.md) |
 | Model-related | [通过前向传播精修提升视觉 Transformer 上的对抗迁移性（FPR）](adversarial-examples/model-related/fpr-forward-propagation-refinement/index.md) |
+| Model-related | [通过掩码代理模型的不重要参数生成迁移性更好的对抗样本（MUP）](adversarial-examples/model-related/mup-masking-unimportant-parameters-of-surrogate-model/index.md) |
