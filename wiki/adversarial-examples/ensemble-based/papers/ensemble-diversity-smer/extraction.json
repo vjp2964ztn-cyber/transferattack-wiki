@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "pdf_sha256": "0fd3afc1bfbb02235d323fa61a2cf660da5b36f3f7728ba51da205746621d436",
+  "section_requests": [
+    "abstract=1:7",
+    "introduction=1:30",
+    "related-work=3:1",
+    "method=3:90",
+    "experiment=5:54",
+    "conclusion=8:139",
+    "reference=9:1"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        7
+      ],
+      "end": [
+        1,
+        29
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        30
+      ],
+      "end": [
+        2,
+        105
+      ]
+    },
+    "related-work": {
+      "start": [
+        3,
+        1
+      ],
+      "end": [
+        3,
+        89
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        90
+      ],
+      "end": [
+        5,
+        53
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        54
+      ],
+      "end": [
+        8,
+        138
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        139
+      ],
+      "end": [
+        8,
+        154
+      ]
+    },
+    "reference": {
+      "start": [
+        9,
+        1
+      ],
+      "end": [
+        10,
+        61
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-02-image-01.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-02-image-02.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-02-image-03.png": {
+      "page": 2,
+      "kind": "embedded",
+      "section": "introduction"
+    },
+    "page-08-image-01.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-02.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-03.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-04.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-05.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-06.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-07.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-08.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-09.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-10.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-11.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-12.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-13.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-14.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-15.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-16.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-17.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-18.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-08-image-19.png": {
+      "page": 8,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

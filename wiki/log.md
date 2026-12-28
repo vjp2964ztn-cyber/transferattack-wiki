@@ -4,6 +4,21 @@
 
 ## 2026-12-28
 
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · SVRG](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Ens](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · AdaEA](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · SVRE](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · SMER](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 顺序/随机选择模式](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 内层循环](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 扰动差异](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 异构攻击](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 异构集成](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 同构集成](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 集成重加权](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 随机小批量扰动](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Ensemble Diversity Facilitates Adversarial Transferability](adversarial-examples/ensemble-based/papers/ensemble-diversity-smer/index.md)：ensemble-based 第 2 篇，归属判据「把集成模型数降到 1，SMER 的权重优化与全部对照消失」。速览 coverage: partial，指出 SMER 每个外层迭代有 K=4×模型数 个内层步（M=4 时 16 步），算力约为基线 4 倍而原文未报；主表单次运行无种子；数据集只写「ImageNet-compatible datasets [30]」未给张数且 [30] 是 ILSVRC2015 论文；AdaEA 在表 1 的 MI-FGSM 对抗训练组 37.0 低于 Ens 44.0、SVRE 在表 2 I-FGSM 的 ViT 均值 49.3 低于 Ens 55.8（基线复现偏弱）；正文 16.1 vs 表 1 的 16.2、13.9 vs 表 4 的 14.0；表 3 题注写四种基线但只有 TIM/TI-DIM；Fig 1(b) 数字与表 2 对不上。
+* @workbuddy/agent 生成中文译本「集成多样性促进对抗迁移性（SMER）」（`human/zh-CN/adversarial-examples/ensemble-based/ensemble-diversity-smer/index.md`），7 章齐全，已过 translation_check 与链接校验。译注标出算力未对齐、公式 (4) 用 α 与算法 1 用 β 的不一致、J_R=−ln(R) 符号歧义、「强化学习」实为奖励驱动 SGD、表 4 的 13.9 vs 14.0。
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · JSD](adversarial-examples/ensemble-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Skip Connection Erosion](adversarial-examples/ensemble-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Dropout Erosion](adversarial-examples/ensemble-based/glossary.md)

@@ -4,7 +4,7 @@ title: 方向术语 · Ensemble-based
 description: 解释代理集成、集成位置和集成权重，帮助阅读多模型组合。
 generated:
   by: workbuddy/agent
-  at: 2026-12-28T22:15:51+08:00
+  at: 2026-12-28T22:43:49+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -31,6 +31,14 @@ related:
 | 标准集成 | standard ensemble | — | [§3，PDF 第 4 页](papers/ghost-networks/paper.pdf#page=4) · 每次迭代平均池内所有模型的梯度/输出，与 longitudinal ensemble 相对 |
 | 留出模型 | hold-out model | — | [§4，PDF 第 6–7 页](papers/ghost-networks/paper.pdf#page=6) · 攻击 5/6 个正常训练模型，留出 1 个作黑盒目标 |
 | 相对算力 | computational cost (CC) | — | [表 1 题注，PDF 第 5 页](papers/ghost-networks/paper.pdf#page=5) · 以 S1 为 1 的相对值；S3=1、S4/S5=10 |
+| 随机小批量扰动 | stochastic mini-batch perturbing | 小批量模型集成 | [§3.2，PDF 第 4 页](papers/ensemble-diversity-smer/paper.pdf#page=4) · 每个内层步只选 1 个代理算梯度，K=4M 步遍历全部代理；不是一次取多个代理的子集 |
+| 集成重加权 | ensemble reweighing | 集成加权 | [§3.3，PDF 第 4–5 页](papers/ensemble-diversity-smer/paper.pdf#page=4) · 原文拼写 reweighing；用奖励经 J_R=−ln(R) 后 SGD 更新集成权重，作者称 RL，实为奖励驱动权重学习 |
+| 同构集成 | homogeneous ensemble | 单一集成 | [§1，PDF 第 2 页](papers/ensemble-diversity-smer/paper.pdf#page=2) · 代理全为 CNN 或全为 ViT；与 Mix ensemble 相对 |
+| 异构集成 | heterogeneous ensemble (Mix ensemble) | 混合模型 | [§1，PDF 第 2 页](papers/ensemble-diversity-smer/paper.pdf#page=2) · 代理同时含 CNN 与 ViT；注意与「异构攻击」（同构集成打 ViT 目标）区分 |
+| 异构攻击 | heterogeneous attack | 跨架构集成 | [§1，PDF 第 2 页](papers/ensemble-diversity-smer/paper.pdf#page=2) · 原文定义：同构集成（仅 CNN）打 ViT 目标；不是指代理异构 |
+| 扰动差异 | discrepancy | 梯度方差 | [§4.5 Discrepancy，PDF 第 8 页](papers/ensemble-diversity-smer/paper.pdf#page=8) · 各方法每步梯度与全集成平均梯度余弦相似度的倒数；越大越偏离集成平均 |
+| 内层循环 | internal loop | — | [§4.1 Parameters，PDF 第 6 页](papers/ensemble-diversity-smer/paper.pdf#page=6) · 每个外层迭代内跑 K 步，K=4×模型数；内层步长 β=α |
+| 顺序/随机选择模式 | sequential / random selection pattern | — | [Fig 5(a)，PDF 第 8 页](papers/ensemble-diversity-smer/paper.pdf#page=8) · 内层循环里代理的选择顺序；随机比顺序约高 5%（仅 I-FGSM/MI-FGSM/TIM 的柱状图） |
 
 ## 方法名与缩写
 
@@ -41,5 +49,10 @@ related:
 | Dropout Erosion | Dropout Erosion | 用于非残差网络（Inc-v3、Inc-v4）：每个块密集 dropout 并除以 1−Λ | [§3，PDF 第 3 页](papers/ghost-networks/paper.pdf#page=3) |
 | Skip Connection Erosion | Skip Connection Erosion | 用于残差网络（Res-50/101/152、IncRes-v2）：跳连乘 λ_l~U[1−Λ,1+Λ]，不重训 | [§3，PDF 第 3–4 页](papers/ghost-networks/paper.pdf#page=3) |
 | JSD | Jensen-Shannon Divergence | 衡量两个模型 softmax 输出分布的差异；Fig 5 用它比较 ghost 与独立训练模型的多样性 | [§4，PDF 第 6 页](papers/ghost-networks/paper.pdf#page=6) |
+| SMER | Stochastic Mini-batch black-box attack with Ensemble Reweighing using reinforcement learning | 本篇方法名；「mini-batch」是每步一个代理，「reinforcement learning」是奖励驱动 SGD，引用时不要写成策略梯度 | [Abstract，PDF 第 1 页](papers/ensemble-diversity-smer/paper.pdf#page=1) |
+| SVRE | Stochastic Variance Reduced Ensemble Adversarial Attack | 基线；用 SVRG 压低代理间梯度方差，与 SMER 的「不压制多样性」相反 | [§2，PDF 第 3 页](papers/ensemble-diversity-smer/paper.pdf#page=3) |
+| AdaEA | Adaptive Model Ensemble Adversarial Attack | 基线；用 disparity-reduced filter 融合输出；表 1 的 MI-FGSM 对抗训练组 37.0 低于 Ens 44.0 | [§2，PDF 第 3 页](papers/ensemble-diversity-smer/paper.pdf#page=3) |
+| Ens | Ensemble attack on logits | 基线；logits 等权集成（MI-FGSM [8] 的集成做法） | [§3.1，PDF 第 4 页](papers/ensemble-diversity-smer/paper.pdf#page=4) |
+| SVRG | Stochastic Variance Reduced Gradient | SVRE 借用的方差缩减优化器 | [§1，PDF 第 2 页](papers/ensemble-diversity-smer/paper.pdf#page=2) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

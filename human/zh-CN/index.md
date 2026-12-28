@@ -58,3 +58,4 @@
 | Model-related | [通过前向传播精修提升视觉 Transformer 上的对抗迁移性（FPR）](adversarial-examples/model-related/fpr-forward-propagation-refinement/index.md) |
 | Model-related | [通过掩码代理模型的不重要参数生成迁移性更好的对抗样本（MUP）](adversarial-examples/model-related/mup-masking-unimportant-parameters-of-surrogate-model/index.md) |
 | Ensemble-based | [通过幽灵网络学习可迁移对抗样本（Ghost Networks）](adversarial-examples/ensemble-based/ghost-networks/index.md) |
+| Ensemble-based | [集成多样性促进对抗迁移性（SMER）](adversarial-examples/ensemble-based/ensemble-diversity-smer/index.md) |

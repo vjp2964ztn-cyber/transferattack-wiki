@@ -6,4 +6,5 @@
 
 ## 目录
 
+* [Ensemble Diversity Facilitates Adversarial Transferability](ensemble-diversity-smer/index.md) - Abstract 的 PDF 定位与阅读记录。
 * [Learning Transferable Adversarial Examples via Ghost Networks](ghost-networks/index.md) - Abstract 的 PDF 定位与阅读记录。
