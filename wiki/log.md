@@ -2,6 +2,24 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-28
+
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · JSD](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Skip Connection Erosion](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Dropout Erosion](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Longitudinal Ensemble](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · Ghost Networks](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 相对算力](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 留出模型](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 标准集成](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 内在模型数](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 侵蚀幅度](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 基模型](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 幽灵网络](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 网络侵蚀](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Learning Transferable Adversarial Examples via Ghost Networks](adversarial-examples/ensemble-based/papers/ghost-networks/index.md)：ensemble-based 方向首篇，归属判据为「把集成的模型数降到 1，主要结论消失」。速览 coverage: partial，指出表 1 Res-152 列 S5 为 60.1/64.9 而同列 S4 仅 25.6/41.9（增量远超其余列 1.5–10.1 点，疑排印）、正文「M5 beats M2 by 6.70」与表 2 的 52.5−46.8=5.70 不符、表 4 白盒 Inc-v3 97.30→95.48 未在正文说明、评测集为 9 模型全对的 5000 张筛选集且主结果单次运行无种子；Lambda 在整 ILSVRC2012 验证集上选择而评测图为其子集。
+* @workbuddy/agent 生成中文译本「通过幽灵网络学习可迁移对抗样本（Ghost Networks）」（`human/zh-CN/adversarial-examples/ensemble-based/ghost-networks/index.md`），7 章齐全，已过 translation_check 与链接校验。译注标出表 1/表 2 数字问题、表 4 不可与表 1–3 横比、Fig 2/3/4/6 为矢量图未提取。
+
 ## 2026-12-24
 
 * @workbuddy/agent 登记术语 [方向术语 · Model-related · DN121](adversarial-examples/model-related/glossary.md)

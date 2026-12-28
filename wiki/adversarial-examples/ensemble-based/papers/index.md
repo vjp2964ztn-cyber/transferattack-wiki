@@ -4,4 +4,6 @@
 
 此处按原始标题列出 `type: Ensemble-based` 的论文。每篇论文的索引直达 PDF、章节与已归档图表。阅读时重点核对代理组成、组合位置与权重、单模型基线和留出模型。
 
-本方向暂无已归档论文。
+## 目录
+
+* [Learning Transferable Adversarial Examples via Ghost Networks](ghost-networks/index.md) - Abstract 的 PDF 定位与阅读记录。
