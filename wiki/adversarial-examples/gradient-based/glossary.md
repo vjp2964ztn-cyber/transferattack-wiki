@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-21T15:18:26+08:00
+  at: 2026-12-29T22:00:00+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -116,6 +116,12 @@ related:
 | 伪代理 | pseudo-surrogate | 替身模型（P 复用白盒代理或其贝叶斯版，用于外层评估 IP，不是第二个独立代理） | [BMAT §3.2，PDF 第 6 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=6) |
 | 相对增益 | relative ASR gain | 提升百分点（BMAT 正文的 23.28% 是相对增长率，绝对只 +5.07 点，两者差 4.6 倍） | [BMAT 表1与§4.1，PDF 第 9 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=9) |
 | 反向传播次数 | backward passes (BP) | 迭代次数（BP 是表3的预算口径，不等于 K；IGA 的共轭梯度迭代不计入 BP） | [BMAT 表3，PDF 第 10 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=10) |
+| 符号法 | sign method (SM) | 符号函数法 | [§3.2，PDF 第 3 页](papers/staircase-sign-method/paper.pdf#page=3) · 只取梯度符号、丢弃幅值差异；本文称其造成 poor gradient estimation |
+| 阶梯符号法 | staircase sign method (S2M) | 阶梯符号函数 | [§3.3，PDF 第 4 页](papers/staircase-sign-method/paper.pdf#page=4) · 按梯度绝对值的百分位分 K 段、段权 (2k+1)/K；只改 sign 这一步，K=1 退化为 SM |
+| 阶梯权重 | staircase weight | 阶梯系数 | [§3.3 式 (4)，PDF 第 4 页](papers/staircase-sign-method/paper.pdf#page=4) · W_t∈[1/K, 2−1/K]，K=64 时为 [1/64, 127/64]；每段像素数相同、均值 1 |
+| 阶梯数 | staircase number | 阶梯数量 | [§4.2，PDF 第 6 页](papers/staircase-sign-method/paper.pdf#page=6) · K=1 为 SM，K=64 用于所有实验；K>64 后曲线稳定 |
+| 百分位间隔 | percentile interval | 百分位区间 | [§3.3，PDF 第 4 页](papers/staircase-sign-method/paper.pdf#page=4) · τ=100/K，p 从 100/K 到 100；按梯度绝对值的百分位分段 |
+| 差的梯度估计 | poor gradient estimation | 梯度误差 | [§3.2–3.3，PDF 第 3–4 页](papers/staircase-sign-method/paper.pdf#page=3) · 原文对 SM 局限的称呼；论文未直接测量该量，只用余弦相似度作佐证 |
 
 ## 方法名与缩写
 
@@ -163,5 +169,10 @@ related:
 | IGA | Implicit Gradient Approximator | 用 Fletcher-Reeves 共轭梯度解隐函数定理给出的线性系统以近似超梯度，避免展开内层；不可写成显式 Hessian 求逆。 | [BMAT §3.2 算法2，PDF 第 7 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=7) |
 | IP | initialization perturbation | 初始扰动 δ，是外层优化的变量与攻击轨迹的种子；正文也写 IP 或 initialization，统一写初始化扰动 δ。 | [BMAT §3.1，PDF 第 5 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=5) |
 | VTA | Vanilla Transfer Attack | 本文的零初始化标准攻击基线，不是无攻击；拿掉 BMAT 的 δ 学习与 SWM 后梯度退回 VTA。 | [BMAT §3.1 式(1)(2)，PDF 第 5 页](papers/learning-with-bilevel-minimax-optimization/paper.pdf#page=5) |
+| SM | Sign Method | 只取梯度符号、丢弃幅值差异；本文称其造成 poor gradient estimation | [§3.2，PDF 第 3 页](papers/staircase-sign-method/paper.pdf#page=3) |
+| S2M | Staircase Sign Method | 本篇方法名；把 sign 换成 sign⊙W，K=64；K=1 退化为 SM | [Abstract，PDF 第 1 页](papers/staircase-sign-method/paper.pdf#page=1) |
+| FGS2M | FGSM with Staircase Sign Method | 泛指套用 S2M 的 FGSM 族；具体变体写 I-FGS2M、DI2-FGS2M 等 | [§3.3，PDF 第 4 页](papers/staircase-sign-method/paper.pdf#page=4) |
+| I-FGS2M | Iterative FGSM with Staircase Sign Method | 算法 1 的变体；论文用它展示 S2M 的集成方式 | [Algorithm 1，PDF 第 5 页](papers/staircase-sign-method/paper.pdf#page=5) |
+| AoE | AoE (average white-box success rate over each model) | 原文未展开全称，只定义为各白盒模型成功率的平均；与 Ensemble（整体白盒）、Hold-out（留出黑盒）区分 | [§4.1 Evaluation Metrics，PDF 第 6 页](papers/staircase-sign-method/paper.pdf#page=6) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

@@ -4,6 +4,20 @@
 
 ## 2026-12-29
 
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · AoE](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · I-FGS2M](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · FGS2M](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · S2M](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · SM](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 差的梯度估计](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 百分位间隔](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 阶梯数](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 阶梯权重](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 阶梯符号法](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 符号法](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Staircase Sign Method for Boosting Adversarial Attacks](adversarial-examples/gradient-based/papers/staircase-sign-method/index.md)
+* @workbuddy/agent 投喂论文 [Staircase Sign Method for Boosting Adversarial Attacks](adversarial-examples/gradient-based/papers/staircase-sign-method/index.md)（S2M，arXiv:2104.09722v2，电子科技大学，13 页）：gradient-based 第 13 篇，归属判据「改动只落在 sign 归一化这一步——把 sign(G_t) 换成 sign(G_t)⊙W_t，W_t 由 |G_t| 的百分位分 K=64 段决定；把 W_t 拿掉后梯度仍是原来的梯度 G_t，更新点、迭代与集成都没动，所以是梯度处理而非目标函数（advanced-objective）、输入变换或集成（ensemble-based）」。速览 coverage: partial，指出：主实验是目标攻击（ε=16、T=20、α=0.8，1000 张 ImageNet-compatible，非目标在附录、T=10、α=1.6、单模型代理）；表 1 四个正常模型四选三的 Hold-out 均值 12.85→17.91（+5.06）、Ensemble 96.84→98.93、AoE 86.28→91.54，表 2（8 模型集成→3 个对抗训练模型留出）24.78→35.93（+11.15），表 3（9 模型集成→4 个防御）31.61→43.81（+12.21），表 4（白盒鲁棒特征去噪，单模型）I 10.1→19.9，表 5（ε=4/8/12）；摘要与结论的「12.8%」复算不出（表 2 为 11.15、表 3 为 12.21、两表合并 11.76；12.8 恰等于表 3 的 T-Po-M-DI2 行 21.9→34.7），§4.2 的「17.1%」与表 2 的 56.5→78.1（+21.6）不符；全部表格单次运行无种子与方差；未直接测梯度估计偏差或梯度方差，机制只有 Fig 3 首次迭代余弦相似度（SM 0.64 vs S2M 0.84）与 Fig 6 的 +37.8% 相关性证据；Proposition 1 证明不严谨（式 (6) 忽略同一像素跨步符号翻转抵消、max 与期望交换，W_t 由百分位确定并非 i.i.d. 均匀）；「not more visible」与「computational overhead negligible」均未测；算法 1 的 `for t←0 to T`、`for k←0 to K` off-by-one，p 只在循环外初始化一次、内层 p=p+τ 不重置；§4.3 说 ten FGSM-based attacks 但只列 9 个（漏 PI-FGSM）；DI2 上标未解释；表 1 与表 2/3 不可横比；表 1 AVG 舍入不一致（T-DI2 11.65 记 11.6、T-Po-M-DI2 33.65 记 33.7）；附录表 9 行标签写「IncRes-v2」（题注为 Res-152）、表 8 的 DI 行有「54.38」两位小数且 MI 在 Inc-v3 上 76.1→75.8（−0.3）。
+* @workbuddy/agent 生成中文译本「用于提升对抗攻击的阶梯符号法（S2M）」（`human/zh-CN/adversarial-examples/gradient-based/staircase-sign-method/index.md`），8 章齐全（摘要、引言、相关工作、方法、实验、结论、参考文献、附录），含 5 张归档嵌入图（Fig 1 两条示例图带、Fig 3 三张扰动热力图），已过 translation_check 与 links/spec/translation 校验；译注标出 12.8%/17.1% 复算不符、单次无种子、命题 1 证明问题、未测感知与耗时、算法 1 off-by-one、表 9 行标签错与表 8 的 54.38/−0.3、8.2% 含白盒列。
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 损失集成](adversarial-examples/ensemble-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · logits 集成](adversarial-examples/ensemble-based/glossary.md)
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 预测集成](adversarial-examples/ensemble-based/glossary.md)
