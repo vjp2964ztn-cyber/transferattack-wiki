@@ -59,3 +59,4 @@
 | Model-related | [通过掩码代理模型的不重要参数生成迁移性更好的对抗样本（MUP）](adversarial-examples/model-related/mup-masking-unimportant-parameters-of-surrogate-model/index.md) |
 | Ensemble-based | [通过幽灵网络学习可迁移对抗样本（Ghost Networks）](adversarial-examples/ensemble-based/ghost-networks/index.md) |
 | Ensemble-based | [集成多样性促进对抗迁移性（SMER）](adversarial-examples/ensemble-based/ensemble-diversity-smer/index.md) |
+| Ensemble-based | [通过随机方差缩减集成对抗攻击提升对抗迁移性（SVRE）](adversarial-examples/ensemble-based/svre/index.md) |

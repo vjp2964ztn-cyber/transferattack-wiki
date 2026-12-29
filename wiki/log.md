@@ -2,6 +2,20 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-29
+
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 损失集成](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · logits 集成](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 预测集成](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 内层步长](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 内层更新频率](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 集成梯度](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 方差缩减](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · 梯度方差](adversarial-examples/ensemble-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Stochastic Variance Reduced Ensemble Adversarial Attack for Boosting the Adversarial Transferability](adversarial-examples/ensemble-based/papers/svre/index.md)（SVRE，CVPR 2022，arXiv:2111.10752v2）：ensemble-based 第 3 篇，归属判据「把集成模型数降到 1，SVRE 的内层随机抽样、g^ens 与校正项 (∇J_k(x_t)−g^ens_t) 及全部 Ens 对照消失」。速览 coverage: partial，指出：主表 SVRE 每外层迭代需 2M+K 次模型梯度（M=16、K=4 时 36 vs Ens 的 4，约 9 倍，附录 A 的 (2M+n)/n），只有 Fig 5 在 MI-FGSM、3 个对抗训练目标上按总梯度计算次数对齐（360 次时约 64% vs 45%）；只有 SVRE 做 5 种子平均且无标准差，表 1–3 的 Ens 列全是 0.1 的整数倍（单次）；全文未测 SVRE 的梯度方差，「方差→迁移」机制只有单张图的 Fig 1（7 模型 sign 梯度余弦相似度，色条 −0.0050~0.0150）；g̃_m 的无偏性要求 g^ens_t=(1/K)Σ∇J_k(x_t)，但基线 Ens 用式 (2) logits 集成、算法第 6 行的 1/K 与式 (3) 的 w_k=1/K 重复、实验未说明 SVRE 用哪个 J；代理命名不一致（§4.1 只列 Res-152，表 1/2 用 Res-101，§4.3 写 Res-15，§4.5 与 Fig 6 题注写 Res-152）；表 1 是 3 模型留出集成、表 2/3 是 4 模型全体集成，不可横比；表 2 白盒 I-FGSM 四列 SVRE 均略低于 Ens；表 4 的 Admix-TI-DIM 是单模型 Inc-v3 而 Ens/SVRE-Admix 是 4 模型集成；附录 C 写 six 张而 Fig 6 只有 4 列；正文笔误 §4.2「DIM」、§4.5 两处「SI-MI-DIM」与「Section 4.2」、附录 B「Admix-TIM-DIM」。
+* @workbuddy/agent 生成中文译本「通过随机方差缩减集成对抗攻击提升对抗迁移性（SVRE）」（`human/zh-CN/adversarial-examples/ensemble-based/svre/index.md`），9 章齐全（含致谢与附录），已过 translation_check 与链接校验；译注标出算力 9 倍、种子只报均值、无偏性条件与算法/实验不一致、Res-101/Res-152 命名不一致、表 2 白盒 I-FGSM 下降、Fig 6 4 列 vs 正文 six 张、表 4 不同算力。
+* @workbuddy/agent 更新术语 [方向术语 · Ensemble-based · SVRE / SVRG](adversarial-examples/ensemble-based/glossary.md)：备注与出处改引 SVRE 原文 §3.3，并保留 SMER 的基线说明。
+
 ## 2026-12-28
 
 * @workbuddy/agent 登记术语 [方向术语 · Ensemble-based · SVRG](adversarial-examples/ensemble-based/glossary.md)
