@@ -4,7 +4,7 @@ title: 方向术语 · Gradient-based
 description: 查阅梯度更新、动量、Nesterov 前瞻、尺度不变性和实验比较的统一英文说法与原文位置。
 generated:
   by: workbuddy/agent
-  at: 2026-12-29T22:00:00+08:00
+  at: 2026-12-30T17:22:10+08:00
 status: draft
 stale_after: 2027-12-02T00:00:00+08:00
 related:
@@ -122,6 +122,21 @@ related:
 | 阶梯数 | staircase number | 阶梯数量 | [§4.2，PDF 第 6 页](papers/staircase-sign-method/paper.pdf#page=6) · K=1 为 SM，K=64 用于所有实验；K>64 后曲线稳定 |
 | 百分位间隔 | percentile interval | 百分位区间 | [§3.3，PDF 第 4 页](papers/staircase-sign-method/paper.pdf#page=4) · τ=100/K，p 从 100/K 到 100；按梯度绝对值的百分位分段 |
 | 差的梯度估计 | poor gradient estimation | 梯度误差 | [§3.2–3.3，PDF 第 3–4 页](papers/staircase-sign-method/paper.pdf#page=3) · 原文对 SM 局限的称呼；论文未直接测量该量，只用余弦相似度作佐证 |
+| 随机梯度上升 | stochastic gradient ascent (SGA) | 随机梯度下降 | [§3.1，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 最大化损失设定下对 SGD 的称呼；原文摘要写 SGA，§2.2 标题写 SGD |
+| 渐近正态性 | asymptotic normality | 渐近高斯 | [§3.1，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 原文前提：衰减学习率、光滑梯度、满秩平稳分布；本文只有 t-SNE 目测佐证 |
+| 平稳分布 | stationary distribution | 稳态分布 | [§3.1，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 常数且足够小的学习率、接近局部最优时随机梯度迭代的极限分布 |
+| 后验分布 | posterior distribution | 后验概率 | [§3.2，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 本文用梯度序列的均值与协方差近似；δ_i 是梯度，不是扰动 |
+| 梯度噪声 | gradient noise | 噪声梯度 | [§3.1，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 由随机增广引入；原文称 sign() 与投影使噪声明显增大 |
+| 随机增广 | random augmentation | 随机数据增强 | [§3.1，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 本文实验用图像平移，每步注入随机性 |
+| 深度集成 | deep ensemble | 深度模型集成 | [§3.3，PDF 第 5 页](papers/multianda/paper.pdf#page=5) · 本文指同一模型 K 次不同随机初始化的运行集合，不是多代理集成 |
+| 混合高斯 | mixture of Gaussians | 高斯混合模型 | [§3.3，PDF 第 5 页](papers/multianda/paper.pdf#page=5) · 每次 ANDA 保留 N(δ̄_k, σ_k)，整体为混合高斯 |
+| 贝叶斯边缘化 | Bayesian marginalization | 贝叶斯边缘化近似 | [§1，PDF 第 2 页](papers/multianda/paper.pdf#page=2) · 原文称深度集成是其有效近似 |
+| 多模态边缘化 | multimodal marginalization | 多峰边缘化 | [§3.3，PDF 第 5 页](papers/multianda/paper.pdf#page=5) · 对 K 个高斯分量取平均 δ̄_mean；不是多模态模型 |
+| 累积平均 | cumulative average | 滑动平均 | [§3.2 式 (9)，PDF 第 5 页](papers/multianda/paper.pdf#page=5) · 等权累积平均，无衰减；与 MI-FGSM 的指数滑动平均不同 |
+| 协方差矩阵 | covariance matrix | 协方差阵 | [§3.2 式 (10)，PDF 第 5 页](papers/multianda/paper.pdf#page=5) · σ=DDᵀ/(nT−1)，D 为偏差矩阵；秩 ≤ nT−1 必奇异 |
+| 偏差矩阵 | deviation matrix | 离差矩阵 | [§3.2，PDF 第 5 页](papers/multianda/paper.pdf#page=5) · D 的列 D_j=δ_i^{(t)}−δ̄^{(t+1)}，j=t×n+i |
+| 增广感知扰动 | augmentation-aware perturbation | 增强扰动 | [§3.2 式 (6)，PDF 第 4 页](papers/multianda/paper.pdf#page=4) · 原文把每个增广样本的梯度 δ_i^{(t)} 称为 perturbation，实为梯度 |
+| 随机重启 | random restart | 随机重新开始 | [§1，PDF 第 1 页](papers/multianda/paper.pdf#page=1) · PGD 的初始化策略；原文称其样本同质、缺乏多样性 |
 
 ## 方法名与缩写
 
@@ -174,5 +189,18 @@ related:
 | FGS2M | FGSM with Staircase Sign Method | 泛指套用 S2M 的 FGSM 族；具体变体写 I-FGS2M、DI2-FGS2M 等 | [§3.3，PDF 第 4 页](papers/staircase-sign-method/paper.pdf#page=4) |
 | I-FGS2M | Iterative FGSM with Staircase Sign Method | 算法 1 的变体；论文用它展示 S2M 的集成方式 | [Algorithm 1，PDF 第 5 页](papers/staircase-sign-method/paper.pdf#page=5) |
 | AoE | AoE (average white-box success rate over each model) | 原文未展开全称，只定义为各白盒模型成功率的平均；与 Ensemble（整体白盒）、Hold-out（留出黑盒）区分 | [§4.1 Evaluation Metrics，PDF 第 6 页](papers/staircase-sign-method/paper.pdf#page=6) |
+| ANDA | Asymptotically Normal Distribution Attack (ANDA) | 单次运行的 ANDA：每步对 n 个增广样本求梯度并累积平均，输出 x^{(T)} 或从 N(δ̄,σ) 采样最后一步 | [Algorithm 1，PDF 第 5 页](papers/multianda/paper.pdf#page=5) |
+| MultiANDA | Multiple Asymptotically Normal Distribution Attacks (MultiANDA) | 标题与摘要用复数 Attacks，§3.3 小标题写 Multiple Implementations of ANDA；K 次不同随机初始化的 ANDA，混合高斯 | [Abstract，PDF 第 1 页](papers/multianda/paper.pdf#page=1) |
+| SGA | stochastic gradient ascent | 本文对最大化设定下随机梯度上升的称呼；与 SGD 是同一过程的两种表述 | [Abstract，PDF 第 1 页](papers/multianda/paper.pdf#page=1) |
+| FIA | feature importance-aware (FIA) | 原文未展开全称，只写 feature importance-aware [46]；利用中间层信息 | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| VMI-FGSM | VMI-FGSM | 原文未展开全称，只称 variance reduction strategy [45]；即方差调优 MI-FGSM | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| VNI-FGSM | VNI-FGSM | 原文未展开全称，只称 variance reduction strategy [45]；即方差调优 NI-FGSM | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| HGD | High-level representation Guided Denoiser (HGD) | 防御模型之一，[24] | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| NRP | Neural Representation Purifier (NRP) | 防御模型之一，[32] | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| RS | Randomized Smoothing (RS) | 防御模型之一，[6]；与随机重启无关 | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| NIPS-r3 | Rand-3 submission in the NIPS 2017 defense competition (NIPS-r3) | 防御模型之一；原文写作 NIPS-r3 | [§4.1，PDF 第 6 页](papers/multianda/paper.pdf#page=6) |
+| ADT | adversarial distributional training (ADT) | Dong 等 [10]；以自然输入 x 为中心学分布，面向对抗训练，不是迁移攻击 | [§2.1，PDF 第 3 页](papers/multianda/paper.pdf#page=3) |
+| SWAG | SWAG | 原文只称 Gaussian posterior approximation method (SWAG)，未展开全称；用 SGD 迭代的一二阶矩 | [§2.2，PDF 第 3 页](papers/multianda/paper.pdf#page=3) |
+| N attack | N attack | Li 等 [23] 定义并学习对抗分布；基于查询的黑盒威胁模型，原文拼写为 NATTACK | [§2.1，PDF 第 3 页](papers/multianda/paper.pdf#page=3) |
 
 见[收录判据与登记命令](../glossary.md#收录判据)。

@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "pdf_sha256": "2efc1fe2ea8e360094fb1545620f3a08825d3946fd4490d255f6048babe35276",
+  "section_requests": [
+    "abstract=1:8",
+    "introduction=1:38",
+    "related-work=2:68",
+    "method=3:63",
+    "experiment=5:82",
+    "conclusion=8:33",
+    "acknowledge=8:58",
+    "reference=8:69"
+  ],
+  "figure_requests": [],
+  "sections": {
+    "abstract": {
+      "start": [
+        1,
+        8
+      ],
+      "end": [
+        1,
+        37
+      ]
+    },
+    "introduction": {
+      "start": [
+        1,
+        38
+      ],
+      "end": [
+        2,
+        67
+      ]
+    },
+    "related-work": {
+      "start": [
+        2,
+        68
+      ],
+      "end": [
+        3,
+        62
+      ]
+    },
+    "method": {
+      "start": [
+        3,
+        63
+      ],
+      "end": [
+        5,
+        81
+      ]
+    },
+    "experiment": {
+      "start": [
+        5,
+        82
+      ],
+      "end": [
+        8,
+        32
+      ]
+    },
+    "acknowledge": {
+      "start": [
+        8,
+        58
+      ],
+      "end": [
+        8,
+        68
+      ]
+    },
+    "conclusion": {
+      "start": [
+        8,
+        33
+      ],
+      "end": [
+        8,
+        57
+      ]
+    },
+    "reference": {
+      "start": [
+        8,
+        69
+      ],
+      "end": [
+        10,
+        97
+      ]
+    }
+  },
+  "assets": {
+    "page-01-image-01.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-02.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-03.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-04.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-05.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-06.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-07.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-08.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-09.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-10.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-11.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    },
+    "page-01-image-12.png": {
+      "page": 1,
+      "kind": "embedded",
+      "section": null
+    }
+  }
+}

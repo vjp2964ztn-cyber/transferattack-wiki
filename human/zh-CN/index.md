@@ -18,6 +18,7 @@
 | Gradient-based | [跳连很重要：用 ResNet 生成的对抗样本的可迁移性（SGM）](adversarial-examples/gradient-based/skip-gradient-method/index.md) |
 | Gradient-based | [用双层极小极大优化实现高效可靠的迁移攻击（BMAT / SWM / IGA）](adversarial-examples/gradient-based/learning-with-bilevel-minimax-optimization/index.md) |
 | Gradient-based | [用于提升对抗攻击的阶梯符号法（S2M）](adversarial-examples/gradient-based/staircase-sign-method/index.md) |
+| Gradient-based | [通过集成渐近正态分布学习实现强迁移对抗攻击（ANDA / MultiANDA）](adversarial-examples/gradient-based/multianda/index.md) |
 | Input transformation-based | [利用空间不变性提升对抗迁移性（SID）](adversarial-examples/input-transformation-based/leveraging-spatial-invariance-to-boost-adversarial-transferability/index.md) |
 | Input transformation-based | [增强局部不变性以提升对抗迁移性（LI-Boost）](adversarial-examples/input-transformation-based/boosting-the-local-invariance-for-better-adversarial-transferability/index.md) |
 | Input transformation-based | [基于 ViT 的高迁移性黑盒对抗样本生成（OptiEncode）](adversarial-examples/input-transformation-based/optiencode-vit-blackbox-transfer/index.md) |

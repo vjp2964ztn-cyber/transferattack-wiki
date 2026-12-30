@@ -2,6 +2,40 @@
 
 按日期倒序。`@` 后为操作者，与 frontmatter 里 `generated.by` / `verified[].by` 使用同一套 Actor 约定。
 
+## 2026-12-30
+
+* @workbuddy/agent 生成中文译本「通过集成渐近正态分布学习实现强迁移对抗攻击（ANDA / MultiANDA）」（`human/zh-CN/adversarial-examples/gradient-based/multianda/index.md`），8 章齐全（摘要、引言、相关工作、方法、实验、结论、致谢、参考文献），含第 1 页 Fig 1 的 12 张归档嵌入图（2 行 × 6 列，按 PDF 坐标还原行列），已过 translation_check 与 links/spec/translation 校验；译注标出附录缺失致 ε/T/n/K 未给、表 2 的 Avg 对 ANDA/MultiANDA 行算术不可能、表 1 的 TIM 行 Avg 与白盒值异常、δ 在式 (5) 与式 (6) 所指不一、σ 奇异未说明采样、§4.3 的 28.3% 对不上表 2。
+* @workbuddy/agent 投喂论文 [Strong Transferable Adversarial Attacks via Ensembled Asymptotically Normal Distribution Learning](adversarial-examples/gradient-based/papers/multianda/index.md)（ANDA / MultiANDA，CVPR 2024，北京交通大学）：gradient-based 第 14 篇，归属判据「改动落在每步更新方向怎么从梯度算出——把单步 sign(∇L) 换成 n 个平移增广样本随机梯度的历史累积均值 δ̄，并从 N(δ̄, σ=DDᵀ/(nT−1)) 采样最后一步；把增广样本平均拿掉后梯度仍是原 BIM 的 sign(∇L)，AUG 只是随机化手段（非 input-transformation），MultiANDA 的 K 次是同一模型不同随机初始化（非多代理集成），损失仍是交叉熵（非 advanced-objective）」。速览 coverage: partial，指出：本 PDF 是 10 页主文、附录不在文件内，ε/T/α/n/K/AUG 范围/基线超参全无（§3.1「T often =10」不是实验设置，§4.4 只给 M=20）；表 1 四个源模型黑盒 Avg：ANDA 77.1/94.5/86.5/64.1、MultiANDA 79.6/95.2/87.7/65.9，最强基线 FIA 79.6/87.4/77.7/47.9；表 2 的 Avg 对 ANDA/MultiANDA 8 行中 7 行与所印五列算术不相容（如 Inc-v3 源五列和 167.0 > 7×20.3），VGG-19 源印值 3.7/7.9 远低于 TAIG 28.2 与 §4.3 的「in most cases 提升」矛盾；表 1 的 TIM 行 Avg 与四列均值差 +4.7/−5.9/−1.7/+13.5 且白盒 64.3*/77.0*/36.0* 异常；δ 在式 (2)(3) 是扰动、式 (5) 是受约束扰动、式 (6)/算法 1 是梯度，摘要的 posterior over perturbations 实为梯度分布，采样式只随机化最后一步；渐近正态性只有 3 张图 300 步的 t-SNE 目测，σ 为 d×d 必奇异且采样方式未说明；算力不可比；单次无种子/方差；只测 CNN、只做无目标；§4.3 的 28.3% 对不上表 2（印刷最大 TAIG 28.2）；Fig 3 的 840/863/517（/1000）只有柱状图，Fig 4 的 Suc.{δ_m} 是条件子集。
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · N attack](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · SWAG](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · ADT](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · NIPS-r3](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · RS](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · NRP](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · HGD](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · VNI-FGSM](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · VMI-FGSM](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · FIA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · SGA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · MultiANDA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · ANDA](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 随机重启](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 增广感知扰动](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 偏差矩阵](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 协方差矩阵](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 累积平均](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 多模态边缘化](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 贝叶斯边缘化](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 混合高斯](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 深度集成](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 随机增广](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 梯度噪声](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 后验分布](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 平稳分布](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 渐近正态性](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 登记术语 [方向术语 · Gradient-based · 随机梯度上升](adversarial-examples/gradient-based/glossary.md)
+* @workbuddy/agent 投喂论文 [Strong Transferable Adversarial Attacks via Ensembled Asymptotically Normal Distribution Learning](adversarial-examples/gradient-based/papers/multianda/index.md)
+
 ## 2026-12-29
 
 * @workbuddy/agent 登记术语 [方向术语 · Gradient-based · AoE](adversarial-examples/gradient-based/glossary.md)
